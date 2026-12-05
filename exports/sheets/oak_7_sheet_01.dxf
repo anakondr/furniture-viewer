@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461362.831898148
+2461376.8901851852
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461362.831898148
+2461376.8901851852
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-85
+8F
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{98304C8D-0AB5-4BAB-8795-E11A1CFB1FD6}
+{D7388D12-8313-42A2-A4C1-D89A2B6C92D7}
   9
 $VERSIONGUID
   2
-{C5DAEBCE-1557-46F8-9264-11F916A23ED0}
+{E1AC4D9B-435C-4266-BBB1-E245C966F70B}
   9
 $EXTNAMES
 290
@@ -1549,7 +1549,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-6
+7
   0
 LAYER
   5
@@ -1651,7 +1651,31 @@ Continuous
   0
 LAYER
   5
-75
+46
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+INSIDE_THROUGH
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+7F
 330
 1
 100
@@ -1677,7 +1701,7 @@ Continuous
   0
 LAYER
   5
-76
+80
 330
 1
 100
@@ -1801,7 +1825,7 @@ ACAD
   0
 APPID
   5
-82
+8C
 330
 3
 100
@@ -1815,7 +1839,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-83
+8D
 330
 3
 100
@@ -2437,7 +2461,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-47
+48
 330
 17
 100
@@ -2461,15 +2485,195 @@ AcDbPolyline
  10
 561.0
  20
-1126.0
+1135.0
  10
 10.0
  20
-1126.0
+1135.0
+  0
+CIRCLE
+  5
+49
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+15.0
+ 20
+717.65
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+4A
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+15.0
+ 20
+889.5
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+4B
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+15.0
+ 20
+1061.35
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+4C
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+556.0
+ 20
+717.65
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+4D
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+556.0
+ 20
+889.5
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+4E
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+556.0
+ 20
+1061.35
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+4F
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+92.64999999999999
+ 20
+1130.0
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+50
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+285.5
+ 20
+1130.0
+ 30
+0.0
+ 40
+1.5
+  0
+CIRCLE
+  5
+51
+330
+17
+100
+AcDbEntity
+  8
+INSIDE_THROUGH
+100
+AcDbCircle
+ 10
+478.34999999999997
+ 20
+1130.0
+ 30
+0.0
+ 40
+1.5
   0
 LINE
   5
-48
+52
 330
 17
 100
@@ -2481,19 +2685,19 @@ AcDbLine
  10
 175.29999999999998
  20
-885.0
+889.5
  30
 0.0
  11
 395.7
  21
-885.0
+889.5
  31
 0.0
   0
 LINE
   5
-49
+53
 330
 17
 100
@@ -2505,19 +2709,19 @@ AcDbLine
  10
 380.7
  20
-877.5
+882.0
  30
 0.0
  11
 395.7
  21
-885.0
+889.5
  31
 0.0
   0
 LINE
   5
-4A
+54
 330
 17
 100
@@ -2529,19 +2733,19 @@ AcDbLine
  10
 380.7
  20
-892.5
+897.0
  30
 0.0
  11
 395.7
  21
-885.0
+889.5
  31
 0.0
   0
 LWPOLYLINE
   5
-4E
+58
 330
 17
 100
@@ -2573,7 +2777,7 @@ AcDbPolyline
   0
 LINE
   5
-4F
+59
 330
 17
 100
@@ -2597,7 +2801,7 @@ AcDbLine
   0
 LINE
   5
-50
+5A
 330
 17
 100
@@ -2621,7 +2825,7 @@ AcDbLine
   0
 LINE
   5
-51
+5B
 330
 17
 100
@@ -2645,7 +2849,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-55
+5F
 330
 17
 100
@@ -2677,7 +2881,7 @@ AcDbPolyline
   0
 LINE
   5
-56
+60
 330
 17
 100
@@ -2701,7 +2905,7 @@ AcDbLine
   0
 LINE
   5
-57
+61
 330
 17
 100
@@ -2725,7 +2929,7 @@ AcDbLine
   0
 LINE
   5
-58
+62
 330
 17
 100
@@ -2749,7 +2953,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-5C
+66
 330
 17
 100
@@ -2781,7 +2985,7 @@ AcDbPolyline
   0
 LINE
   5
-5D
+67
 330
 17
 100
@@ -2805,7 +3009,7 @@ AcDbLine
   0
 LINE
   5
-5E
+68
 330
 17
 100
@@ -2829,7 +3033,7 @@ AcDbLine
   0
 LINE
   5
-5F
+69
 330
 17
 100
@@ -2853,7 +3057,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-63
+6D
 330
 17
 100
@@ -2885,7 +3089,7 @@ AcDbPolyline
   0
 LINE
   5
-64
+6E
 330
 17
 100
@@ -2909,7 +3113,7 @@ AcDbLine
   0
 LINE
   5
-65
+6F
 330
 17
 100
@@ -2933,7 +3137,7 @@ AcDbLine
   0
 LINE
   5
-66
+70
 330
 17
 100
@@ -2957,7 +3161,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-6A
+74
 330
 17
 100
@@ -2989,7 +3193,7 @@ AcDbPolyline
   0
 LINE
   5
-6B
+75
 330
 17
 100
@@ -3013,7 +3217,7 @@ AcDbLine
   0
 LINE
   5
-6C
+76
 330
 17
 100
@@ -3037,7 +3241,7 @@ AcDbLine
   0
 LINE
   5
-6D
+77
 330
 17
 100
@@ -3061,7 +3265,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-71
+7B
 330
 17
 100
@@ -3093,7 +3297,7 @@ AcDbPolyline
   0
 LINE
   5
-72
+7C
 330
 17
 100
@@ -3117,7 +3321,7 @@ AcDbLine
   0
 LINE
   5
-73
+7D
 330
 17
 100
@@ -3141,7 +3345,7 @@ AcDbLine
   0
 LINE
   5
-74
+7E
 330
 17
 100
@@ -3165,7 +3369,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-77
+81
 330
 17
 100
@@ -3197,7 +3401,7 @@ AcDbPolyline
   0
 TEXT
   5
-78
+82
 330
 17
 100
@@ -3221,7 +3425,7 @@ AcDbText
   0
 TEXT
   5
-79
+83
 330
 17
 100
@@ -3245,7 +3449,7 @@ AcDbText
   0
 TEXT
   5
-7A
+84
 330
 17
 100
@@ -3269,7 +3473,7 @@ AcDbText
   0
 TEXT
   5
-7B
+85
 330
 17
 100
@@ -3293,7 +3497,7 @@ AcDbText
   0
 TEXT
   5
-7C
+86
 330
 17
 100
@@ -3317,7 +3521,7 @@ AcDbText
   0
 TEXT
   5
-7D
+87
 330
 17
 100
@@ -3341,7 +3545,7 @@ AcDbText
   0
 TEXT
   5
-7E
+88
 330
 17
 100
@@ -3365,7 +3569,7 @@ AcDbText
   0
 TEXT
   5
-7F
+89
 330
 17
 100
@@ -3389,7 +3593,7 @@ AcDbText
   0
 TEXT
   5
-80
+8A
 330
 17
 100
@@ -3413,7 +3617,7 @@ AcDbText
   0
 TEXT
   5
-81
+8B
 330
 17
 100
@@ -4425,7 +4629,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-84
+8E
   0
 DICTIONARYVAR
   5
@@ -4437,11 +4641,11 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-11-17T19:57:56.735079+00:00
+1.4.4 @ 2026-12-01T21:21:52.198765+00:00
   0
 DICTIONARYVAR
   5
-84
+8E
 330
 2D
 100
@@ -4449,7 +4653,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-11-17T19:57:56.738733+00:00
+1.4.4 @ 2026-12-01T21:21:52.203166+00:00
   0
 ENDSEC
   0
