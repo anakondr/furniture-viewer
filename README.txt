@@ -16,6 +16,11 @@ exports include only the plywood layers of each curved side.
 Round Clamp 1 follows the 75 mm outer radius. Round Clamp 2 follows
 the 56 mm inner radius. The 19 mm gap fits the finished veneers exactly.
 
+Keep the internal drawer fronts and backs separate. Each drawer back has
+two Ø6 × 10 mm MOVENTO rear hook bores on face B (B_SIDE_HOLES_10).
+The centres are 7 mm from each end and 11 mm above the floor underside
+at the runners. Use the raised side floors on stepped drawers.
+
 Use Ø6 × 30 mm dowels throughout. Bore from the finished faces with a
 flat-bottom cutter. The two rows on each curved Table Side 1 start 7 mm and
 19 mm from its underside. The lower row stops at the underside of the top.
