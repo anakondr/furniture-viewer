@@ -9,6 +9,15 @@ Downloads are the original generated STEP, STL, DXF and cutting-list files.
 Comparison findings describe differences in the DXF reconstruction, including
 edge drilling that is not represented in the DXF machining layers.
 
+Use Ø6 × 30 mm dowels throughout. Bore from the finished faces with a
+flat-bottom cutter. The two rows on each curved Table Side 1 start 7 mm and
+19 mm from its underside. The lower row stops at the underside of the top.
+The upper row runs 12 mm into the top, leaving 7 mm of cover. In round clamps,
+the outer plies take 13 mm blind bores and the central joint takes 16 + 16 mm.
+Each continuous 64 mm channel takes two pins. Leave 1 mm at each end and 2 mm
+between the pins. Use a stop to keep them in position during assembly.
+See previews/dowel-sections.svg for the exact pin positions.
+
 The publication date and design fingerprint appear at the bottom of the viewer.
 Changing this snapshot does not change the editable Python design.
 Three.js is vendored under its MIT licence in vendor/THREE-LICENSE.txt.
