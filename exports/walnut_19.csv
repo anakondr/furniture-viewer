@@ -23,10 +23,10 @@ L,W,Q,Name,Banding,Finish,CanRotate
 1205,280,1,Shelves Middle 1,"1mm,1mm,,",#595235,
 1462,280,1,Shelves Bottom 1,"1mm,1mm,,",#595235,
 1500,750,1,Table Top 1,"1mm,1mm,1mm,1mm",#595235,
-750,82,3,Table Side 1 Left 19mm,",,,",#595235,Y
-750,82,1,Table Side 1 Left 14mm,",,,",#595235,Y
-750,82,3,Table Side 1 Right 19mm,",,,",#595235,Y
-750,82,1,Table Side 1 Right 14mm,",,,",#595235,Y
+749.5,81.5,3,Table Side 1 Left 19mm,",,,",#595235,Y
+749.5,81.5,1,Table Side 1 Left 14mm,",,,",#595235,Y
+749.5,81.5,3,Table Side 1 Right 19mm,",,,",#595235,Y
+749.5,81.5,1,Table Side 1 Right 14mm,",,,",#595235,Y
 270,71,4,Table Side 2,"1mm,,1mm,1mm",#595235,
 661,67,2,Table Facade 1,"1mm,1mm,1mm,1mm",#595235,
 232,528,1,Small Chest Bottom 1,"1mm,1mm,,",#595235,
@@ -35,11 +35,11 @@ L,W,Q,Name,Banding,Finish,CanRotate
 431,528,1,Small Chest Side 1 Right,"1mm,1mm,,",#595235,
 232,50,1,Small Chest Bottom 2,",1mm,,",#595235,
 266,67,1,Small Chest Facade 2,"1mm,1mm,1mm,1mm",#595235,
-115.5,115.5,1,Round Clamp 1 Layer 1,",,,",#595235,Y
-115.5,115.5,1,Round Clamp 1 Layer 2,",,,",#595235,Y
-115.5,115.5,1,Round Clamp 1 Layer 3,",,,",#595235,Y
-115.5,115.5,1,Round Clamp 1 Layer 4,",,,",#595235,Y
-73.5,73.5,1,Round Clamp 2 Layer 1,",,,",#595235,Y
-73.5,73.5,1,Round Clamp 2 Layer 2,",,,",#595235,Y
-73.5,73.5,1,Round Clamp 2 Layer 3,",,,",#595235,Y
-73.5,73.5,1,Round Clamp 2 Layer 4,",,,",#595235,Y
+115,115,1,Round Clamp 1 Layer 1,",,,",#595235,Y
+115,115,1,Round Clamp 1 Layer 2,",,,",#595235,Y
+115,115,1,Round Clamp 1 Layer 3,",,,",#595235,Y
+115,115,1,Round Clamp 1 Layer 4,",,,",#595235,Y
+76,76,1,Round Clamp 2 Layer 1,",,,",#595235,Y
+76,76,1,Round Clamp 2 Layer 2,",,,",#595235,Y
+76,76,1,Round Clamp 2 Layer 3,",,,",#595235,Y
+76,76,1,Round Clamp 2 Layer 4,",,,",#595235,Y

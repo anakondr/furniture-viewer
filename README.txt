@@ -9,6 +9,13 @@ Downloads are the original generated STEP, STL, DXF and cutting-list files.
 Comparison findings describe differences in the DXF reconstruction, including
 edge drilling that is not represented in the DXF machining layers.
 
+Each curved Table Side 1 is 19 mm thick, including the two 0.5 mm
+walnut veneers on the 18 mm core. All three assembly views use the
+fitted Python veneers. The sheet parts list, cutting plans and CNC
+exports include only the plywood layers of each curved side.
+Round Clamp 1 follows the 75 mm outer radius. Round Clamp 2 follows
+the 56 mm inner radius. The 19 mm gap fits the finished veneers exactly.
+
 Use Ø6 × 30 mm dowels throughout. Bore from the finished faces with a
 flat-bottom cutter. The two rows on each curved Table Side 1 start 7 mm and
 19 mm from its underside. The lower row stops at the underside of the top.

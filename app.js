@@ -50,10 +50,24 @@ function colorAttribute(bytes){
  for(let i=0;i<bytes.length;i+=3){c.setRGB(bytes[i]/255,bytes[i+1]/255,bytes[i+2]/255,THREE.SRGBColorSpace);a.set([c.r,c.g,c.b],i);}
  return new THREE.BufferAttribute(a,3);
 }
+// Unroll a veneer along its centreline so the grain crosses both tangents
+// continuously. Left and right have opposite local X directions.
+function veneerGeometry(g,mask,finish){
+ const {tangent,outerRadius:r}=finish.veneer,mid=r-finish.thickness/2;
+ const p=g.getAttribute('position'),uv=new Float32Array(2*p.count);
+ for(let i=0;i<p.count;i++){
+  const x=Math.abs(p.getX(i)),y=p.getY(i);
+  const distance=x<=tangent?x:y>=r?tangent+mid*Math.PI/2+y-r:tangent+mid*Math.atan2(x-tangent,r-y);
+  uv[2*i]=distance;uv[2*i+1]=p.getZ(i);
+ }
+ g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+ mask.fill(3);
+}
 function geometries(payload,url){
  const result={};
  if(payload.positions?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.positions,3));g.setAttribute('color',colorAttribute(payload.colors));if(payload.normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(payload.normals,3));else g.computeVertexNormals();const marker=manifest.walnutColor||[89,82,53],oak=manifest.oakColor||[241,229,172],isOak=(manifest.oakMeshes||[]).includes(url);const mask=new Float32Array(payload.colors.length/3);for(let i=0;i<mask.length;i++)mask[i]=marker.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?1:(isOak&&oak.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?2:0);g.setAttribute('walnutMask',new THREE.BufferAttribute(mask,1));
  const finish=manifest.finishMeshes?.[url],fm=new Float32Array(mask.length).fill(-1),fc=new Float32Array(payload.colors.length),colour=new THREE.Color();
+ if(finish?.veneer)veneerGeometry(g,mask,finish);
  if(finish)for(let i=0;i<mask.length;i+=3){const zs=[payload.positions[i*3+2],payload.positions[(i+1)*3+2],payload.positions[(i+2)*3+2]];const side=zs.every(z=>Math.abs(z-finish.thickness)<1e-5)?'A':zs.every(z=>Math.abs(z)<1e-5)?'B':null;const value=side?finish[side]:(finish.A||finish.B);const paint=value?.split('|')[0];const state=!value?0:paint==='pu'?1:2;if(state===2)colour.set(paint);for(let j=0;j<3;j++){fm[i+j]=state;if(state===2)fc.set([colour.r,colour.g,colour.b],(i+j)*3);}}
  g.setAttribute('finishMask',new THREE.BufferAttribute(fm,1));g.setAttribute('finishColour',new THREE.BufferAttribute(fc,3));result.surface=g;}
  if(payload.lines?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.lines,3));g.setAttribute('color',colorAttribute(payload.lineColors));result.edges=g;}
@@ -68,7 +82,8 @@ function ghostGeometries(gs,url){
  ghostGeometryCache.set(url,result);return result;
 }
 async function mesh(url,ghost=false,fullColourGhost=false){if(!geometryCache.has(url))geometryCache.set(url,data(url).then(payload=>geometries(payload,url)));const base=await geometryCache.get(url),gs=ghost?ghostGeometries(base,url):base;const group=new THREE.Group();
- if(gs.surface)group.add(new THREE.Mesh(gs.surface,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+ // A slope-based depth bias can move the thin skin behind the plywood edges.
+ if(gs.surface)group.add(new THREE.Mesh(gs.surface,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:manifest.finishMeshes?.[url]?.veneer?0:1,polygonOffsetUnits:1})));
  if(gs.edges){const lines=new THREE.LineSegments(gs.edges,ghost?new THREE.LineDashedMaterial({color:0x9baaa3,dashSize:6,gapSize:4}):new THREE.LineBasicMaterial({vertexColors:true}));group.add(lines);}
  if(fullColourGhost)for(const child of group.children)if(child.isMesh)child.userData.monitorGeometries={preview:gs.surface,colour:base.surface};
  group.traverse(o=>{if(o.material)prepareTransparency(o.material);});
@@ -116,7 +131,9 @@ function prepareTransparency(material){
   if(material.isMeshStandardMaterial){
    shader.uniforms.walnutEnabled=walnutEnabled;shader.uniforms.finishEnabled=finishEnabled;
    shader.vertexShader='attribute float finishMask;attribute vec3 finishColour;varying float finishFace;varying vec3 finishTint;attribute float walnutMask;varying float walnutFace;varying vec3 walnutPosition;varying vec3 walnutNormal;\n'+shader.vertexShader;
-   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfinishFace=finishMask;finishTint=finishColour;walnutFace=walnutMask;walnutPosition=position;walnutNormal=normal;');
+   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    finishFace=finishMask;finishTint=finishColour;walnutFace=walnutMask;walnutPosition=position;walnutNormal=normal;
+    if(walnutMask>2.5){walnutFace=1.;walnutPosition=vec3(uv,0.);walnutNormal=vec3(0.,0.,1.);}`);
    shader.fragmentShader=`uniform float finishEnabled;varying float finishFace;varying vec3 finishTint;uniform float walnutEnabled;varying float walnutFace;varying vec3 walnutPosition;varying vec3 walnutNormal;
     float walnutHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float walnutNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(walnutHash(i),walnutHash(i+vec2(1,0)),f.x),mix(walnutHash(i+vec2(0,1)),walnutHash(i+vec2(1,1)),f.x),f.y);}
@@ -176,6 +193,11 @@ function opacity(material,value){
  material.depthWrite=value>=1;
 }
 function renderView(){
+ // Preserve sub-millimetre depth precision as the camera moves around the desk.
+ if(camera.isPerspectiveCamera){
+  const near=Math.max(.01,Math.min(100,camera.position.distanceTo(controls.target)/60));
+  if(Math.abs(near-camera.near)>1e-5){camera.near=near;camera.updateProjectionMatrix();}
+ }
  const active=tab==='files'?fileGroup:assembly;
  const translucent=(tab==='files'?+$('file-alpha').value:+$('alpha').value)<1;
  const materials=[];active.traverse(o=>{if(o.material)materials.push(o.material);});

@@ -4,7 +4,7 @@
     {
       "file": "walnut_19/Chest_Side_1_Left.dxf",
       "name": "Chest Side 1 Left",
-      "sha256": "2204bd73de495be9ae46efdf1d4e50ac4117ce14ac5a213597ce3ca9813b3ee4",
+      "sha256": "4e548ca553888df4ffc4e149e035d01a6789c4f07cc74097ab3bc45357f84d18",
       "extra_mm3": 720.9955139988559,
       "missing_mm3": 0.0,
       "python_volume_mm3": 8131271.74817798,
@@ -16,7 +16,7 @@
     {
       "file": "walnut_19/Chest_Side_1_Right.dxf",
       "name": "Chest Side 1 Right",
-      "sha256": "88b8afaec10a2da74158f96d75938b2772723a1940c37d25ae7b291e69de1687",
+      "sha256": "3891d65fe621e1c716113d646d132b1851060e392a085e861481f23f4678d22d",
       "extra_mm3": 720.9955139988571,
       "missing_mm3": 0.0,
       "python_volume_mm3": 8131275.045714276,
@@ -28,7 +28,7 @@
     {
       "file": "walnut_19/Chest_Middle_1.dxf",
       "name": "Chest Middle 1",
-      "sha256": "6b1efde6cfe10616b3432eeb47484092fdc4d493ea1a43ac6bde655997d24840",
+      "sha256": "00774ca1d695ff1860ed2a5ab2e700492c9e770398032c1105f31d0abf6ef6c5",
       "extra_mm3": 3392.920065876988,
       "missing_mm3": 0.0,
       "python_volume_mm3": 14468106.327894595,
@@ -40,7 +40,7 @@
     {
       "file": "walnut_19/Chest_Bottom_1.dxf",
       "name": "Chest Bottom 1",
-      "sha256": "6c2384266ccaf3c951eba9b2c83460270b6272004e89fae5ef208ca982341fdc",
+      "sha256": "42b08bf2b31a030bf285002fcc2cf4053f300614869023ecf28d1279d4fb5876",
       "extra_mm3": 2261.946710584687,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7977565.46927624,
@@ -52,7 +52,7 @@
     {
       "file": "walnut_19/Chest_Bottom_2.dxf",
       "name": "Chest Bottom 2",
-      "sha256": "67caf3c20d8eb49d7a659a231a9ef94d6db980155e8742dba8c6c3f323c86947",
+      "sha256": "5aafab84dd89b0f1fdf13c5389d66406c95bcad4ebf577dcaa3b2e65424d1467",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 419843.0,
@@ -63,7 +63,7 @@
     {
       "file": "walnut_19/Chest_Side_2.dxf",
       "name": "Chest Side 2",
-      "sha256": "b5b228727b6e0b4115d96bae88ee336abcafc58b5b2adebf8c8315bb2df4aebd",
+      "sha256": "b54f6de94377fef2a358172fab3ac399403a6ab186436d376862a2240bf21ced",
       "extra_mm3": 2827.433388230824,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4190084.434051406,
@@ -75,7 +75,7 @@
     {
       "file": "walnut_19/Chest_Middle_2.dxf",
       "name": "Chest Middle 2",
-      "sha256": "019591a44601828f1b525d6ca9fac8e9e0a5ff7a5d4a9d01fd842df815d4be14",
+      "sha256": "7c362816d147aeb0d90b72a49bd53e2c9e982726d124b1082b759a45ff874b04",
       "extra_mm3": 3392.920065876988,
       "missing_mm3": 0.0,
       "python_volume_mm3": 14469124.203914361,
@@ -87,7 +87,7 @@
     {
       "file": "oak_13/Chest_Top_Drawer_Side_Left.dxf",
       "name": "Chest Top Drawer Side Left",
-      "sha256": "6abcdd8ab839f2b474c939b936eb74598b0825b16d4ea79895160594e3211a18",
+      "sha256": "5926915b4bd07c3d1edca81d6519c35ecd2c5ed83eadb468a744a82f699f0d4c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1413473.884961621,
@@ -98,7 +98,7 @@
     {
       "file": "oak_13/Chest_Top_Drawer_Side_Right.dxf",
       "name": "Chest Top Drawer Side Right",
-      "sha256": "d55e7deedba5464657f2b022336c722117b3e37f71024b873a07784cf2f9325d",
+      "sha256": "15572dd2ad2b78d4ec0cdf1fd0e3a2a5a8ed3e0b92de88610256e354a030f622",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1413473.884961621,
@@ -109,7 +109,7 @@
     {
       "file": "oak_13/Chest_Top_Drawer_Back.dxf",
       "name": "Chest Top Drawer Back",
-      "sha256": "b9a7b05cd831bd3d1ee61597cfd33dd0b3a12505df21ad1f0bd86044a9e2936d",
+      "sha256": "2648cca061b850a1be831de7e6dc5d353ec3f40b6660123ad9147f554795fd10",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2446612.75,
@@ -120,7 +120,7 @@
     {
       "file": "oak_7/Chest_Top_Drawer_Bottom.dxf",
       "name": "Chest Top Drawer Bottom",
-      "sha256": "c8a89743b4e7207762b1eba9c89deadcf6a35b374071cc54b00dab3fddc02e3b",
+      "sha256": "a9081e2f63260ca37e5041d312e3f0dbbefec8cc393ddd9e3be76fecf16784c4",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4940208.0,
@@ -131,7 +131,7 @@
     {
       "file": "oak_13/Chest_Bottom_Left_Drawer_Side_Left.dxf",
       "name": "Chest Bottom Left Drawer Side Left",
-      "sha256": "16f9ad0aa6cb36f9af41b87874db7eb646d8161da5fa6b41c7f2e594979551e2",
+      "sha256": "258fe6ac86b4d0c0b23a920da9e0c67580eda40f726822118795ab5b3b97aa8e",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 801978.8849616211,
@@ -142,7 +142,7 @@
     {
       "file": "oak_13/Chest_Bottom_Left_Drawer_Side_Right.dxf",
       "name": "Chest Bottom Left Drawer Side Right",
-      "sha256": "73cd328e31add8c39e4b3319d82a5e388771104585b1e0467095a820ab85dc20",
+      "sha256": "2ba6b2158ec50655e9ecc057e4345c66f6902a7830934ecb9139e4f89cf212ae",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 801978.8849616211,
@@ -153,7 +153,7 @@
     {
       "file": "oak_13/Chest_Bottom_Left_Drawer_Back.dxf",
       "name": "Chest Bottom Left Drawer Back",
-      "sha256": "ac1003e01f9918ec10d281d65f1e69e26863bba39fd49b494bd069d7f2ba5f51",
+      "sha256": "c2021acc45b28f91f61842d3b46459c282f482f837ac79ca0207be0e9618014b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1221067.5,
@@ -164,7 +164,7 @@
     {
       "file": "oak_7/Chest_Bottom_Left_Drawer_Bottom.dxf",
       "name": "Chest Bottom Left Drawer Bottom",
-      "sha256": "1215c836182622c7ab0ea102060a741b37ec2467f63e280672fa3a7c07f09973",
+      "sha256": "5fe68b7381578b97bc49f19ed77ebb5f9f7269a4d530d6309bb673349b9288b9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1224720.0,
@@ -175,7 +175,7 @@
     {
       "file": "oak_13/Chest_Bottom_Right_Drawer_Side_Left.dxf",
       "name": "Chest Bottom Right Drawer Side Left",
-      "sha256": "df10c749fc84e59b125db26193de35d1b53c74ecce0c6d9362461f414c402247",
+      "sha256": "2a2e7253b8f0779a7e6b97c766f2fd6df0b8b7095c12c6a84ffe6f7d48b56def",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 801978.8849616211,
@@ -186,7 +186,7 @@
     {
       "file": "oak_13/Chest_Bottom_Right_Drawer_Side_Right.dxf",
       "name": "Chest Bottom Right Drawer Side Right",
-      "sha256": "11f92222ad49c40283a544837c8479a40bddff4e82fccad94f854d1b4ce31c70",
+      "sha256": "abf8f90d94e3d37e23ca29b510e6725391583586e3ab37ec83723feb436d8874",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 801978.8849616211,
@@ -197,7 +197,7 @@
     {
       "file": "oak_13/Chest_Bottom_Right_Drawer_Back.dxf",
       "name": "Chest Bottom Right Drawer Back",
-      "sha256": "f99a0f134ed5b2a58e6b001ceadd725023a70215874f5d6411bd9e8e90d27b25",
+      "sha256": "664d4786a75fd25d2e96bfd333ac7a209dd8294f24e2266e6d7eaa843e9a26a9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1221067.5,
@@ -208,7 +208,7 @@
     {
       "file": "oak_7/Chest_Bottom_Right_Drawer_Bottom.dxf",
       "name": "Chest Bottom Right Drawer Bottom",
-      "sha256": "26a17257234b75b4ad4be7401240a20b2d7919a72a551ceeb688445baa5d432e",
+      "sha256": "e8fb173a8eb874448035acc7617be2d4b26f92ffb1618c0d4aec8709033161d6",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1224720.0,
@@ -219,7 +219,7 @@
     {
       "file": "oak_13/Chest_Middle_Left_Drawer_Side_Left.dxf",
       "name": "Chest Middle Left Drawer Side Left",
-      "sha256": "c4276ee22f3faac6232ceb87b6b17601000a10ff2c86b5a0f96587f851126001",
+      "sha256": "7abe700a4d83bc54dc2d4f20b8cea8e20d6d6c16f1cd54d8f24412e5ee5a2f1d",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1380193.884961621,
@@ -230,7 +230,7 @@
     {
       "file": "oak_13/Chest_Middle_Left_Drawer_Side_Right.dxf",
       "name": "Chest Middle Left Drawer Side Right",
-      "sha256": "26f3bd8184ab0814dc4b32f12615dcc90cecaa30f9866bb02f4ece36b8e7c2fa",
+      "sha256": "6202c2a39888602f172a5815d83cdebf8abbf4dfda794673b6015645bd6ef6be",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1380193.884961621,
@@ -241,7 +241,7 @@
     {
       "file": "oak_13/Chest_Middle_Left_Drawer_Back.dxf",
       "name": "Chest Middle Left Drawer Back",
-      "sha256": "3c8ac3d51f81e34046543849116b22ec679ea44c2c89472f68e3d600bd0d5f3f",
+      "sha256": "23b9b5fe620b0708a8c3ec63d9a959157f5b7b30ffb30a956272bcb3b4d4bec0",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1114272.5,
@@ -252,7 +252,7 @@
     {
       "file": "oak_7/Chest_Middle_Left_Drawer_Bottom.dxf",
       "name": "Chest Middle Left Drawer Bottom",
-      "sha256": "38bb74fb5306e49b7d299f26d0c08e5dc15bfb14ca198506eb8a964eee66a5e1",
+      "sha256": "f05f7cd88a6109a7df36cdd72511dcee266cda63e7750c02c2097d2bb0a914c2",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2358720.0,
@@ -263,7 +263,7 @@
     {
       "file": "oak_13/Chest_Middle_Right_Drawer_Side_Left.dxf",
       "name": "Chest Middle Right Drawer Side Left",
-      "sha256": "d5fc6b4e9740579187f12fead548d05d0502256c38420973e9f73eaf943397a7",
+      "sha256": "f699dd61f1407395bf435ccd2e1c01445ca4264880416ced7cf53ba399fd978d",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1380193.884961621,
@@ -274,7 +274,7 @@
     {
       "file": "oak_13/Chest_Middle_Right_Drawer_Side_Right.dxf",
       "name": "Chest Middle Right Drawer Side Right",
-      "sha256": "38cc362104b4b6b05d776beddf7d55fbbf85649abc4995a1b9fe99380da0f40a",
+      "sha256": "ad59b78ab6b5b8d63d7d70037b7bf81d63a50ec69695cf8e0a22cc1356b30f72",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1380193.884961621,
@@ -285,7 +285,7 @@
     {
       "file": "oak_13/Chest_Middle_Right_Drawer_Back.dxf",
       "name": "Chest Middle Right Drawer Back",
-      "sha256": "5928838ac3b3e9784af0cb39d62a26613ccb53b265f43478c51cb50011294878",
+      "sha256": "a1600a58438d3991558119c1f4fb8e5f428f8560aaebb92002d3b36eb1dca938",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1114272.5,
@@ -296,7 +296,7 @@
     {
       "file": "oak_7/Chest_Middle_Right_Drawer_Bottom.dxf",
       "name": "Chest Middle Right Drawer Bottom",
-      "sha256": "f2df2caa041cab5b08459be3217440202c936c821cbae970631a80482e170d80",
+      "sha256": "37258ccd0a76cd20b93d2386426c4a0c4bdd9160f89e13c1aeb2f10683a35252",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2358720.0,
@@ -307,7 +307,7 @@
     {
       "file": "mdf/Chest_Facade_1.dxf",
       "name": "Chest Facade 1",
-      "sha256": "34d7e288bb5440ce852f712ec8479cb98530254a533334e68b3ef60446eb444a",
+      "sha256": "3b17fda207d9333ff2dc547af3fe0abbb89aa8d199364e3cc281a8193aab12ed",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2249676.0,
@@ -318,7 +318,7 @@
     {
       "file": "walnut_19/Chest_Top_1.dxf",
       "name": "Chest Top 1",
-      "sha256": "49e0d9839c9f02769e54e2f6c833ed53dd40ae83b21fbe19dd5825cf878a46a1",
+      "sha256": "35ea5259bfab25346cba952aa25816c668709ab5ebc7fba8b6db088366662de2",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 15739681.32789458,
@@ -329,7 +329,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Side_Left.dxf",
       "name": "Chest Top Bearing Side Left",
-      "sha256": "503d0e97a4814455b27f2611b12ee68ec37da61b3c8bd2549d2ac151c28c1eac",
+      "sha256": "7bbef5256a88d29678f88dc04fbca32f0c8bc8eddd8f92991ca0aff3657c20a4",
       "extra_mm3": 1130.9733552923258,
       "missing_mm3": 0.0,
       "python_volume_mm3": 201669.0266447077,
@@ -341,7 +341,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Side_Right.dxf",
       "name": "Chest Top Bearing Side Right",
-      "sha256": "a6b84ea200b60afea82f0ffbf7e09a066599ee2fb8df51d578a471130b00c130",
+      "sha256": "de068af0e6b424abeee83e478de90eeaa715beb110d4f2c808797f4b94c0571e",
       "extra_mm3": 1696.4600329384887,
       "missing_mm3": 0.0,
       "python_volume_mm3": 396103.5399670613,
@@ -353,7 +353,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Back.dxf",
       "name": "Chest Top Bearing Back",
-      "sha256": "0be6847538c6116ca13d0a0bd58646a080b1fbbe131a7be015dd33df381a63b1",
+      "sha256": "d8c23f926a2b9e9071bc221044c9b1644175600dcad949c34e98a4806247e60c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 22294.999999999996,
@@ -364,7 +364,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Front.dxf",
       "name": "Chest Top Bearing Front",
-      "sha256": "d46f963e489a4f42dc9c21e1583dab26c8e448d1d20921cf5c0bc40495371ba1",
+      "sha256": "0a42e8037379b4ab3ac0b2725461c4f52ae89d0f5a7ce8f77a700f1d3f5a883b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 56419.999999999985,
@@ -375,7 +375,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Middle_Left.dxf",
       "name": "Chest Top Bearing Middle Left",
-      "sha256": "082ede2aa83b0057a9923c951ea319b71d42de6abfaec36a267b4a0c236d6136",
+      "sha256": "361cd8a0b4a350542752df5c21024ee8f9a38b8ce6712a49374eb7942a0fe31b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 28209.999999999993,
@@ -386,7 +386,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Side_Middle.dxf",
       "name": "Chest Top Bearing Side Middle",
-      "sha256": "58d1e9c8e4ca7bc171398fed7a631972349213811cf6f13930ee5aa0ab4372d8",
+      "sha256": "cbe45ad8f81fcea3b6cff3220f40b5b73036fda336b42629b902240241aa7de0",
       "extra_mm3": 1696.4600329384887,
       "missing_mm3": 0.0,
       "python_volume_mm3": 270848.5399670615,
@@ -398,7 +398,7 @@
     {
       "file": "oak_13/Chest_Top_Bearing_Middle_Right.dxf",
       "name": "Chest Top Bearing Middle Right",
-      "sha256": "3e0c281f811202018cfe8376a1c54ebe565b14cae86ad63d2c70d65c39cb6324",
+      "sha256": "f00d02f4f5fc21783f848e70e69ac60352d0870b4bf92b9b53efeb50853b5d07",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 22294.999999999996,
@@ -409,7 +409,7 @@
     {
       "file": "walnut_19/Chest_Side_3_Left.dxf",
       "name": "Chest Side 3 Left",
-      "sha256": "9cb4e1c5cec7831d1f01f2acd66a82d2ca7b91c08f97423b7a781d0f8c96fdcd",
+      "sha256": "2aeb376fb84524ec06e533a424acba936c56f4d064e2d7feac3308b03d398674",
       "extra_mm3": 1696.4600329384905,
       "missing_mm3": 0.0,
       "python_volume_mm3": 707668.5399670615,
@@ -421,7 +421,7 @@
     {
       "file": "walnut_19/Chest_Side_3_Right.dxf",
       "name": "Chest Side 3 Right",
-      "sha256": "18071a54cacc282d58b257c155a5acbd4f57c00fdeabb1d7b13bc43ce284aad1",
+      "sha256": "d4f94f25de4315f446212c25acc38ccddb57bc18c63624734dad329213a199bd",
       "extra_mm3": 1696.4600329384905,
       "missing_mm3": 0.0,
       "python_volume_mm3": 707668.5399670615,
@@ -433,7 +433,7 @@
     {
       "file": "oak_13/Chest_Shallow_Drawer_Side_1_Left.dxf",
       "name": "Chest Shallow Drawer Side 1 Left",
-      "sha256": "6acb68baf8d1849fd8528c0e3743389c9af38e630e21572beb92b27c158cbe88",
+      "sha256": "8a1539d1c11cac459f671f716dc1ed3c80c0f38c82e9067ee3e53bd56b1ad5a3",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 331832.6349616209,
@@ -444,7 +444,7 @@
     {
       "file": "oak_13/Chest_Shallow_Drawer_Side_1_Right.dxf",
       "name": "Chest Shallow Drawer Side 1 Right",
-      "sha256": "c73b124be29400a484cbf115c37d6f89d8eb389959fd1796e0b00a859279975e",
+      "sha256": "32425a80d4d083adadbf9c0c5cfc5907ca8e88ba94f9681b29ff3a05d6555380",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 331832.6349616209,
@@ -455,7 +455,7 @@
     {
       "file": "oak_13/Chest_Shallow_Drawer_Back.dxf",
       "name": "Chest Shallow Drawer Back",
-      "sha256": "5c939140c314b42f6cd5cbc8cabc6dbaf93083d2c1b1ed6173aeb84a1269fb7f",
+      "sha256": "f67777aca2d3955287de0ae8546ea85a2b221a19cb64a1b6f7341694a7502364",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 415119.0199232418,
@@ -466,7 +466,7 @@
     {
       "file": "oak_13/Chest_Shallow_Drawer_Side_3.dxf",
       "name": "Chest Shallow Drawer Side 3",
-      "sha256": "eabd2fe926e2b931fe66a316e53692086d453282a027eb5d289919f85643ea03",
+      "sha256": "d849de4658f0c04c08ebbe583de8bff7402a9a0755de7f433512000ad9c55812",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 348444.9999999999,
@@ -477,7 +477,7 @@
     {
       "file": "oak_7/Chest_Shallow_Drawer_Side_Bottom.dxf",
       "name": "Chest Shallow Drawer Side Bottom",
-      "sha256": "761f7080fb367e8a18c12b841407c99c5a1ab4c2ab8c2301f49511342e57ef34",
+      "sha256": "9e8ac53ce2d6b9ae062cf09c4deee33fc4bf1b8ee104b0508084680c335f15a6",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 659568.0,
@@ -488,7 +488,7 @@
     {
       "file": "oak_7/Chest_Shallow_Drawer_Middle_Bottom.dxf",
       "name": "Chest Shallow Drawer Middle Bottom",
-      "sha256": "a7d0beabae6a1d30da28414b07fa2689425c59e24c9aaea23e8fbecdcaab1373",
+      "sha256": "b7067990769bd395e0ef7fa5af768a753e76308fa9d2d7b5b659255a5afcb365",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1978704.0,
@@ -499,7 +499,7 @@
     {
       "file": "walnut_19/Chest_Facade_2.dxf",
       "name": "Chest Facade 2",
-      "sha256": "3e2127f3ae6523ac86a9b39ee733f6f31529bc5c9fa3769b5e7f4b890354ca81",
+      "sha256": "f69697415f12c285ec4ea06e1994add31049b350bc0120cb9f79c38e9c396588",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 244416.0,
@@ -510,7 +510,7 @@
     {
       "file": "walnut_19/Chest_Facade_3.dxf",
       "name": "Chest Facade 3",
-      "sha256": "da33b4655e52c7c849af3f498ad68335089f3b4f3e79d3df27cea1e135aede83",
+      "sha256": "6225d15056fd0f972280c42ec1ae9179eb8578b5348e051c022e600e4db1590c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1029856.9999999998,
@@ -521,7 +521,7 @@
     {
       "file": "oak_13/Chest_Back_1.dxf",
       "name": "Chest Back 1",
-      "sha256": "aefdc3cd36247b9b755b6c754716ea2d22f0880147465759fdeb38b9426b97ef",
+      "sha256": "e33a1897aae9b92aad557e4c70e46077cb75b3f43af36d6ff8c1d370236a1a3f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7564997.73463811,
@@ -532,7 +532,7 @@
     {
       "file": "oak_13/Chest_Back_2_Left.dxf",
       "name": "Chest Back 2 Left",
-      "sha256": "491ed0a96fe72e68ed19b3a37b0a7554e0c1d3c044602ef1e1028bd0539f7f33",
+      "sha256": "39107444de533e9da75ad642e88896afb75aee529b0ff59bf6c6df481dcfcd4c",
       "extra_mm3": 4354.247417875462,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2129777.752582123,
@@ -544,7 +544,7 @@
     {
       "file": "oak_13/Chest_Back_3_Left.dxf",
       "name": "Chest Back 3 Left",
-      "sha256": "3f487ea9a08eb960ffd83febbdd4b6beff1063a5c46cdfa3399fa2e0b7270488",
+      "sha256": "2c087f891b410d26a89a8bc5341fd787c550bb8aceeb2888583efd4230fe31fa",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1736578.3097847987,
@@ -555,7 +555,7 @@
     {
       "file": "oak_13/Chest_Back_2_Right.dxf",
       "name": "Chest Back 2 Right",
-      "sha256": "1c430f401b845dac648fbe5fc42fcc890d1aeb0df33f441c147b4527087b467b",
+      "sha256": "c06e7d6c0a43f6ad86c89ea5a5e6cd172079907ffb463c7e4502796ae5c5b8ea",
       "extra_mm3": 4354.247417875462,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2129777.752582125,
@@ -567,7 +567,7 @@
     {
       "file": "oak_13/Chest_Back_3_Right.dxf",
       "name": "Chest Back 3 Right",
-      "sha256": "590dc92a3bfb1a161ce9be4751dad4ee1fd93d40af72c6e35c53a43fc0719c4c",
+      "sha256": "a1c86c8014665a0b78212421a4a59e2004aca83058cdd66c9bd0e359ce75eb7a",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1736578.3097847987,
@@ -578,7 +578,7 @@
     {
       "file": "walnut_19/Chest_Bottom_3.dxf",
       "name": "Chest Bottom 3",
-      "sha256": "d1077b43d7fe9495de4be2b85997b10405b7856f0f6fdaada9e7dc380ce8f6af",
+      "sha256": "106e9c870374c5b24b812bdbdf81a9fb185ad308c173e519a30cf205211bc816",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 125988.99999999997,
@@ -589,7 +589,7 @@
     {
       "file": "walnut_19/Shelves_Side_2.dxf",
       "name": "Shelves Side 2",
-      "sha256": "6706b2a44e3a3f106f604ce5f7f47af69ad64e99acbf614d111489dbee11cfa1",
+      "sha256": "8f3c9536ca0eb00b72cfd5927ae649d84cc48b20e22dcb0121fed97da86ac13f",
       "extra_mm3": 2184.1922924083074,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1974725.8077075914,
@@ -601,7 +601,7 @@
     {
       "file": "walnut_19/Shelves_Top_3.dxf",
       "name": "Shelves Top 3",
-      "sha256": "45c36770eac51e1fc86e42f26262a6836407afbce3fee0208ab15b70984dc82c",
+      "sha256": "c24310dcad80c34120cdc15cf5e79866aba720429055154d632eb641659e1852",
       "extra_mm3": 2184.1922924083046,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2257936.515761293,
@@ -613,7 +613,7 @@
     {
       "file": "walnut_19/Shelves_Side_1_Left.dxf",
       "name": "Shelves Side 1 Left",
-      "sha256": "7afa85ada2cabfd5e1c69e7b16d2198414ca360a36340263c55b4c8018a68fd8",
+      "sha256": "c444b1e088ae8c85d15348d16686833a78f65c818dc8126ec79971e9198afdc3",
       "extra_mm3": 2544.690049407741,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4089618.850038231,
@@ -625,7 +625,7 @@
     {
       "file": "walnut_19/Shelves_Side_1_Middle.dxf",
       "name": "Shelves Side 1 Middle",
-      "sha256": "0b1a0613db13e0c0b4de8e39788fc716708718ec3814d042d99fb9f558abcc39",
+      "sha256": "e65fe07281b642a7ce70c9461767706e3d7b0180998c22f83e30ad46ab9a9511",
       "extra_mm3": 720.9955139988581,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4082112.9959058757,
@@ -637,7 +637,7 @@
     {
       "file": "walnut_19/Shelves_Side_1_Right.dxf",
       "name": "Shelves Side 1 Right",
-      "sha256": "cf822f370721a42355c0fda2f9c34ca9bc62ae396a5df4a4228869fc020ea57e",
+      "sha256": "1e67e062722c3ad3bac4e7e3240ed70300cc6655a01ca3633958c01431880e04",
       "extra_mm3": 2056.957789937919,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4064825.8846522393,
@@ -649,7 +649,7 @@
     {
       "file": "walnut_19/Shelves_Top_2.dxf",
       "name": "Shelves Top 2",
-      "sha256": "d9e149c17b6598d965c2d9db404fb7509a3d0b2b8c3464fbc2681eadbb19045c",
+      "sha256": "5514cd1dd48ad389a885f73e85bf6e059fc5ef792c90714909611212a74f5bdc",
       "extra_mm3": 1717.665783350214,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7548867.042270353,
@@ -661,7 +661,7 @@
     {
       "file": "walnut_19/Shelves_Middle_2.dxf",
       "name": "Shelves Middle 2",
-      "sha256": "9658a73f4c198dd9c94ea849c88d64e5c25502e47499101be9089313f7d45f27",
+      "sha256": "6467da9660369d234d924a11f6836e67cdb7d146d22e8988218890b10526dcb7",
       "extra_mm3": 3753.417822876421,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7211618.768794754,
@@ -673,7 +673,7 @@
     {
       "file": "walnut_19/Shelves_Top_1.dxf",
       "name": "Shelves Top 1",
-      "sha256": "23a424c538ef586096286e5482a71ecb2a5b21bef885851697d60b8556aecd0c",
+      "sha256": "9bf45f94ad092aeaee8bc8c50743379a6b30f0d253266f077eb09d1242d3e33d",
       "extra_mm3": 1717.6657833502165,
       "missing_mm3": 0.0,
       "python_volume_mm3": 6242355.042270352,
@@ -685,7 +685,7 @@
     {
       "file": "walnut_19/Shelves_Middle_1.dxf",
       "name": "Shelves Middle 1",
-      "sha256": "faea831af7b83b01c1af3870b0a55ff24f9ebc029e9b050bd54acc35f1b650ef",
+      "sha256": "78ed76780d96a0f09a2909b50c20da30582a7bef1ee09dba77aa5f45c756c2cb",
       "extra_mm3": 3753.417822876411,
       "missing_mm3": 0.0,
       "python_volume_mm3": 6250196.582177121,
@@ -697,7 +697,7 @@
     {
       "file": "walnut_19/Shelves_Bottom_1.dxf",
       "name": "Shelves Bottom 1",
-      "sha256": "ba508beaa4aea3d5a77b56ed491fa58d5055fd8233eabbae0aca91adecf4293e",
+      "sha256": "5f532eecdb1039f2bcff1180c78b52c38bfc926d4be91914b334ecadcc5a5f55",
       "extra_mm3": 3392.9200658770133,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7678942.663264991,
@@ -709,7 +709,7 @@
     {
       "file": "oak_13/Shelves_Back_1.dxf",
       "name": "Shelves Back 1",
-      "sha256": "1181c3a161fcb96f3b6ac0cdb5257bc77af3c39432888cb9107b08102977b8ac",
+      "sha256": "c798067e4777d3cf9615b9ea6712d1f3aa0ac6f2bf7a576d3205b829bbae42a8",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3947094.8009785903,
@@ -720,7 +720,7 @@
     {
       "file": "oak_13/Shelves_Back_2.dxf",
       "name": "Shelves Back 2",
-      "sha256": "c35f3db7352cafeace2446b35822f9ab2a6ead1a39592af44ecb6141d127f8ec",
+      "sha256": "f74c42d80d779b154e8928cb1872dc058f373679e9ab681e7a63baa5b8990377",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3262189.800978591,
@@ -731,7 +731,7 @@
     {
       "file": "oak_7/Shelves_Back_3.dxf",
       "name": "Shelves Back 3",
-      "sha256": "d8763f9feb9a1a764e1caf95f42703df6c841d9aa694fda10a05d891edd03982",
+      "sha256": "2347b011cd7ee40f50527b3c50396825e9dd6a38cf5bfccb591a6277a015f653",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1893341.679241355,
@@ -742,106 +742,106 @@
     {
       "file": "walnut_19/Table_Top_1.dxf",
       "name": "Table Top 1",
-      "sha256": "e058d8d5463f76fede662783fc8964685c321a12f6c392f406dd5272e0f95684",
+      "sha256": "c85cfee4fc8d66d411637de7daf0ed5a6a04a41f3bfcdbf0faab4d1d71acb1cc",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 21133369.935995758,
-      "dxf_volume_mm3": 21133369.935995754,
+      "python_volume_mm3": 21133369.935995754,
+      "dxf_volume_mm3": 21133369.935995758,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Left_19mm.dxf",
       "name": "Table Side 1 Left 19mm",
-      "sha256": "0b8b19e0dc21f0af7ade1fb62c7582a6f3da3adfa9648a63279b9877b0616201",
+      "sha256": "e7ce24d0c533417af049a187c7947c2a77764d64215992f9d4aee346ae52faf6",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 311525.3528484674,
-      "dxf_volume_mm3": 311525.35284846695,
+      "python_volume_mm3": 267413.5324967691,
+      "dxf_volume_mm3": 267413.53249676945,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Left_19mm_2.dxf",
       "name": "Table Side 1 Left 19mm",
-      "sha256": "33747ef82044907a37657128424c282168efb526b1c8071f7a38f83bae00d3c7",
+      "sha256": "1eaab5a837c75b3c0222d4b09e33ac1cb1cb3378035e117110179c898b8dcf1f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 309319.9548056476,
-      "dxf_volume_mm3": 309319.9548056468,
+      "python_volume_mm3": 265208.13445394917,
+      "dxf_volume_mm3": 265208.1344539492,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Left_19mm_3.dxf",
       "name": "Table Side 1 Left 19mm",
-      "sha256": "c311d5ee5011cc80ea32f75894a3477698be8cb3fc274c0d0095f6f5dea9341b",
+      "sha256": "797b43b059984de6df2932238c6e10aaf867e5472a99000bb9c806bee940ab89",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 309319.9548056476,
-      "dxf_volume_mm3": 309319.9548056468,
+      "python_volume_mm3": 265208.13445394917,
+      "dxf_volume_mm3": 265208.1344539492,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Left_14mm.dxf",
       "name": "Table Side 1 Left 14mm",
-      "sha256": "b116f3a74a356c36e24bd6bdf941ae6edaf65d97a82d9b804bb2f9e1fb2abdd8",
+      "sha256": "bf04d497ae045a2e6595ca8c4d9460c37627eeb83d545842c611327b740bff68",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 227919.9666988979,
-      "dxf_volume_mm3": 227919.9666988977,
+      "python_volume_mm3": 195416.5201239623,
+      "dxf_volume_mm3": 195416.52012396255,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Right_19mm.dxf",
       "name": "Table Side 1 Right 19mm",
-      "sha256": "b7976244861c219557f7f3b40236c2fb1045d5c19613150a3cd217576642db97",
+      "sha256": "35ef9d3677f26a23e56462f2cf0e34d545c1041310c775442d8437f0a324ad99",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 311525.3528484675,
-      "dxf_volume_mm3": 311525.352848467,
+      "python_volume_mm3": 267413.53249676916,
+      "dxf_volume_mm3": 267413.5324967694,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Right_19mm_2.dxf",
       "name": "Table Side 1 Right 19mm",
-      "sha256": "6149a8fc43dbe01b7a4b4a8c9a5f4fe051a318b6b1d5b0bbbc4c78282ad42bd2",
+      "sha256": "6fa3b9239c51bd8a53ed79a234dcd289a7e9cf1334272e19bce3c4a4c636a581",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 309319.9548056475,
-      "dxf_volume_mm3": 309319.95480564696,
+      "python_volume_mm3": 265208.13445394917,
+      "dxf_volume_mm3": 265208.1344539492,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Right_19mm_3.dxf",
       "name": "Table Side 1 Right 19mm",
-      "sha256": "1bd1cdbe8455c0f5a587f21d5332844b925fc35a3c3bc708515fffa2c8441bea",
+      "sha256": "70e87b906acaf16c859fe2ee7fbc0cac652037cfc551d1a00d177e7efc8fa3cb",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 309319.9548056475,
-      "dxf_volume_mm3": 309319.95480564696,
+      "python_volume_mm3": 265208.13445394917,
+      "dxf_volume_mm3": 265208.1344539492,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_1_Right_14mm.dxf",
       "name": "Table Side 1 Right 14mm",
-      "sha256": "e28cf5b4db790a44547ef3963fbf961d1fe02632c1305f207f0b2dd0250677b1",
+      "sha256": "200aa24f7821d897db753d4a140eee6d9c11c1612b11c8dea50c7cb5ff819b86",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 227919.96669889783,
-      "dxf_volume_mm3": 227919.96669889765,
+      "python_volume_mm3": 195416.5201239623,
+      "dxf_volume_mm3": 195416.52012396255,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Table_Side_2.dxf",
       "name": "Table Side 2",
-      "sha256": "7af2c19b61bb4d7c0f95062f9d221fb033027e7edbf53a62b0e93738fc33da09",
+      "sha256": "8a776cc3a30a737d07050e78da2c5634a36b2bf1ecb1015588d1bae395476c8e",
       "extra_mm3": 1130.9733552923262,
       "missing_mm3": 0.0,
       "python_volume_mm3": 363099.02664470766,
@@ -853,7 +853,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_1_Side_1_Left.dxf",
       "name": "Table Shallow Drawer 1 Side 1 Left",
-      "sha256": "6b172dfc6899d7140086c7673c3974f390f29768abe736930f6ba420b314a1b7",
+      "sha256": "37abfc5f6c658f9c8add8ce4d0397f4d2d60ccb96380a3a0f7a5f32efca02d20",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 158747.634961621,
@@ -864,7 +864,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_1_Side_1_Right.dxf",
       "name": "Table Shallow Drawer 1 Side 1 Right",
-      "sha256": "a46f6cd454da1758d6879b52deb517300c85d0fe05663fd1c06e35aa81316aef",
+      "sha256": "f307dcc800773411540dad9efcc41569453d3843bb6886a0d2fe703add9dceba",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 158747.634961621,
@@ -875,7 +875,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_1_Back.dxf",
       "name": "Table Shallow Drawer 1 Back",
-      "sha256": "737b3fc749f0d0b6001005a7e9e138457e0ffc6f58ea379496013fb5b35ee011",
+      "sha256": "278896ba3317b013ca3dd41d3ee6775ca3010a5a2ec093be4223af182dd693b3",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 356805.2699232422,
@@ -886,7 +886,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_1_Side_3.dxf",
       "name": "Table Shallow Drawer 1 Side 3",
-      "sha256": "bf6acb3d5c99bde46d0ce38d5f4a6c88369849b5f56b72e94738f7ef3272043f",
+      "sha256": "0281f3da1936e33a4f56f542f40b9d1bfc42876855309ff4a7ca17eed6b7f06c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 154089.0,
@@ -897,7 +897,7 @@
     {
       "file": "oak_7/Table_Shallow_Drawer_1_Side_Bottom.dxf",
       "name": "Table Shallow Drawer 1 Side Bottom",
-      "sha256": "e3f1947ae273403014ac1eed599becd2a5d846c72d7e922d9401dddc0d7182b6",
+      "sha256": "960edbaa59cffe9a044b8a573b0761460a86903f9e639a534157004bab6d4779",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 257908.0,
@@ -908,7 +908,7 @@
     {
       "file": "oak_7/Table_Shallow_Drawer_1_Middle_Bottom.dxf",
       "name": "Table Shallow Drawer 1 Middle Bottom",
-      "sha256": "e8cff602a8fe532bddefa9811c7ea395510eb1f96565af207f956e7b9e81a545",
+      "sha256": "e3b391155e898ee4a1da4dee82d5d05e343bdb88cb1d61316fe6ea90b15f6948",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 464576.0000000001,
@@ -919,7 +919,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_2_Side_1_Left.dxf",
       "name": "Table Shallow Drawer 2 Side 1 Left",
-      "sha256": "810c44632eb006d2ca38f71728814ef61a5ec095c96b2279752ef1050877b3d1",
+      "sha256": "5bfcb42aa52bd36c4da79371d21a3058e06e4e25f8c959b80afef48575b5b885",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 158747.634961621,
@@ -930,7 +930,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_2_Side_1_Right.dxf",
       "name": "Table Shallow Drawer 2 Side 1 Right",
-      "sha256": "f035ab8bf7411eb19a55cc109efcbaa2e772aa2a873140013da27c443d723881",
+      "sha256": "5b6c2be6394a2940b6ca67debc72fe2d0f8d2c7fdfbe9698d2b532d8884ff525",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 158747.634961621,
@@ -941,7 +941,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_2_Back.dxf",
       "name": "Table Shallow Drawer 2 Back",
-      "sha256": "b9e5d9c7e5d4e63ce813f00c0090318f0d14a5dac2001f8eccb8d447f17d2cab",
+      "sha256": "224aeb469b6d9ac91ab6b2c68b449f3d0f38d16e9ad8a7619a7c808a17fff29e",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 356805.2699232422,
@@ -952,7 +952,7 @@
     {
       "file": "oak_13/Table_Shallow_Drawer_2_Side_3.dxf",
       "name": "Table Shallow Drawer 2 Side 3",
-      "sha256": "ab17255957bed3f378893cc8c5d4a47fe4d7093be17f77363d9b34cd3b14dfa6",
+      "sha256": "01b304b369ebae25ebaf1b381f09a8c067201d3c0dddba84d542397f18c78bbd",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 154089.0,
@@ -963,7 +963,7 @@
     {
       "file": "oak_7/Table_Shallow_Drawer_2_Side_Bottom.dxf",
       "name": "Table Shallow Drawer 2 Side Bottom",
-      "sha256": "dfa5496e5e52fe24cd3037305484fcb464cd3dd2cf9fdb41be397352db34f0a6",
+      "sha256": "a2114e89009f9a567a7fbeb85c5235546d738aa60e16ee196a5b9a5c829b370f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 257908.0,
@@ -974,7 +974,7 @@
     {
       "file": "oak_7/Table_Shallow_Drawer_2_Middle_Bottom.dxf",
       "name": "Table Shallow Drawer 2 Middle Bottom",
-      "sha256": "2c99ce67601167851d0fa6dfcbf968294569be8a3a76f7dc48d45fcdbd678ca8",
+      "sha256": "f6050efaed67e0e1c2ddb7d669f1d6cfff6d94f7308592eb15282a97be8f9ae9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 464576.0000000001,
@@ -985,7 +985,7 @@
     {
       "file": "walnut_19/Table_Facade_1.dxf",
       "name": "Table Facade 1",
-      "sha256": "0f2faa9ea0b38223935ef36c73a90f205121042572ba1c607883eb0966959740",
+      "sha256": "a29c7887fe2fa0fcd0cf81af127f8b33e452b8ebca77b5e5a55e6d8b5f157b01",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 841452.9999999999,
@@ -996,7 +996,7 @@
     {
       "file": "walnut_19/Small_Chest_Bottom_1.dxf",
       "name": "Small Chest Bottom 1",
-      "sha256": "816335c3660cb14faed21fa79a1357018764b41cb8ef0b5dc3d01452d67aa6fa",
+      "sha256": "9efb603c8f2f2a85fe685a011eb004e1ad996d7acc1e264243d6c14b20145c16",
       "extra_mm3": 2502.278548584279,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2294761.721451415,
@@ -1008,7 +1008,7 @@
     {
       "file": "walnut_19/Small_Chest_Top_1.dxf",
       "name": "Small Chest Top 1",
-      "sha256": "7080ef8975a54a0d772e94b54da38dcfd9568a6ec2729f460e8ac54cef76467e",
+      "sha256": "27bcc91c207b86e658f8bce07932a92074abfcf85b481d0ee7550114fe5ea5a8",
       "extra_mm3": 240.33183799961927,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2787159.6682825764,
@@ -1020,7 +1020,7 @@
     {
       "file": "walnut_19/Small_Chest_Side_1_Left.dxf",
       "name": "Small Chest Side 1 Left",
-      "sha256": "b7c18140c59f4bdf832d64ae4dba09cf937ef6173dd2fc7405e91623aaef1ddf",
+      "sha256": "f9d0e951a440292ba95a7d86300ea685cbbf8960d4c42abaa23c8765ff820d5d",
       "extra_mm3": 1371.3051932919493,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4269360.694866998,
@@ -1032,7 +1032,7 @@
     {
       "file": "walnut_19/Small_Chest_Side_1_Right.dxf",
       "name": "Small Chest Side 1 Right",
-      "sha256": "6ca596195c48f84a715def9f62bad88f2a6eac940e25091e0a6115d2644596f0",
+      "sha256": "f897def04457362f124c86c5894446135f42846d0df5582e8b1db9d93f051c15",
       "extra_mm3": 1371.3051932919484,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4269360.694866999,
@@ -1044,7 +1044,7 @@
     {
       "file": "oak_13/Small_Chest_Back_1.dxf",
       "name": "Small Chest Back 1",
-      "sha256": "06480f6a1d3d616af17990e5cdf9339dcc27cccfbe253b7e18d15c8d9a546ec4",
+      "sha256": "481e35e01e3b3bfc142f23daf12ae0f4781dc347871f5962eb077e50090c353f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1352252.8673190605,
@@ -1055,7 +1055,7 @@
     {
       "file": "oak_13/Small_Chest_Bottom_Drawer_Side_Left.dxf",
       "name": "Small Chest Bottom Drawer Side Left",
-      "sha256": "413a144d051a1a872a8113683c2087568cba47698d186b9d41ba18cee6c69f01",
+      "sha256": "6be47029c4e89106e4398d2d32d6e1116735224bd6dd368badb97161350df9ba",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 798846.3849616209,
@@ -1066,7 +1066,7 @@
     {
       "file": "oak_13/Small_Chest_Bottom_Drawer_Side_Right.dxf",
       "name": "Small Chest Bottom Drawer Side Right",
-      "sha256": "dd8d95f8ec66a47a1763bfceea760d7a6553c2832569669806964e0c1b6f608e",
+      "sha256": "2cdba64d32315bfdb9fd3ed34f48bbec9458fa28d317714afb532aaaa132be2e",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 798846.3849616209,
@@ -1077,7 +1077,7 @@
     {
       "file": "oak_13/Small_Chest_Bottom_Drawer_Back.dxf",
       "name": "Small Chest Bottom Drawer Back",
-      "sha256": "24e07a16c8f7ffc33f2e08409183fcffc5ecd752327b4fccb57a238d9ee3fe21",
+      "sha256": "1054b73d607b1d670cf7a762a7f8a2cde4db7c7c3a03fecb9f514d01a6f37ce6",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 281282.49999999994,
@@ -1088,7 +1088,7 @@
     {
       "file": "oak_7/Small_Chest_Bottom_Drawer_Bottom.dxf",
       "name": "Small Chest Bottom Drawer Bottom",
-      "sha256": "21bfec6fcaf94044cb7b00029fe08119c14ec723a66ca00cf59a7a23b17b7e8a",
+      "sha256": "09a7c5964f948a717c07343cfceebcf6834aa1d8dd658f41119c271784d163c9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 663600.0,
@@ -1099,7 +1099,7 @@
     {
       "file": "mdf/Small_Chest_Facade_1.dxf",
       "name": "Small Chest Facade 1",
-      "sha256": "362947f53d0559633577e95d1489b27e82c85616333745c0fcbc11d274f899c4",
+      "sha256": "02332a4f33796df8d10402066f392053dcb1c93fc217ffb7966b6ca3cf5d4304",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 769671.0,
@@ -1110,7 +1110,7 @@
     {
       "file": "oak_13/Small_Chest_Middle_Drawer_Side_Left.dxf",
       "name": "Small Chest Middle Drawer Side Left",
-      "sha256": "8893540d58438acc4fae9b60808257feeda8403a92daf0bc4d55c0c64bfa893f",
+      "sha256": "6686bef559ad309e25ef6eca225b54ae2cca5ca8ef4460289f56ee60ef8dcefb",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 798846.3849616209,
@@ -1121,7 +1121,7 @@
     {
       "file": "oak_13/Small_Chest_Middle_Drawer_Side_Right.dxf",
       "name": "Small Chest Middle Drawer Side Right",
-      "sha256": "5aede03cdaa7982f9f6799b8ad170d581689dfdee670f8e7efa40ed743739859",
+      "sha256": "6c129fb8b4665acf6363bf7df24f5bb161d20ddc803409ab62d561903462dd43",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 798846.3849616209,
@@ -1132,7 +1132,7 @@
     {
       "file": "oak_13/Small_Chest_Middle_Drawer_Back.dxf",
       "name": "Small Chest Middle Drawer Back",
-      "sha256": "2c655b66fd474da13930f404a7ad15478c7f16df447eedef24928119adab4a16",
+      "sha256": "2231de316b5a351d0216fe519a2d2e290bc7fc26df3fd3368c0beb47fec082fc",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 281282.49999999994,
@@ -1143,7 +1143,7 @@
     {
       "file": "oak_7/Small_Chest_Middle_Drawer_Bottom.dxf",
       "name": "Small Chest Middle Drawer Bottom",
-      "sha256": "33471ea535b48ff1960587ff503a1f1077c4b8c7e6326a389e70c788b5122d48",
+      "sha256": "9132a1f49a480d0bb9166ff7ae4614558aec2bf8c88e17496c6becd0245618dc",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 663600.0,
@@ -1154,7 +1154,7 @@
     {
       "file": "walnut_19/Small_Chest_Bottom_2.dxf",
       "name": "Small Chest Bottom 2",
-      "sha256": "0005681e88fc9f37b98c5aea49341003d464d58dfac58d84bc3d0c145057b2c7",
+      "sha256": "84334eb539ecf71e81aced89fe1f3779182678cf771419027fc9cc1c8c490c27",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 83752.0,
@@ -1165,7 +1165,7 @@
     {
       "file": "oak_13/Small_Chest_Top_Drawer_Side_Left.dxf",
       "name": "Small Chest Top Drawer Side Left",
-      "sha256": "73eea6a8d2f4a8af03ce162679a1bd78e4d62af6edf65164fc7736165cede098",
+      "sha256": "be0eeb5f99b63192c27f38c8931954b2088032476d5f6f88dab274c69388784b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 298801.38496162096,
@@ -1176,7 +1176,7 @@
     {
       "file": "oak_13/Small_Chest_Top_Drawer_Side_Right.dxf",
       "name": "Small Chest Top Drawer Side Right",
-      "sha256": "d0acd1c8d4effd7d545ae57787680fd66247c44928282a5996417553c3f586fa",
+      "sha256": "f7fda2e66aaa82a7f551930f5541e0ea13097cdb491a668c26822960afa71c31",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 298801.38496162096,
@@ -1187,7 +1187,7 @@
     {
       "file": "oak_13/Small_Chest_Top_Drawer_Back.dxf",
       "name": "Small Chest Top Drawer Back",
-      "sha256": "f21121bb30bb7e656c610bd4c20e4ec18f731609621d1d44b63657486bfaae70",
+      "sha256": "0ce763773d5e5ac84edc25d78f79b98833417f14e8897d3886a93ba930ad02da",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 87387.5,
@@ -1198,7 +1198,7 @@
     {
       "file": "oak_7/Small_Chest_Top_Drawer_Bottom.dxf",
       "name": "Small Chest Top Drawer Bottom",
-      "sha256": "019205f9040672d62ca84448baadf0450212d01e97a12993d0d555de8afecfa2",
+      "sha256": "18f0cec924b22ee9e3de81abfbd809c64bd4f4ec866274ceb775ec7cec358e8f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 663600.0,
@@ -1209,7 +1209,7 @@
     {
       "file": "walnut_19/Small_Chest_Facade_2.dxf",
       "name": "Small Chest Facade 2",
-      "sha256": "a5ae05c041beb2cd5db29f229a2059ec01ca708270213901ab01cc4f0e879feb",
+      "sha256": "d993b319ec2f1ce8bd4e1f08f5bad9a414f416f30eae93640ca585a389039e0a",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 338617.99999999994,
@@ -1220,95 +1220,95 @@
     {
       "file": "walnut_19/Round_Clamp_1_Layer_1.dxf",
       "name": "Round Clamp 1 Layer 1",
-      "sha256": "01dc86bd23e3d1ec767d61d932b2b3eff382bcb1b840912f13b0197a0adb9569",
+      "sha256": "4b7fbdd05d1b86b2cb5edb99489bbadd93fda5310d22d8714580b23536c33fb0",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 102687.26558184015,
-      "dxf_volume_mm3": 102687.26558184023,
+      "python_volume_mm3": 102000.4386059577,
+      "dxf_volume_mm3": 102000.43860595771,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_1_Layer_2.dxf",
       "name": "Round Clamp 1 Layer 2",
-      "sha256": "9532355199f05ebd5d6ce443449dc2ab556dd138f6895806443b826810e12df8",
+      "sha256": "8f69f40da47c6a1688b7b9b71067e1e8dfc75bfd75446e712d4f8ace969a546b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 101443.1948910186,
-      "dxf_volume_mm3": 101443.19489101865,
+      "python_volume_mm3": 100756.36791513611,
+      "dxf_volume_mm3": 100756.36791513611,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_1_Layer_3.dxf",
       "name": "Round Clamp 1 Layer 3",
-      "sha256": "0ddf1eb725844af99a4e5f0ce125fe32f687bf150b3ebd7515529e069159133b",
+      "sha256": "edd897170ac66070db65ed1017429a8568321ef82b7f4037885395e122ca1969",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 101443.1948910186,
-      "dxf_volume_mm3": 101443.19489101865,
+      "python_volume_mm3": 100756.36791513611,
+      "dxf_volume_mm3": 100756.36791513611,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_1_Layer_4.dxf",
       "name": "Round Clamp 1 Layer 4",
-      "sha256": "f75e73e34cab3c54098c388b0565eb6bf859b92737b80206f9b00b438a75131b",
+      "sha256": "147b2d6a6388b128f1cf580a171bb86c58f2116b323117e2db68267cc89e8f0d",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 102687.26558184017,
-      "dxf_volume_mm3": 102687.2655818402,
+      "python_volume_mm3": 102000.43860595768,
+      "dxf_volume_mm3": 102000.43860595772,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_2_Layer_1.dxf",
       "name": "Round Clamp 2 Layer 1",
-      "sha256": "83aeb71c2c8f6ba1598ec0167c20c10218886397c118f9814f913352e8a41816",
+      "sha256": "b4b4fe6daa830d774a91119fd44d501116f09cc85a86d7ed10f4285c3d02ea5a",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 90236.9792895626,
-      "dxf_volume_mm3": 90236.97928956259,
+      "python_volume_mm3": 96222.03148693356,
+      "dxf_volume_mm3": 96222.03148693357,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_2_Layer_2.dxf",
       "name": "Round Clamp 2 Layer 2",
-      "sha256": "c127e04ae767064ff91bfa6a8e5ed4cfc8239b4b3d0df5bc11fa95b40f5413cb",
+      "sha256": "bbbc879a28697e5a2ff76414cede04df07dcc0db087dde37edc635f97d2d9009",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 88992.90859874099,
-      "dxf_volume_mm3": 88992.90859874102,
+      "python_volume_mm3": 94977.96079611199,
+      "dxf_volume_mm3": 94977.96079611199,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_2_Layer_3.dxf",
       "name": "Round Clamp 2 Layer 3",
-      "sha256": "7158b8fb47f53f76b88fd0e82d499b6a4bd38c73c40e6096945b33ac7c7d98b6",
+      "sha256": "fa68e778b52eac7217eb02776f961967a7c3659c6c327d3c5e07fe5e78b658b7",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 88992.908598741,
-      "dxf_volume_mm3": 88992.90859874102,
+      "python_volume_mm3": 94977.96079611198,
+      "dxf_volume_mm3": 94977.96079611199,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "walnut_19/Round_Clamp_2_Layer_4.dxf",
       "name": "Round Clamp 2 Layer 4",
-      "sha256": "1d180aa9784bff77ebfa81ff5d13f923f6d0a725eb9c15024fda64dfe14eb728",
+      "sha256": "17bf7cf3070cf985da5c835035cdf2b5779b957cec1954e3af71cabed4b04c71",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 90236.97928956259,
-      "dxf_volume_mm3": 90236.97928956259,
+      "python_volume_mm3": 96222.03148693357,
+      "dxf_volume_mm3": 96222.03148693356,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "mdf/Storage_Chest_Bottom_1.dxf",
       "name": "Storage Chest Bottom 1",
-      "sha256": "b2ca54acfa82bba1e58d1d53b6c3f49d36600d9d1bac9178084a6a5aa32aafb6",
+      "sha256": "c2302c1abeff10fcabc6a82b895d4f5479103f53ba099af075a6dce6f1abfd8d",
       "extra_mm3": 5654.866776461629,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4666075.96519719,
@@ -1320,7 +1320,7 @@
     {
       "file": "mdf/Storage_Chest_Front_1.dxf",
       "name": "Storage Chest Front 1",
-      "sha256": "6bc4c5b310c96b3c6102c75a79569a9487382a0be73d851ad0e5fc261b2927e2",
+      "sha256": "87a5b1a7969d24e2c3b4568d632afd5e4d1d8b3a1d683ab764bbbe34c7e3cd91",
       "extra_mm3": 3392.9200658770214,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7310974.619901182,
@@ -1332,7 +1332,7 @@
     {
       "file": "mdf/Storage_Chest_Back_1.dxf",
       "name": "Storage Chest Back 1",
-      "sha256": "c1e96a2384f06d5ad9012bc0fce6ad40f84cb314a32776da280c5e5130b3b287",
+      "sha256": "fa93e7962a3e6ec1e182c9f765ba5801b3e948d4abbcf3d7e69028fca54aa003",
       "extra_mm3": 3392.9200658770214,
       "missing_mm3": 0.0,
       "python_volume_mm3": 7310974.61990118,
@@ -1344,7 +1344,7 @@
     {
       "file": "mdf/Storage_Chest_Side_1_Left.dxf",
       "name": "Storage Chest Side 1 Left",
-      "sha256": "d859d2e02b10629f42ba8569c90b943d165d9fbe0dc8947bf775afba8f77b258",
+      "sha256": "82278b43c0a6805c95f0ceb326010aea025c4c037b912381c9b1caa93b6879bf",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1922565.6639472973,
@@ -1355,7 +1355,7 @@
     {
       "file": "mdf/Storage_Chest_Side_1_Right.dxf",
       "name": "Storage Chest Side 1 Right",
-      "sha256": "ea1571891f0408a06fbd8ce86b51a08684771c7addca0a34c4ca8ff2dfb67da4",
+      "sha256": "5877e56f6f469a1c4dc5ca10876708f78993eefc890574a1f830b52440bfe36c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1922565.6639472973,
@@ -1366,7 +1366,7 @@
     {
       "file": "mdf/Storage_Chest_Lid_1.dxf",
       "name": "Storage Chest Lid 1",
-      "sha256": "c66bd62e8cd0b7826ce733ed1bacf83e88484f7b15dc1cf688d052778326dde6",
+      "sha256": "e4e87ae1ee594ff6ad1015b499efbc5ab22234408f38b3e51bcbe18bb0592073",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 5544000.0,
@@ -1377,7 +1377,7 @@
     {
       "file": "mdf/Storage_Chest_Bottom_Support.dxf",
       "name": "Storage Chest Bottom Support",
-      "sha256": "b5368f518490e0b2e67bd27cae3a8c9db193881a2841f9cc98703093f8f6c3fd",
+      "sha256": "e8aefcc775e3eb4a84b1f7f082370e9847ef482bc89c764a477b33778e0ca26f",
       "extra_mm3": 2261.9467105846516,
       "missing_mm3": 0.0,
       "python_volume_mm3": 129498.05328941536,
@@ -1388,8 +1388,8 @@
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "16e01d82ec5961712aa537a381eb77b82065ad84f7cef26228d18a344aa2b835",
-  "scope": "DXF sheet geometry; Python stock thickness, assembly transforms, and non-DXF hardware. Geometry comparison only; DXF EDGE_BANDING controls preview side-face colours.",
+  "model_sha256": "dc06d86ce956e234ee31570abf7aef20cda94d30a1f977c600a7bac9383cc921",
+  "scope": "DXF supplies sheet geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
       "id": "/0/0",
@@ -5522,7 +5522,7 @@
           0.0,
           1.0,
           0.0,
-          550.0
+          550.5
         ],
         [
           0.0,
@@ -5553,7 +5553,7 @@
           0.0,
           1.0,
           0.0,
-          550.0
+          550.5
         ],
         [
           0.0,
@@ -5584,7 +5584,7 @@
           0.0,
           1.0,
           0.0,
-          550.0
+          550.5
         ],
         [
           0.0,
@@ -5615,7 +5615,7 @@
           0.0,
           1.0,
           0.0,
-          550.0
+          550.5
         ],
         [
           0.0,
@@ -5639,6 +5639,68 @@
       "dxf": "walnut_19/Table_Side_1_Left_14mm.dxf"
     },
     {
+      "id": "/2/2/4",
+      "name": "Table Side 1 Left Outer Veneer",
+      "matrix": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          550.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          668.6
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          280.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/2/5",
+      "name": "Table Side 1 Left Inner Veneer",
+      "matrix": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          568.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          668.6
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          280.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
       "id": "/2/3/0",
       "name": "Table Side 1 Right 19mm",
       "matrix": [
@@ -5646,7 +5708,7 @@
           0.0,
           -1.0,
           0.0,
-          2050.0
+          2049.5
         ],
         [
           0.0,
@@ -5677,7 +5739,7 @@
           0.0,
           -1.0,
           0.0,
-          2050.0
+          2049.5
         ],
         [
           0.0,
@@ -5708,7 +5770,7 @@
           0.0,
           -1.0,
           0.0,
-          2050.0
+          2049.5
         ],
         [
           0.0,
@@ -5739,7 +5801,7 @@
           0.0,
           -1.0,
           0.0,
-          2050.0
+          2049.5
         ],
         [
           0.0,
@@ -5761,6 +5823,68 @@
         ]
       ],
       "dxf": "walnut_19/Table_Side_1_Right_14mm.dxf"
+    },
+    {
+      "id": "/2/3/4",
+      "name": "Table Side 1 Right Outer Veneer",
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          2050.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          668.6
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          280.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/3/5",
+      "name": "Table Side 1 Right Inner Veneer",
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          2031.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          668.6
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          280.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
     },
     {
       "id": "/2/4",
