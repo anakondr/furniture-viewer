@@ -9,6 +9,11 @@ Downloads are the original generated STEP, STL, DXF and cutting-list files.
 Comparison findings describe differences in the DXF reconstruction, including
 edge drilling that is not represented in the DXF machining layers.
 
+Safe Storage uses a single lid and three trial Blum 70T3550.TL hinge positions
+with 173H7100 plates. Cup recesses are on lid face B. Plate pilots are on the
+inside of Back 1, face A. Confirm the hardware for horizontal use and provide a
+separate lid support before building. The lid animation is illustrative.
+
 Each curved Table Side 1 is 19 mm thick, including the two 0.5 mm
 walnut veneers on the 18 mm core. All three assembly views use the
 fitted Python veneers. The sheet parts list, cutting plans and CNC
