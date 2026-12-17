@@ -54,11 +54,12 @@ Housing/stand details are illustrative. This is not an exact clearance model.
 Dimensions: https://www.acer.com/ro-ro/predator/monitors/xb1/pdp/UM.HX1EE.A01
 Stand reference: https://c1.neweggimages.com/ProductImageCompressAll1280/24-011-082_R09.jpg
 
-BackFlip: one opening 138 mm right of centre, 80 mm from the rear edge.
-The body clears the centre frame plank by 10.5 mm. The owner-requested rear
-margin is below EVOline's stated >90 mm installation clearance.
-Circle80 holes: equal 100 mm margins from the nearest side and rear edges;
-centres are 140 mm from both edges. Monitor placement:
+Check Shelves Middle 2 before cutting. The EVOline BackFlip opening has
+82 mm of material behind it. EVOline specifies more than 90 mm.
+Back 1 spans Top 2 to Bottom 1. Three rear screws pass through the 13 mm
+oak back into the 267 mm deep middle shelf. The Circle80 on Bottom 1
+remains directly below the BackFlip. The two tabletop Circle80 holes
+have equal 100 mm margins from the side and rear edges. Monitor placement:
 rear edges 27 mm (Dell) and 67 mm (Acer) from the tabletop rear.
 Both monitor stands below 25 mm clear the closed socket
 covers by at least 10 mm. The raised screens may overhang this area.
