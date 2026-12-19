@@ -97,3 +97,14 @@ nav button:hover{color:#153831}
  #viewport.show-scene #canvas{position:relative;flex:1;min-height:0}
  #viewport.show-scene canvas{position:absolute;inset:0}
 }
+
+#joinery-key{position:absolute;bottom:14px;right:14px;display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #c9d5d1;border-radius:7px;background:#fffffff2;color:#203d36;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+#joinery-key::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4a0b;box-shadow:inset 0 0 0 1px #b93000}
+@media(min-width:701px) and (max-width:1160px){
+ .source-switch button{min-width:44px;padding:5px 7px}
+ #file-toolbar:has(label:not([hidden])){top:60px}
+}
+@media(max-width:700px){
+ #joinery-key{bottom:8px;right:8px;font-size:12px;padding:5px 9px}
+ #viewport.show-scene #appearance-control{order:-1}
+}

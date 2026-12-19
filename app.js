@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
+import {ScrewOverlay} from './joinery.js?v=joinery-171';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -60,7 +61,8 @@ function sceneStatus() {
 function savePreviewCamera(){previewCameras.set(tab,{position:camera.position.toArray(),target:controls.target.toArray(),up:camera.up.toArray(),near:camera.near,far:camera.far,zoom:camera.zoom,viewMode,viewHeight});cameraPreferences.save(previewCameras);}
 function restorePreviewCamera(){const saved=previewCameras.get(tab);if(!saved){viewMode='isometric';fit(assembly);return;}viewMode=saved.viewMode;selectCamera();viewHeight=saved.viewHeight;camera.position.fromArray(saved.position);camera.up.fromArray(saved.up);camera.zoom=saved.zoom;camera.near=saved.near;camera.far=saved.far;controls.target.fromArray(saved.target);resize();configureControls();}
 const geometryCache=new Map(),ghostGeometryCache=new Map();
-const walnutEnabled={value:0},finishEnabled={value:0};
+const walnutEnabled={value:0},finishEnabled={value:0},joineryEnabled={value:0};
+let screws;
 function colorAttribute(bytes){
  const a=new Float32Array(bytes.length);const c=new THREE.Color();
  for(let i=0;i<bytes.length;i+=3){c.setRGB(bytes[i]/255,bytes[i+1]/255,bytes[i+2]/255,THREE.SRGBColorSpace);a.set([c.r,c.g,c.b],i);}
@@ -197,6 +199,13 @@ function prepareTransparency(material){
    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(walnutEnabled>.5&&walnutFace>3.5){vec2 p=abs(walnutNormal.y)>.5?walnutPosition.xz:walnutPosition.xy;float grain=walnutFbm(vec2(p.x*.012,p.y*.24+walnutNoise(p*.013)*2.5));diffuseColor.rgb*=.79+.4*grain;}else if(walnutEnabled>.5&&walnutFace>.99){diffuseColor.rgb=walnutFace>1.5?oakColour(walnutPosition,normalize(walnutNormal)):walnutColour(walnutPosition,normalize(walnutNormal));}\nif(finishEnabled>.5&&finishFace>-.5){if(finishFace<.5)diffuseColor.rgb=vec3(.0284,.2159,.8469);else if(finishFace>1.5)diffuseColor.rgb=finishTint;}');
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(walnutEnabled>.5&&walnutFace>.99){roughnessFactor=(walnutFace>1.5?.62:.48)+.12*walnutNoise(walnutPosition.xy*vec2(.02,.8));}\nif(finishEnabled>.5&&finishFace>-.5){roughnessFactor=finishFace>.5?.25:.9;}');
   }
+  shader.uniforms.joineryEnabled=joineryEnabled;
+  const paleColour=material.isMeshStandardMaterial
+    ? 'vec3(.76,.83,.87) * (.86 + .18 * dot(normal,normalize(vec3(.4,.7,1.))))'
+    : 'vec3(.30,.40,.45)';
+  shader.fragmentShader='uniform float joineryEnabled;\n'+shader.fragmentShader.replace(
+   '#include <colorspace_fragment>',
+   `if(joineryEnabled>.5)gl_FragColor.rgb=${paleColour};\n#include <colorspace_fragment>`);
   shader.uniforms.transparencyPass=transparencyPass;
   shader.uniforms.transparencyDistance=transparencyDistance;shader.uniforms.transparencyRange=transparencyRange;shader.uniforms.transparencyOrthographic=transparencyOrthographic;
   shader.uniforms.frontDepth=frontDepth;shader.uniforms.transparencySize=transparencySize;
@@ -279,6 +288,7 @@ function showTab(next){
  $('files-panel').hidden=tab!=='files';
  $('viewport').hidden=!preview&&tab!=='files';$('source-control').hidden=!preview;$('projection-control').hidden=!preview;
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
+ $('joinery-key').hidden=true;
  $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
@@ -390,16 +400,46 @@ $('drawing').addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom
 $('drawing').onpointerdown=e=>{if(!svg)return;drag=point(e.clientX,e.clientY);$('drawing').setPointerCapture(e.pointerId);};$('drawing').onpointermove=e=>{if(!drag)return;const p=point(e.clientX,e.clientY);view[0]+=drag.x-p.x;view[1]+=drag.y-p.y;drawDxf();};$('drawing').onpointerup=$('drawing').onpointercancel=()=>drag=null;
 $('zoom-in').onclick=()=>zoom(1/1.25);$('zoom-out').onclick=()=>zoom(1.25);$('zoom-fit').onclick=()=>{view=[...full];drawDxf();};for(const [id,checked] of [['layers-all',true],['layers-none',false]])$(id).onclick=()=>{for(const c of $('layers').querySelectorAll('input')){c.checked=checked;c.onchange();}};
 function resize(){const r=$('canvas').getBoundingClientRect();if(r.width&&r.height){renderer.setSize(r.width,r.height);if(camera.isPerspectiveCamera)camera.aspect=r.width/r.height;else{camera.left=-viewHeight*r.width/r.height/2;camera.right=-camera.left;camera.top=viewHeight/2;camera.bottom=-camera.top;}camera.updateProjectionMatrix();}drawDxf();}new ResizeObserver(resize).observe($('viewport'));
-renderer.setAnimationLoop(()=>{if((isAssemblyTab(tab)||fileGroup.visible)&&!document.hidden){controls.update();renderView();}});
+renderer.setAnimationLoop(()=>{
+ if(!(isAssemblyTab(tab)||fileGroup.visible)||document.hidden)return;
+ controls.update();
+ renderView();
+ if(joineryEnabled.value && (fileGroup.visible || objects.size)){
+  const count=screws.draw(renderer,camera,objects,fileGroup.visible?selectedFile.name:null);
+  const key=$('joinery-key');
+  const description=count ? count+' screw'+(count===1?'':'s') : 'No screws on visible parts';
+  if(key.textContent!==description)key.textContent=description;
+  if(key.hidden)key.hidden=false;
+ }
+});
+const appearances=['preview','wood','finish','joinery'];
+function setAppearance(mode){
+ walnutEnabled.value=Number(mode==='wood'||mode==='finish');
+ finishEnabled.value=Number(mode==='finish');
+ joineryEnabled.value=Number(mode==='joinery');
+ if(joineryEnabled.value&&!screws)screws=new ScrewOverlay(manifest.joinery);
+ $('joinery-key').hidden=true;
+ for(const name of appearances)$('appearance-'+name).setAttribute('aria-pressed',String(name===mode));
+ style();
+}
+for(const mode of appearances)$('appearance-'+mode).onclick=()=>{
+ if(!manifest)return;
+ setAppearance(mode);
+ const url=new URL(location.href);
+ if(mode==='preview')url.searchParams.delete('appearance');
+ else url.searchParams.set('appearance',mode);
+ history.replaceState(history.state,'',url);
+};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{viewMode=b.dataset.view;fit(assembly);});
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>navigateTab(b.dataset.tab));$('fit').onclick=()=>fit();for(const mode of ['preview','wood','finish'])$('appearance-'+mode).onclick=()=>{walnutEnabled.value=mode==='preview'?0:1;finishEnabled.value=mode==='finish'?1:0;for(const name of ['preview','wood','finish'])$('appearance-'+name).setAttribute('aria-pressed',String(name===mode));style();};$('alpha').oninput=style;$('edges').onchange=style;$('file-alpha').oninput=fileOpacity;$('filter').oninput=files;$('parts-filter').oninput=partsList;$('python').onclick=()=>{if(source!=='python')switchSource('python');};$('dxf').onclick=()=>{if(source!=='dxf')switchSource('dxf');};$('stp').onclick=()=>{if(source!=='stp')switchSource('stp');};$('expand').onclick=()=>{collapsed.clear();tree();};$('collapse').onclick=()=>{collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));tree();};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>navigateTab(b.dataset.tab));$('fit').onclick=()=>fit();
+$('alpha').oninput=style;$('edges').onchange=style;$('file-alpha').oninput=fileOpacity;$('filter').oninput=files;$('parts-filter').oninput=partsList;$('python').onclick=()=>{if(source!=='python')switchSource('python');};$('dxf').onclick=()=>{if(source!=='dxf')switchSource('dxf');};$('stp').onclick=()=>{if(source!=='stp')switchSource('stp');};$('expand').onclick=()=>{collapsed.clear();tree();};$('collapse').onclick=()=>{collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));tree();};
 export async function startViewer(selectedProject) {
  project=selectedProject;
  projectBase=new URL(project.path,location.href);
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json',projectBase));
+ manifest=await json(new URL('manifest.json?v=joinery-171',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
@@ -408,6 +448,9 @@ export async function startViewer(selectedProject) {
  }
  values=[...manifest.values];
  $('alpha').value=1;
+ $('appearance-joinery').hidden=!manifest.joinery;
+ const chosen=new URLSearchParams(location.search).get('appearance');
+ if(appearances.includes(chosen)&&!$('appearance-'+chosen).hidden)setAppearance(chosen);
  $('build-info').textContent=project.name+' · Published '+new Date(manifest.built).toLocaleString()+' · design '+manifest.modelSha256.slice(0,12);
  if(manifest.description){
   $('project-note').hidden=false;
