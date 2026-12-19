@@ -1,0 +1,225 @@
+{
+  "gap_width_mm": 10.0,
+  "edge_margin_mm": 10.0,
+  "scope": "Equal sheet-edge margin and gap between full machining envelopes, including minimum blank sizes; annotations excluded. No tool-radius compensation applied.",
+  "sheets": [
+    {
+      "file": "sheets/plywood_15_sheet_01.dxf",
+      "material": "plywood 15",
+      "width": 2440.0,
+      "height": 1220.0,
+      "placements": [
+        {
+          "part": "plywood_15/Box_Front_And_Back.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            10.0,
+            10.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            10.0,
+            10.0,
+            770.0,
+            570.0
+          ],
+          "handles": [
+            "32",
+            "33",
+            "34",
+            "35"
+          ],
+          "label": 1
+        },
+        {
+          "part": "plywood_15/Box_Front_And_Back.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            10.0,
+            590.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            10.0,
+            590.0,
+            770.0,
+            570.0
+          ],
+          "handles": [
+            "39",
+            "3A",
+            "3B",
+            "3C"
+          ],
+          "label": 2
+        },
+        {
+          "part": "plywood_15/Box_Side.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            790.0,
+            10.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            790.0,
+            10.0,
+            800.0,
+            200.0
+          ],
+          "handles": [
+            "40",
+            "41",
+            "42",
+            "43"
+          ],
+          "label": 3
+        },
+        {
+          "part": "plywood_15/Box_Side.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1600.0,
+            10.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            1600.0,
+            10.0,
+            800.0,
+            200.0
+          ],
+          "handles": [
+            "47",
+            "48",
+            "49",
+            "4A"
+          ],
+          "label": 4
+        },
+        {
+          "part": "plywood_15/Box_Top_And_Bottom.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            790.0,
+            220.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            790.0,
+            220.0,
+            570.0,
+            200.0
+          ],
+          "handles": [
+            "4E",
+            "4F",
+            "50",
+            "51"
+          ],
+          "label": 5
+        },
+        {
+          "part": "plywood_15/Box_Top_And_Bottom.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1370.0,
+            220.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            1370.0,
+            220.0,
+            570.0,
+            200.0
+          ],
+          "handles": [
+            "55",
+            "56",
+            "57",
+            "58"
+          ],
+          "label": 6
+        }
+      ]
+    }
+  ]
+}

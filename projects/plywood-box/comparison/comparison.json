@@ -1,0 +1,231 @@
+{
+  "tolerance_mm3": 1e-05,
+  "parts": [
+    {
+      "file": "plywood_15/Box_Side.dxf",
+      "name": "Box Side",
+      "sha256": "0fefad955309d598cd7ec404c5829d52bd79de66ceaba11bcad79eb91691513f",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 2400000.0,
+      "dxf_volume_mm3": 2400000.0,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Box_Top_And_Bottom.dxf",
+      "name": "Box Top And Bottom",
+      "sha256": "a13b5fdffe6bc2d018572ab09d6ca3a660c2a076de532c1143e8359882a09722",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 1710000.0,
+      "dxf_volume_mm3": 1710000.0,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Box_Front_And_Back.dxf",
+      "name": "Box Front And Back",
+      "sha256": "efbd1d5d36aa8b3152628735553868fbd5fe80890632ebf10231ec94276ca5bd",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 6583500.0,
+      "dxf_volume_mm3": 6583500.0,
+      "omitted_edge_holes": 0,
+      "matches": true
+    }
+  ],
+  "unmapped_files": [],
+  "model_sha256": "e11391677a66db5295ebb96e3ebe5298de09151fed6566f315d431fb9e3262e2",
+  "scope": "DXF supplies sheet geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
+  "instances": [
+    {
+      "id": "/0/0",
+      "name": "Box Side",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Box_Side.dxf"
+    },
+    {
+      "id": "/0/1",
+      "name": "Box Side",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          585.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Box_Side.dxf"
+    },
+    {
+      "id": "/0/2",
+      "name": "Box Top And Bottom",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          585.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Box_Top_And_Bottom.dxf"
+    },
+    {
+      "id": "/0/3",
+      "name": "Box Top And Bottom",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          585.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          785.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Box_Top_And_Bottom.dxf"
+    },
+    {
+      "id": "/0/4",
+      "name": "Box Front And Back",
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          585.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Box_Front_And_Back.dxf"
+    },
+    {
+      "id": "/0/5",
+      "name": "Box Front And Back",
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          585.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          185.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Box_Front_And_Back.dxf"
+    }
+  ],
+  "matching_parts": 3,
+  "total_parts": 3
+}

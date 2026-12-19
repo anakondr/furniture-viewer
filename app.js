@@ -6,8 +6,14 @@ const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
 async function json(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error(`Cannot load ${url}: ${r.status}`);return r.json();}
+let project, projectBase;
+function assetUrl(path) {
+ const url = new URL(path, projectBase);
+ url.searchParams.set('snapshot', manifest.modelSha256 + '-' + manifest.built);
+ return url.href;
+}
 const cached=new Map();
-function data(url){const asset=new URL(url,location.href);asset.searchParams.set('snapshot',manifest.modelSha256+'-'+manifest.built);url=asset.href;if(!cached.has(url))cached.set(url,json(url).catch(e=>{cached.delete(url);throw e;}));return cached.get(url);}
+function data(url){url=assetUrl(url);if(!cached.has(url))cached.set(url,json(url).catch(e=>{cached.delete(url);throw e;}));return cached.get(url);}
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -32,15 +38,21 @@ function configureControls(){
 }
 configureControls();
 const assembly=new THREE.Group(), fileGroup=new THREE.Group();scene.add(assembly,fileGroup);fileGroup.visible=false;
-let tab='assembly', source='python', manifest, rows=[], objects=new Map(), values=[], collapsed=new Set(), visibility=new Map(), sourceRequest=0, fileRequest=0, selectedFile=null;
-const visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+location.pathname.replace(/index\.html$/, ''));
-let previewAssembly='assembly';
-const cameraPreferences=new CameraPreferences('furniture-camera-v1:'+location.pathname.replace(/index\.html$/, ''));
-const previewCameras=cameraPreferences.load();
+let tab=null, source=null, manifest, rows=[], objects=new Map(), values=[], collapsed=new Set(), visibility=new Map(), sourceRequest=0, fileRequest=0, selectedFile=null;
+let visibilityPreferences, cameraPreferences, previewCameras, previewAssembly;
 window.addEventListener('pagehide',()=>{if(isAssemblyTab(tab)&&objects.size)savePreviewCamera();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&isAssemblyTab(tab)&&objects.size)savePreviewCamera();});
-function isAssemblyTab(name){return name==='assembly'||name==='clamps'||name==='storage';}
-function inAssembly(id){if(id==='/clamp-reference'||id.startsWith('/clamp-reference/'))return previewAssembly==='clamps';const groups=manifest?.assemblies||[];const entries=groups.filter(entry=>previewAssembly==='clamps'?entry.name.startsWith('Round Clamp'):previewAssembly==='storage'?entry.name==='Storage Chest':entry.name==='Furniture');return !groups.length||entries.some(entry=>entry.roots.some(root=>id===root||id.startsWith(root+'/')));}
+function isAssemblyTab(name){return project?.scenes.some(scene=>scene.id===name);}
+const groupsByScene=new Map();
+function sceneGroups(id) {return groupsByScene.get(id)||[];}
+function inAssembly(id) {
+ if(id==='/clamp-reference'||id.startsWith('/clamp-reference/'))return previewAssembly==='clamps';
+ return sceneGroups(previewAssembly).some(group=>group.roots.some(root=>id===root||id.startsWith(root+'/')));
+}
+function sceneStatus() {
+ const count = rows.filter(row=>!row.group && inAssembly(row.id)).length;
+ status(source ? (source==='python'?'Python':source.toUpperCase())+' · '+count+' part instances · Millimetres' : 'Loading assembly…');
+}
 function savePreviewCamera(){previewCameras.set(tab,{position:camera.position.toArray(),target:controls.target.toArray(),up:camera.up.toArray(),near:camera.near,far:camera.far,zoom:camera.zoom,viewMode,viewHeight});cameraPreferences.save(previewCameras);}
 function restorePreviewCamera(){const saved=previewCameras.get(tab);if(!saved){viewMode='isometric';fit(assembly);return;}viewMode=saved.viewMode;selectCamera();viewHeight=saved.viewHeight;camera.position.fromArray(saved.position);camera.up.fromArray(saved.up);camera.zoom=saved.zoom;camera.near=saved.near;camera.far=saved.far;controls.target.fromArray(saved.target);resize();configureControls();}
 const geometryCache=new Map(),ghostGeometryCache=new Map();
@@ -65,7 +77,7 @@ function veneerGeometry(g,mask,finish){
 }
 function geometries(payload,url){
  const result={};
- if(payload.positions?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.positions,3));g.setAttribute('color',colorAttribute(payload.colors));if(payload.normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(payload.normals,3));else g.computeVertexNormals();const marker=manifest.walnutColor||[89,82,53],oak=manifest.oakColor||[241,229,172],isOak=(manifest.oakMeshes||[]).includes(url);const mask=new Float32Array(payload.colors.length/3);for(let i=0;i<mask.length;i++)mask[i]=marker.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?1:(isOak&&oak.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?2:0);g.setAttribute('walnutMask',new THREE.BufferAttribute(mask,1));
+ if(payload.positions?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.positions,3));g.setAttribute('color',colorAttribute(payload.colors));if(payload.normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(payload.normals,3));else g.computeVertexNormals();const marker=manifest.walnutColor||[89,82,53],oak=manifest.oakColor||[241,229,172],isOak=(manifest.oakMeshes||[]).includes(url);const ply=manifest.plywoodColor;const mask=new Float32Array(payload.colors.length/3);for(let i=0;i<mask.length;i++)mask[i]=marker.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?1:(isOak&&oak.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?2:(ply&&ply.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?4:0));g.setAttribute('walnutMask',new THREE.BufferAttribute(mask,1));
  const finish=manifest.finishMeshes?.[url],fm=new Float32Array(mask.length).fill(-1),fc=new Float32Array(payload.colors.length),colour=new THREE.Color();
  if(finish?.veneer)veneerGeometry(g,mask,finish);
  if(finish)for(let i=0;i<mask.length;i+=3){const zs=[payload.positions[i*3+2],payload.positions[(i+1)*3+2],payload.positions[(i+2)*3+2]];const side=zs.every(z=>Math.abs(z-finish.thickness)<1e-5)?'A':zs.every(z=>Math.abs(z)<1e-5)?'B':null;const value=side?finish[side]:(finish.A||finish.B);const paint=value?.split('|')[0];const state=!value?0:paint==='pu'?1:2;if(state===2)colour.set(paint);for(let j=0;j<3;j++){fm[i+j]=state;if(state===2)fc.set([colour.r,colour.g,colour.b],(i+j)*3);}}
@@ -133,7 +145,7 @@ function prepareTransparency(material){
    shader.vertexShader='attribute float finishMask;attribute vec3 finishColour;varying float finishFace;varying vec3 finishTint;attribute float walnutMask;varying float walnutFace;varying vec3 walnutPosition;varying vec3 walnutNormal;\n'+shader.vertexShader;
    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
     finishFace=finishMask;finishTint=finishColour;walnutFace=walnutMask;walnutPosition=position;walnutNormal=normal;
-    if(walnutMask>2.5){walnutFace=1.;walnutPosition=vec3(uv,0.);walnutNormal=vec3(0.,0.,1.);}`);
+    if(walnutMask>2.5&&walnutMask<3.5){walnutFace=1.;walnutPosition=vec3(uv,0.);walnutNormal=vec3(0.,0.,1.);}`);
    shader.fragmentShader=`uniform float finishEnabled;varying float finishFace;varying vec3 finishTint;uniform float walnutEnabled;varying float walnutFace;varying vec3 walnutPosition;varying vec3 walnutNormal;
     float walnutHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float walnutNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(walnutHash(i),walnutHash(i+vec2(1,0)),f.x),mix(walnutHash(i+vec2(0,1)),walnutHash(i+vec2(1,1)),f.x),f.y);}
@@ -162,7 +174,7 @@ function prepareTransparency(material){
      return mix(vec3(.23,.12,.047),vec3(.65,.45,.23),tone);
     }
    `+shader.fragmentShader;
-   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(walnutEnabled>.5&&walnutFace>.99){diffuseColor.rgb=walnutFace>1.5?oakColour(walnutPosition,normalize(walnutNormal)):walnutColour(walnutPosition,normalize(walnutNormal));}\nif(finishEnabled>.5&&finishFace>-.5){if(finishFace<.5)diffuseColor.rgb=vec3(.0284,.2159,.8469);else if(finishFace>1.5)diffuseColor.rgb=finishTint;}');
+   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(walnutEnabled>.5&&walnutFace>3.5){vec2 p=walnutPosition.xy;float grain=walnutFbm(vec2(p.x*.012,p.y*.24+walnutNoise(p*.013)*2.5));diffuseColor.rgb*=.79+.4*grain;}else if(walnutEnabled>.5&&walnutFace>.99){diffuseColor.rgb=walnutFace>1.5?oakColour(walnutPosition,normalize(walnutNormal)):walnutColour(walnutPosition,normalize(walnutNormal));}\nif(finishEnabled>.5&&finishFace>-.5){if(finishFace<.5)diffuseColor.rgb=vec3(.0284,.2159,.8469);else if(finishFace>1.5)diffuseColor.rgb=finishTint;}');
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(walnutEnabled>.5&&walnutFace>.99){roughnessFactor=(walnutFace>1.5?.62:.48)+.12*walnutNoise(walnutPosition.xy*vec2(.02,.8));}\nif(finishEnabled>.5&&finishFace>-.5){roughnessFactor=finishFace>.5?.25:.9;}');
   }
   shader.uniforms.transparencyPass=transparencyPass;
@@ -233,21 +245,31 @@ function withClampReference(sourceRows){
  const copies=sourceRows.filter(r=>r.id===root||r.id.startsWith(root+'/')).map(r=>({...r,id:copyRoot+r.id.slice(root.length),name:r.id===root?layout.referenceName:r.name,depth:r.depth-rootRow.depth,ghost:layout.ghost===true,matrix:layout.matrices[r.id]||r.matrix,tracks:{}}));
  return [...sourceRows.map(r=>layout.matrices[r.id]&&!(r.id===root||r.id.startsWith(root+'/'))?{...r,matrix:layout.matrices[r.id],tracks:{}}:r),...copies];
 }
-async function switchSource(next){const request=++sourceRequest;status(`Loading ${next.toUpperCase()} assembly…`);try{const nextRows=withClampReference(await data(manifest.sources[next]));const built=await Promise.all(nextRows.filter(r=>!r.group).map(async r=>[r.id,await mesh(r.mesh,r.ghost,r.fullColourGhost)]));if(request!==sourceRequest){for(const [,o] of built)o.traverse(x=>x.material?.dispose());return;}const firstLoad=objects.size===0;clear(assembly);objects=new Map(built);rows=nextRows;if(firstLoad)collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));visibility=visibilityPreferences.restore(rows);for(const row of rows){if(!row.group){const o=objects.get(row.id);o.matrixAutoUpdate=false;assembly.add(o);}}source=next;motion();style();tree();$('python').setAttribute('aria-pressed',String(next==='python'));$('dxf').setAttribute('aria-pressed',String(next==='dxf'));$('stp').setAttribute('aria-pressed',String(next==='stp'));if(firstLoad)restorePreviewCamera();status(`${next.toUpperCase()} assembly · ${built.length} part instances`);}catch(e){fail(e);}}
+async function switchSource(next){const request=++sourceRequest;status(`Loading ${next.toUpperCase()} assembly…`);try{const nextRows=withClampReference(await data(manifest.sources[next]));const built=await Promise.all(nextRows.filter(r=>!r.group).map(async r=>[r.id,await mesh(r.mesh,r.ghost,r.fullColourGhost)]));if(request!==sourceRequest){for(const [,o] of built)o.traverse(x=>x.material?.dispose());return;}const firstLoad=objects.size===0;clear(assembly);objects=new Map(built);rows=nextRows;if(firstLoad)collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));visibility=visibilityPreferences.restore(rows);for(const row of rows){if(!row.group){const o=objects.get(row.id);o.matrixAutoUpdate=false;assembly.add(o);}}source=next;motion();style();tree();$('python').setAttribute('aria-pressed',String(next==='python'));$('dxf').setAttribute('aria-pressed',String(next==='dxf'));$('stp').setAttribute('aria-pressed',String(next==='stp'));if(isAssemblyTab(tab)){if(firstLoad)restorePreviewCamera();sceneStatus();}}catch(e){if(request===sourceRequest){if(!objects.size)sourceRequest=0;fail(e);}}}
 function tree(){const root=$('tree');root.replaceChildren();const displayRows=visibilityRows(rows.filter(r=>inAssembly(r.id)));for(const row of displayRows){if([...collapsed].some(id=>row.displayParent===id||(!row.displayParent&&row.id.startsWith(id+'/'))))continue;const div=document.createElement('div');div.className='tree-row';div.style.paddingLeft=`${row.depth*12}px`;const toggle=document.createElement('button');toggle.textContent=row.group?(collapsed.has(row.id)?'▸':'▾'):'';toggle.disabled=!row.group;toggle.setAttribute('aria-label',`${collapsed.has(row.id)?'Expand':'Collapse'} ${row.name}`);toggle.onclick=()=>{collapsed.has(row.id)?collapsed.delete(row.id):collapsed.add(row.id);tree();};div.append(toggle);const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';const descendants=row.members||(row.group?displayRows.filter(r=>!r.group&&!r.displayParent&&r.id.startsWith(row.id+'/')):[row]);check.checked=descendants.every(r=>visibility.get(r.id));check.indeterminate=!check.checked&&descendants.some(r=>visibility.get(r.id));check.onchange=()=>{for(const d of descendants)visibility.set(d.id,check.checked);visibilityPreferences.save(rows,visibility);style();tree();};label.append(check,document.createTextNode(row.name));div.append(label);root.append(div);}}
 function showTab(next){
- const previous=tab;if(isAssemblyTab(previous)&&next!==previous)savePreviewCamera();tab=next;if(tab==='files')viewMode='isometric';
+ const previous=tab;if(objects.size&&isAssemblyTab(previous)&&next!==previous)savePreviewCamera();tab=next;if(tab==='files')viewMode='isometric';
  const preview=isAssemblyTab(tab);if(preview)previewAssembly=tab;
- const selectedGroups=(manifest?.assemblies||[]).filter(g=>tab==='clamps'?g.name.startsWith('Round Clamp'):tab==='storage'?g.name==='Storage Chest':tab==='assembly'&&g.name==='Furniture');$('excluded-notice').hidden=!preview||!selectedGroups.some(g=>g.included===false);
+ $('excluded-notice').hidden=!preview||!sceneGroups(tab).some(g=>g.included===false);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
- $('assembly-panel').hidden=!preview;$('positions').hidden=tab!=='assembly';$('storage-positions').hidden=tab!=='storage';$('files-panel').hidden=tab!=='files';
+ $('assembly-panel').hidden=!preview;
+ $('viewport').classList.toggle('show-scene',preview);
+ $('positions').hidden=tab!=='assembly'||!manifest.labels.length;
+ $('storage-positions').hidden=tab!=='storage'||!manifest.storageChestPreview;
+ $('files-panel').hidden=tab!=='files';
  $('viewport').hidden=!preview&&tab!=='files';$('source-control').hidden=!preview;$('projection-control').hidden=!preview;
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
  $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
- if(preview){style();tree();}
- if(preview||tab==='files'){resize();if(preview&&previous!==tab)restorePreviewCamera();else if(fileGroup.visible)fit();}
+ if(preview){
+  style();tree();sceneStatus();
+  if(!objects.size&&!sourceRequest)switchSource('python');
+ }else if(tab==='files')status(selectedFile?.name||'Choose an exported file to preview.');
+ else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+' · Millimetres');
+ else if(tab==='parts')status(project.name+' · '+project.pieces+' pieces · Millimetres');
+ else status(project.name+' · DXF reconstruction compared with Python');
+ if(preview||tab==='files'){resize();if(preview&&objects.size&&previous!==tab)restorePreviewCamera();else if(fileGroup.visible)fit();}
  if(tab==='files'&&selectedFile?.kind==='dxf')drawDxf();
 }
 function table(rows){const t=document.createElement('table');rows.forEach((row,i)=>{const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell);}t.append(tr);});return t;}
@@ -258,12 +280,12 @@ function navigationUrl(state){const hash=new URLSearchParams({tab:state.tab});if
 function rememberNavigation(){const state=navigationState();history.replaceState(state,'',navigationUrl(state));}
 function pushNavigation(state){rememberNavigation();history.pushState(state,'',navigationUrl(state));}
 function navigationFromUrl(){const hash=new URLSearchParams(location.hash.slice(1));return {tab:hash.get('tab')||'assembly',part:hash.get('part'),file:hash.get('file')};}
-function navigateTab(next){if(next===tab)return;++fileRequest;pushNavigation({...navigationState(),tab:next});showTab(next);syncPartSelection();}
+function navigateTab(next){if(!manifest||next===tab)return;++fileRequest;pushNavigation({...navigationState(),tab:next});showTab(next);syncPartSelection();}
 async function restoreNavigation(state){
  if(!manifest)return;++fileRequest;
- state=state||navigationFromUrl();const next=['assembly','clamps','storage','plans','parts','files','comparison'].includes(state.tab)?state.tab:'assembly';
+ state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','parts','files','comparison'].includes(state.tab)?state.tab:project.scenes[0].id;
  if(next==='plans'&&tab==='parts'&&selectedPart){state={...state,part:selectedPart};history.replaceState(state,'',navigationUrl(state));}
- $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=state.part||null;
+ $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=manifest.parts.some(p=>p.downloads.dxf==='exports/cnc/'+state.part)?state.part:null;
  if(next==='parts'&&selectedPart){openPlanPart(selectedPart,false,true);}
  else if(next==='files'&&state.file){const file=manifest.files.find(f=>f.url===state.file);if(file)await openFile(file,false);else showTab('files');}
  else{partsList();files();showTab(next);}
@@ -293,12 +315,12 @@ function cuttingPlan(url,index){
  const title=document.createElement('strong');title.textContent=`Cutting plan ${index+1}`;
  const minus=document.createElement('button'),plus=document.createElement('button'),fitButton=document.createElement('button'),percent=document.createElement('span'),hint=document.createElement('span');
  minus.textContent='−';minus.setAttribute('aria-label',`Zoom out cutting plan ${index+1}`);plus.textContent='+';plus.setAttribute('aria-label',`Zoom in cutting plan ${index+1}`);fitButton.textContent='Fit plan';percent.className='plan-zoom';hint.textContent='Hover for name · click for part · drag to pan';hint.className='plan-hint';toolbar.append(title,minus,plus,fitButton,percent,hint);
- const sheetFile=manifest.files.find(f=>f.url===url.replace(/\.svg$/,'.dxf'));if(sheetFile){title.textContent=sheetFile.name.split('/').pop().replace(/\.dxf$/,'').replaceAll('_',' ');const preview=document.createElement('button');preview.textContent='Preview DXF';preview.onclick=()=>{$('filter').value='';openFile(sheetFile);};const download=document.createElement('a');download.textContent='Download DXF';download.href=sheetFile.url;download.download=sheetFile.name.split('/').pop();toolbar.append(preview,download);}
+ const sheetFile=manifest.files.find(f=>f.url===url.replace(/\.svg$/,'.dxf'));if(sheetFile){title.textContent=sheetFile.name.split('/').pop().replace(/\.dxf$/,'').replaceAll('_',' ');const preview=document.createElement('button');preview.textContent='Preview DXF';preview.onclick=()=>{$('filter').value='';openFile(sheetFile);};const download=document.createElement('a');download.textContent='Download DXF';download.href=assetUrl(sheetFile.url);download.download=sheetFile.name.split('/').pop();toolbar.append(preview,download);}
  const viewport=document.createElement('div');viewport.className='plan-viewport';viewport.tabIndex=0;viewport.setAttribute('aria-label',`Cutting plan ${index+1}. Use plus or minus to zoom, arrow keys to pan, and 0 to fit.`);
  const tooltip=document.createElement('div');tooltip.className='plan-part-tooltip';tooltip.hidden=true;viewport.append(tooltip);
  let svg=null,planWidth=0,planHeight=0;card.append(toolbar,viewport);
  const layout=(manifest.sheetLayouts||[]).find(s=>'exports/'+s.file===sheetFile?.url);if(layout){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=`Parts on this sheet (${layout.placements.length})`;details.append(summary,table([['Label','Part','Rotated'],...layout.placements.map(p=>[p.label,p.part.split('/').pop().replace(/\.dxf$/,''),p.rotated?'Yes':'No'])]));card.append(details);}
- fetch(url+'?v=monitors-75').then(r=>{if(!r.ok)throw Error('Cannot load cutting plan');return r.text();}).then(text=>{const doc=new DOMParser().parseFromString(text,'image/svg+xml');svg=doc.documentElement;if(svg.localName!=='svg')throw Error('Invalid cutting plan SVG');const box=svg.viewBox.baseVal;planWidth=box.width;planHeight=box.height;svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('role','group');svg.setAttribute('aria-label',`Cutting layout ${index+1}`);viewport.append(svg);syncPartSelection();fitPlan();}).catch(fail);
+ fetch(assetUrl(url)).then(r=>{if(!r.ok)throw Error('Cannot load cutting plan');return r.text();}).then(text=>{const doc=new DOMParser().parseFromString(text,'image/svg+xml');svg=doc.documentElement;if(svg.localName!=='svg')throw Error('Invalid cutting plan SVG');const box=svg.viewBox.baseVal;planWidth=box.width;planHeight=box.height;svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('role','group');svg.setAttribute('aria-label',`Cutting layout ${index+1}`);viewport.append(svg);syncPartSelection();fitPlan();}).catch(fail);
  let scale=1,x=0,y=0,base=0,lastWidth=0,lastHeight=0,drag=null;
  function draw(){if(svg&&base)svg.setAttribute('viewBox',`${-x/scale} ${-y/scale} ${viewport.clientWidth/scale} ${viewport.clientHeight/scale}`);percent.textContent=base?`${Math.round(scale/base*100)}%`:'';}
  function fitPlan(){if(!planWidth||!viewport.clientWidth)return;lastWidth=viewport.clientWidth;lastHeight=viewport.clientHeight;base=Math.min(lastWidth/planWidth,lastHeight/planHeight);scale=base;x=(lastWidth-planWidth*scale)/2;y=(lastHeight-planHeight*scale)/2;draw();}
@@ -325,18 +347,18 @@ function partsList(){
  for(const p of parts){const row=body.insertRow(),name=document.createElement('th');name.scope='row';name.textContent=p.name;row.dataset.part=p.downloads.dxf;row.tabIndex=0;row.append(name);const partPath=p.downloads.dxf.slice('exports/cnc/'.length);row.onclick=e=>{if(!e.target.closest('a,button,input'))selectPartRow(partPath);};row.onkeydown=e=>{if(e.target===row&&['Enter',' '].includes(e.key)){e.preventDefault();selectPartRow(partPath);}};
  if(p.reviewNote){const note=document.createElement('span');note.className='part-review';note.textContent=p.reviewNote;name.append(note);}
  row.insertCell().textContent=p.sheet;const finish=row.insertCell();finish.textContent=p.finish||'';finish.title='Face A, face B';finish.className='part-finish';for(const [key,description] of [['finishedDimensions','Finished design dimensions, before external machining overruns.'],['cuttingDimensions','Machining bounds including groove and facing overruns; excludes the inter-part gap and minimum blank-size allowance.']]){const cell=row.insertCell();cell.className='part-dimensions';cell.textContent=p[key].map(v=>Number(v.toFixed(3)).toLocaleString('en-GB',{maximumFractionDigits:3})).join(' × ');cell.title=description;}const quantity=row.insertCell();quantity.textContent=p.quantity;quantity.className='part-quantity';
- const img=document.createElement('img');img.src=p.thumbnail;img.alt=p.name+' preview';img.loading='lazy';img.width=144;img.height=88;row.insertCell().append(img);
+ const img=document.createElement('img');img.src=assetUrl(p.thumbnail);img.alt=p.name+' preview';img.loading='lazy';img.width=144;img.height=88;row.insertCell().append(img);
  row.insertCell().textContent=p.canRotate?'Yes':'No';
  const previews=document.createElement('div');previews.className='part-downloads';for(const kind of ['stp','stl','dxf']){const file=manifest.files.find(f=>f.url===p.downloads[kind]);const button=document.createElement('button');button.type='button';button.textContent=kind.toUpperCase();button.setAttribute('aria-label',`Preview ${p.name} as ${kind.toUpperCase()}`);button.disabled=!file;button.onclick=()=>{$('filter').value='';openFile(file);};previews.append(button);}row.insertCell().append(previews);
- const links=document.createElement('div');links.className='part-downloads';for(const kind of ['stp','stl','dxf']){const a=document.createElement('a');a.href=p.downloads[kind];a.download=p.downloads[kind].split('/').pop();a.textContent=kind.toUpperCase();a.setAttribute('aria-label',`Download ${p.name} as ${kind.toUpperCase()}`);links.append(a);}
+ const links=document.createElement('div');links.className='part-downloads';for(const kind of ['stp','stl','dxf']){const a=document.createElement('a');a.href=assetUrl(p.downloads[kind]);a.download=p.downloads[kind].split('/').pop();a.textContent=kind.toUpperCase();a.setAttribute('aria-label',`Download ${p.name} as ${kind.toUpperCase()}`);links.append(a);}
  row.insertCell().append(links);
- for(const diameter of diameters){const cell=row.insertCell(),drilling=p.edgeDrilling?.[diameter];cell.className='part-drilling';if(!drilling){cell.textContent='—';continue;}const a=document.createElement('a');a.href=drilling.image;a.target='_blank';a.rel='noopener';a.title='Open full-size drilling instructions';const image=document.createElement('img');image.src=drilling.image;image.loading='lazy';image.alt=`${p.name}: Ø ${diameter} mm edge drilling on ${Object.keys(drilling.edges).join(', ')}, dimensions in millimetres`;a.append(image);const caption=document.createElement('span');caption.textContent=Object.keys(drilling.edges).join(' · ')+' — open full size';a.append(caption);cell.append(a);}}
+ for(const diameter of diameters){const cell=row.insertCell(),drilling=p.edgeDrilling?.[diameter];cell.className='part-drilling';if(!drilling){cell.textContent='—';continue;}const a=document.createElement('a');a.href=assetUrl(drilling.image);a.target='_blank';a.rel='noopener';a.title='Open full-size drilling instructions';const image=document.createElement('img');image.src=assetUrl(drilling.image);image.loading='lazy';image.alt=`${p.name}: Ø ${diameter} mm edge drilling on ${Object.keys(drilling.edges).join(', ')}, dimensions in millimetres`;a.append(image);const caption=document.createElement('span');caption.textContent=Object.keys(drilling.edges).join(' · ')+' — open full size';a.append(caption);cell.append(a);}}
 
  if(!parts.length){const cell=body.insertRow().insertCell();cell.colSpan=10+diameters.length;cell.textContent='No parts match your search.';}
  $('parts-table-wrap').replaceChildren(table);syncPartSelection();
 }
 function files(){const filter=$('filter').value.toLowerCase();const list=manifest.files.filter(f=>f.name.toLowerCase().includes(filter));$('file-count').textContent=`${list.length} exported files`;$('file-list').replaceChildren();for(const f of list){const button=document.createElement('button');button.textContent=f.name;button.classList.toggle('selected',selectedFile===f);button.onclick=()=>openFile(f);$('file-list').append(button);}}
-async function openFile(f,recordHistory=true){if(recordHistory)pushNavigation({...navigationState(),tab:'files',file:f.url});const request=++fileRequest;status(`Loading ${f.name}…`);try{const payload=await data(f.preview);let object;if(['stp','step','stl'].includes(f.kind))object=await mesh(f.preview);if(request!==fileRequest){object?.traverse(o=>o.material?.dispose());return;}selectedFile=f;clear(fileGroup);if(object){fileGroup.add(object);fileOpacity();}else if(f.kind==='dxf')setupDxf(payload);else $('document').replaceChildren(table(payload));$('download').href=f.url;$('download').download=f.name.split('/').pop();$('file-alpha').parentElement.hidden=!object;files();showTab('files');status(f.name);}catch(e){fail(e);}}
+async function openFile(f,recordHistory=true){if(recordHistory)pushNavigation({...navigationState(),tab:'files',file:f.url});const request=++fileRequest;status(`Loading ${f.name}…`);try{const payload=await data(f.preview);let object;if(['stp','step','stl'].includes(f.kind))object=await mesh(f.preview);if(request!==fileRequest){object?.traverse(o=>o.material?.dispose());return;}selectedFile=f;clear(fileGroup);if(object){fileGroup.add(object);fileOpacity();}else if(f.kind==='dxf')setupDxf(payload);else $('document').replaceChildren(table(payload));$('download').href=assetUrl(f.url);$('download').download=f.name.split('/').pop();$('file-alpha').parentElement.hidden=!object;files();showTab('files');status(f.name);}catch(e){fail(e);}}
 function fileOpacity(){fileGroup.traverse(o=>{if(o.material){opacity(o.material,+$('file-alpha').value);}});}
 // DXF layers share one viewBox; wheel zoom preserves the world point under the pointer.
 let dxf=null, svg=null, full=null, view=null, drag=null;
@@ -348,11 +370,47 @@ $('drawing').addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom
 $('drawing').onpointerdown=e=>{if(!svg)return;drag=point(e.clientX,e.clientY);$('drawing').setPointerCapture(e.pointerId);};$('drawing').onpointermove=e=>{if(!drag)return;const p=point(e.clientX,e.clientY);view[0]+=drag.x-p.x;view[1]+=drag.y-p.y;drawDxf();};$('drawing').onpointerup=$('drawing').onpointercancel=()=>drag=null;
 $('zoom-in').onclick=()=>zoom(1/1.25);$('zoom-out').onclick=()=>zoom(1.25);$('zoom-fit').onclick=()=>{view=[...full];drawDxf();};for(const [id,checked] of [['layers-all',true],['layers-none',false]])$(id).onclick=()=>{for(const c of $('layers').querySelectorAll('input')){c.checked=checked;c.onchange();}};
 function resize(){const r=$('canvas').getBoundingClientRect();if(r.width&&r.height){renderer.setSize(r.width,r.height);if(camera.isPerspectiveCamera)camera.aspect=r.width/r.height;else{camera.left=-viewHeight*r.width/r.height/2;camera.right=-camera.left;camera.top=viewHeight/2;camera.bottom=-camera.top;}camera.updateProjectionMatrix();}drawDxf();}new ResizeObserver(resize).observe($('viewport'));
-renderer.setAnimationLoop(()=>{if(['assembly','clamps','storage','files'].includes(tab)&&!document.hidden){controls.update();renderView();}});
+renderer.setAnimationLoop(()=>{if((isAssemblyTab(tab)||fileGroup.visible)&&!document.hidden){controls.update();renderView();}});
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{viewMode=b.dataset.view;fit(assembly);});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>navigateTab(b.dataset.tab));$('fit').onclick=()=>fit();for(const mode of ['preview','wood','finish'])$('appearance-'+mode).onclick=()=>{walnutEnabled.value=mode==='preview'?0:1;finishEnabled.value=mode==='finish'?1:0;for(const name of ['preview','wood','finish'])$('appearance-'+name).setAttribute('aria-pressed',String(name===mode));style();};$('alpha').oninput=style;$('edges').onchange=style;$('file-alpha').oninput=fileOpacity;$('filter').oninput=files;$('parts-filter').oninput=partsList;$('python').onclick=()=>{if(source!=='python')switchSource('python');};$('dxf').onclick=()=>{if(source!=='dxf')switchSource('dxf');};$('stp').onclick=()=>{if(source!=='stp')switchSource('stp');};$('expand').onclick=()=>{collapsed.clear();tree();};$('collapse').onclick=()=>{collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));tree();};
-try{manifest=await json('manifest.json?v=monitors-75');values=[...manifest.values];$('alpha').value=1;$('build-info').textContent=`Published ${new Date(manifest.built).toLocaleString()} · design ${manifest.modelSha256.slice(0,12)} · generated locally, viewed entirely in your browser`;
-manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
-partsList();files();for(const f of manifest.files.filter(f=>f.kind==='csv')){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=f.name;details.append(summary,table(await data(f.preview)));$('plans').append(details);}manifest.plans.forEach((url,i)=>$('plans').append(cuttingPlan(url,i)));const report=await fetch('comparison/comparison.txt');if(!report.ok)throw Error('Cannot load comparison report');$('report').textContent=await report.text();await switchSource('python');await restoreNavigation(history.state||navigationFromUrl());history.replaceState(navigationState(),'',navigationUrl(navigationState()));}catch(e){fail(e);}
-
+export async function startViewer(selectedProject) {
+ project=selectedProject;
+ projectBase=new URL(project.path,location.href);
+ // The original project retains its pre-library preferences.
+ const key=projectBase.pathname;
+ visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
+ cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key);
+ previewCameras=cameraPreferences.load();
+ manifest=await json(new URL('manifest.json',projectBase));
+ for(const scene of project.scenes){
+  groupsByScene.set(scene.id, manifest.assemblies.filter(group=>scene.groups.includes(group.name)));
+ }
+ values=[...manifest.values];
+ $('alpha').value=1;
+ $('build-info').textContent=project.name+' · Published '+new Date(manifest.built).toLocaleString()+' · design '+manifest.modelSha256.slice(0,12);
+ if(manifest.description){
+  $('project-note').hidden=false;
+  $('project-note').textContent=manifest.description+' · Depth × width × height';
+ }
+ manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
+ partsList();
+ files();
+ // Loading cutting lists and the report must not block the selected view.
+ for(const f of manifest.files.filter(f=>f.kind==='csv')){
+  const details=document.createElement('details'), summary=document.createElement('summary');
+  summary.textContent=f.name;
+  const download=document.createElement('a');
+  download.href=assetUrl(f.url);download.download=f.name;download.textContent='Download CSV';
+  details.append(summary,download);
+  $('plans').append(details);
+  data(f.preview).then(rows=>details.append(table(rows))).catch(fail);
+ }
+ manifest.plans.forEach((url,i)=>$('plans').append(cuttingPlan(url,i)));
+ fetch(assetUrl('comparison/comparison.txt')).then(res=>{
+  if(!res.ok)throw Error('Cannot load comparison report');
+  return res.text();
+ }).then(text=>$('report').textContent=text).catch(fail);
+ await restoreNavigation(history.state||navigationFromUrl());
+ rememberNavigation();
+}
 $('lid-angle').oninput=()=>{$('lid-value').value=$('lid-angle').value+'°';motion();};

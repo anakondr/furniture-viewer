@@ -24,3 +24,76 @@
 .part-review{display:block;margin-top:7px;padding:7px 9px;border-left:3px solid #b35913;background:#fff3dd;color:#71350b;font-size:12px;line-height:1.45;text-align:left}
 
 #assembly-select{display:block;width:100%;margin:6px 0 14px;padding:8px;border:1px solid #abc2b7;border-radius:5px;background:white;color:#203d36}
+
+/* Projects and shared workspace header */
+header{gap:20px;padding:12px 22px;min-height:62px}
+.brand,#close-project,#scene-tabs,.open-project,.project-stats{display:flex;align-items:center}
+.brand{gap:11px;flex-shrink:0}
+.brand svg{color:#c4e0d3}
+.brand strong{letter-spacing:-.35px;font-size:18px}
+#units{color:#d4e4dc;font-size:13px}
+nav{align-items:center;gap:4px;flex:1}
+#scene-tabs{gap:4px;padding-right:10px;margin-right:6px;border-right:1px solid #ffffff47}
+nav button{border:0;background:transparent;color:#ecf4f1;font-size:13px;font-weight:500;white-space:nowrap;padding:9px 10px}
+nav button[aria-pressed=true]{color:#163a32;background:#c4e0d3}
+nav button:hover{color:#153831}
+#close-project{gap:6px;color:white;padding:8px 11px;border:1px solid #78948b;font-size:13px;border-radius:6px;text-decoration:none;margin-left:auto;white-space:nowrap}
+#close-project svg,.open-project svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#close-project svg{width:15px;height:15px}
+#close-project:hover{background:#36594e}
+#library{display:block;overflow:auto;background:#faf9f6}
+.library-content{max-width:1070px;margin:auto;padding:clamp(36px,7vh,76px) 38px 52px}
+.library-content h1{font-size:32px;line-height:1.2;letter-spacing:-1px;font-weight:630;margin:0 0 28px}
+#project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.project-card{display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid #d7ded9;border-radius:13px;color:inherit;text-decoration:none;box-shadow:0 2px 5px #163d3107;transition:border-color .15s,box-shadow .15s}
+.project-card:hover,.project-card:focus-visible{border-color:#86a79a;box-shadow:0 5px 24px #163d3112}
+.project-card:focus-visible{outline:3px solid #297962;outline-offset:3px}
+.cover{background:#f1efe9;border-bottom:1px solid #e2e4de}
+.cover img{display:block;width:100%;height:auto}
+.project-summary{padding:22px 24px 17px;flex:1;display:flex;flex-direction:column}
+.project-summary h2{font-size:23px;letter-spacing:-.6px;margin:0 0 5px;font-weight:640}
+.project-summary p{font-size:14px;margin:0 0 16px;color:#51645e}
+.project-stats{margin-top:auto;gap:11px;color:#556d65;font-size:13px;padding-bottom:19px}
+.project-stats span+span:before{content:'·';margin-right:11px;color:#67897b}
+.open-project{border-top:1px solid #e3e8e4;padding-top:15px;justify-content:space-between;font-weight:620;color:#23614d}
+.project-card:hover .open-project{color:#102e24}
+#project-note{margin:0 0 14px;color:#37594d;line-height:1.5;font-size:13px}
+@media(max-width:1160px){
+ header{flex-wrap:wrap;gap:9px;padding:10px 16px}
+ nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}
+}
+@media(max-width:700px){
+ .library-content{padding:32px 18px}
+ .library-content h1{font-size:26px;margin-bottom:20px}
+ #project-list{grid-template-columns:1fr;gap:20px}
+ .project-summary{padding:17px 19px 15px}
+ .project-summary h2{font-size:20px}
+ .project-summary p{font-size:13px}
+ .project-stats{padding-bottom:15px}
+ .brand strong{font-size:16px}
+ .brand{gap:7px}
+ .brand svg{width:23px}
+ #close-project{padding:7px;font-size:12px}
+ nav button{padding:8px}
+ #workspace{flex-direction:column}
+ #workspace aside{order:2;width:100%;max-height:30%;border-top:1px solid #ddd;padding:10px 16px}
+ #preview-controls{gap:4px;top:8px;left:8px;right:8px;max-width:none;justify-content:center}
+ .source-switch button{font-size:12px;padding:4px 6px;min-width:0}
+ #source-control,#appearance-control,#projection-control,#preview-controls #fit{height:30px}
+ #preview-controls #fit{padding:5px 7px;font-size:12px}
+ #parts,#plans{padding:12px}
+ .parts-heading{gap:9px;margin-bottom:12px}
+ .parts-heading label{min-width:0;flex:1}
+ .parts-heading span{width:100%}
+ #file-toolbar{max-width:calc(100% - 24px);flex-wrap:wrap}
+ #file-toolbar:has(label:not([hidden])){top:50px}
+}
+#plans>details{margin-bottom:6px;overflow:auto}
+#plans>details>a{display:inline-block;color:#23614d;margin:10px 0 0 2px;font-weight:500}
+.parts-table td:nth-child(2){white-space:nowrap}
+@media(max-width:700px){
+ #viewport.show-scene{display:flex;flex-direction:column}
+ #viewport.show-scene #preview-controls{position:relative;order:-1;top:auto;left:auto;right:auto;margin:8px 6px 0}
+ #viewport.show-scene #canvas{position:relative;flex:1;min-height:0}
+ #viewport.show-scene canvas{position:absolute;inset:0}
+}

@@ -1,6 +1,17 @@
 Furniture workspace — published snapshot
 
-Open https://anakondr.github.io/furniture-viewer/
+Open https://anakondr.github.io/furniture-viewer/ and choose a project.
+Close project returns to the library. The projects have independent cutting
+plans, parts, downloads and saved views.
+
+Long Table contains Table, Clamps and Safe storage. All three scenes
+contribute to the same plans according to their build settings. Existing
+links with a tab but no project still open Long Table.
+
+Plywood Box is a separate closed box, 200 mm deep × 600 mm wide × 800 mm
+high. Its six plain panels are cut from one 15 mm plywood sheet. There are
+no hardware holes. Open Cutting plans for the CSV cut list and sheet DXF.
+Use the visibility controls to hide individual panels and see the interior.
 
 This repository contains the interactive viewer and generated design assets.
 The Python CAD source and development history are maintained separately.
@@ -8,6 +19,8 @@ No server is required: controls, geometry switching and previews run in the brow
 Downloads are the original generated STEP, STL, DXF and cutting-list files.
 Comparison findings describe differences in the DXF reconstruction, including
 edge drilling that is not represented in the DXF machining layers.
+
+Long Table project notes
 
 Safe Storage uses a single lid and three trial Blum 70T3550.TL hinge positions
 with 173H7100 plates. Cup recesses are on lid face B. Plate pilots are on the
