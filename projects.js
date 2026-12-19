@@ -25,6 +25,15 @@ function openLibrary(projects) {
     $('project-list').append(card);
   }
   $('library').hidden = false;
+  // Pasting a pre-project link while the picker is open can change only the
+  // fragment. Navigate to the project document in that case as well.
+  window.addEventListener('hashchange', () => {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('project') && new URLSearchParams(url.hash.slice(1)).has('tab')) {
+      url.searchParams.set('project', 'long-table');
+      location.replace(url);
+    }
+  });
 }
 
 async function openProject(project) {
