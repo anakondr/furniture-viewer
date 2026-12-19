@@ -49,9 +49,13 @@ function inAssembly(id) {
  if(id==='/clamp-reference'||id.startsWith('/clamp-reference/'))return previewAssembly==='clamps';
  return sceneGroups(previewAssembly).some(group=>group.roots.some(root=>id===root||id.startsWith(root+'/')));
 }
+function isReference(id) {
+ const root=manifest.reference?.root;
+ return root && (id===root || id.startsWith(root+'/'));
+}
 function sceneStatus() {
- const count = rows.filter(row=>!row.group && inAssembly(row.id)).length;
- status(source ? (source==='python'?'Python':source.toUpperCase())+' · '+count+' part instances · Millimetres' : 'Loading assembly…');
+ const count = rows.filter(row=>!row.group && inAssembly(row.id) && !isReference(row.id)).length;
+ status(source ? (source==='python'?'Python':source.toUpperCase())+' · '+count+' part instances'+(manifest.reference?' · '+manifest.reference.name+' (reference)':'')+' · Millimetres' : 'Loading assembly…');
 }
 function savePreviewCamera(){previewCameras.set(tab,{position:camera.position.toArray(),target:controls.target.toArray(),up:camera.up.toArray(),near:camera.near,far:camera.far,zoom:camera.zoom,viewMode,viewHeight});cameraPreferences.save(previewCameras);}
 function restorePreviewCamera(){const saved=previewCameras.get(tab);if(!saved){viewMode='isometric';fit(assembly);return;}viewMode=saved.viewMode;selectCamera();viewHeight=saved.viewHeight;camera.position.fromArray(saved.position);camera.up.fromArray(saved.up);camera.zoom=saved.zoom;camera.near=saved.near;camera.far=saved.far;controls.target.fromArray(saved.target);resize();configureControls();}
@@ -75,29 +79,35 @@ function veneerGeometry(g,mask,finish){
  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
  mask.fill(3);
 }
-function geometries(payload,url){
+function geometries(payload,url,timber){
  const result={};
  if(payload.positions?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.positions,3));g.setAttribute('color',colorAttribute(payload.colors));if(payload.normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(payload.normals,3));else g.computeVertexNormals();const marker=manifest.walnutColor||[89,82,53],oak=manifest.oakColor||[241,229,172],isOak=(manifest.oakMeshes||[]).includes(url);const ply=manifest.plywoodColor;const mask=new Float32Array(payload.colors.length/3);for(let i=0;i<mask.length;i++)mask[i]=marker.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?1:(isOak&&oak.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?2:(ply&&ply.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?4:0));g.setAttribute('walnutMask',new THREE.BufferAttribute(mask,1));
  const finish=manifest.finishMeshes?.[url],fm=new Float32Array(mask.length).fill(-1),fc=new Float32Array(payload.colors.length),colour=new THREE.Color();
+ if(timber)mask.fill(4);
  if(finish?.veneer)veneerGeometry(g,mask,finish);
  if(finish)for(let i=0;i<mask.length;i+=3){const zs=[payload.positions[i*3+2],payload.positions[(i+1)*3+2],payload.positions[(i+2)*3+2]];const side=zs.every(z=>Math.abs(z-finish.thickness)<1e-5)?'A':zs.every(z=>Math.abs(z)<1e-5)?'B':null;const value=side?finish[side]:(finish.A||finish.B);const paint=value?.split('|')[0];const state=!value?0:paint==='pu'?1:2;if(state===2)colour.set(paint);for(let j=0;j<3;j++){fm[i+j]=state;if(state===2)fc.set([colour.r,colour.g,colour.b],(i+j)*3);}}
  g.setAttribute('finishMask',new THREE.BufferAttribute(fm,1));g.setAttribute('finishColour',new THREE.BufferAttribute(fc,3));result.surface=g;}
  if(payload.lines?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.lines,3));g.setAttribute('color',colorAttribute(payload.lineColors));result.edges=g;}
  return result;
 }
-function ghostGeometries(gs,url){
+function ghostGeometries(gs,url,timber){
  if(ghostGeometryCache.has(url))return ghostGeometryCache.get(url);
  const result={...gs};
- if(gs.surface){const g=gs.surface.clone(),c=g.getAttribute('color');for(let i=0;i<c.array.length;i++)c.array[i]=c.array[i]*.35+.65;
+ const fade=timber ? .24 : .65;
+ if(gs.surface){const g=gs.surface.clone(),c=g.getAttribute('color');for(let i=0;i<c.array.length;i++)c.array[i]=c.array[i]*(1-fade)+fade;
  g.getAttribute('walnutMask').array.fill(0);g.getAttribute('finishMask').array.fill(-1);result.surface=g;}
  if(gs.edges){const lines=new THREE.LineSegments(gs.edges.clone());lines.computeLineDistances();result.edges=lines.geometry;lines.material.dispose();}
  ghostGeometryCache.set(url,result);return result;
 }
-async function mesh(url,ghost=false,fullColourGhost=false){if(!geometryCache.has(url))geometryCache.set(url,data(url).then(payload=>geometries(payload,url)));const base=await geometryCache.get(url),gs=ghost?ghostGeometries(base,url):base;const group=new THREE.Group();
+async function mesh(url,ghost=false,fullColourGhost=false,reference=false){
+ const timber=reference && manifest.reference.material==='pine';
+ if(!geometryCache.has(url))geometryCache.set(url,data(url).then(payload=>geometries(payload,url,timber)));
+ const base=await geometryCache.get(url),gs=ghost?ghostGeometries(base,url,timber):base;
+ const group=new THREE.Group();
  // A slope-based depth bias can move the thin skin behind the plywood edges.
  if(gs.surface)group.add(new THREE.Mesh(gs.surface,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:manifest.finishMeshes?.[url]?.veneer?0:1,polygonOffsetUnits:1})));
- if(gs.edges){const lines=new THREE.LineSegments(gs.edges,ghost?new THREE.LineDashedMaterial({color:0x9baaa3,dashSize:6,gapSize:4}):new THREE.LineBasicMaterial({vertexColors:true}));group.add(lines);}
- if(fullColourGhost)for(const child of group.children)if(child.isMesh)child.userData.monitorGeometries={preview:gs.surface,colour:base.surface};
+ if(gs.edges){const lines=new THREE.LineSegments(gs.edges,ghost?new THREE.LineDashedMaterial({color:timber?0x8b603e:0x9baaa3,dashSize:6,gapSize:4}):new THREE.LineBasicMaterial({vertexColors:true}));group.add(lines);}
+ if(fullColourGhost||timber)for(const child of group.children)if(child.isMesh)child.userData.ghostAppearances={preview:gs.surface,colour:base.surface};
  group.traverse(o=>{if(o.material)prepareTransparency(o.material);});
  return group;
 }
@@ -107,14 +117,24 @@ function fit(group=tab==='files'?fileGroup:assembly){
  if(group===assembly){for(const [id,obj] of objects)if(inAssembly(id)&&obj.visible)box.expandByObject(obj);}else box.setFromObject(group);
  if(box.isEmpty())return;selectCamera();
  const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),radius=size.length()/2;
- const direction=new THREE.Vector3(...({isometric:[1,.65,1],front:[0,0,1],side:[1,0,0],top:[0,1,0]}[viewMode])).normalize();
+ const reference=group===assembly && manifest.reference;
+ const perspective=reference ? reference.view : [1,.65,1];
+ const direction=new THREE.Vector3(...({isometric:perspective,front:[0,0,1],side:[1,0,0],top:[0,1,0]}[viewMode])).normalize();
  camera.up.set(...(viewMode==='top'?[0,0,-1]:[0,1,0]));
  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize(),up=new THREE.Vector3().crossVectors(direction,right);
- let width=0,height=0;
- for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5]){const corner=new THREE.Vector3(size.x*x,size.y*y,size.z*z);width=Math.max(width,2*Math.abs(corner.dot(right)));height=Math.max(height,2*Math.abs(corner.dot(up)));}
  const rect=$('canvas').getBoundingClientRect(),aspect=rect.width/rect.height||1;
+ let width=0,height=0,frameDistance=0;
+ const tangent=Math.tan(THREE.MathUtils.degToRad(perspectiveCamera.fov/2));
+ for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5]){
+  const corner=new THREE.Vector3(size.x*x,size.y*y,size.z*z);
+  const dx=Math.abs(corner.dot(right)),dy=Math.abs(corner.dot(up));
+  width=Math.max(width,2*dx);height=Math.max(height,2*dy);
+  // Allow for foreshortening and leave space for the toolbar above the frame.
+  frameDistance=Math.max(frameDistance,corner.dot(direction)+Math.max(dx*1.14/aspect,dy*1.3)/tangent);
+ }
  viewHeight=Math.max(height,width/aspect,1)*1.18;camera.zoom=1;
- const distance=camera.isPerspectiveCamera?radius/Math.sin(THREE.MathUtils.degToRad(camera.fov/2))/Math.min(1,aspect)*1.12:Math.max(radius*3,100);
+ const distance=!camera.isPerspectiveCamera?Math.max(radius*3,100):reference?frameDistance:
+  radius/Math.sin(THREE.MathUtils.degToRad(camera.fov/2))/Math.min(1,aspect)*1.12;
  controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance);
  camera.near=Math.max(.01,radius/1000);camera.far=Math.max(10000,distance*20);resize();configureControls();
 }
@@ -174,7 +194,7 @@ function prepareTransparency(material){
      return mix(vec3(.23,.12,.047),vec3(.65,.45,.23),tone);
     }
    `+shader.fragmentShader;
-   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(walnutEnabled>.5&&walnutFace>3.5){vec2 p=walnutPosition.xy;float grain=walnutFbm(vec2(p.x*.012,p.y*.24+walnutNoise(p*.013)*2.5));diffuseColor.rgb*=.79+.4*grain;}else if(walnutEnabled>.5&&walnutFace>.99){diffuseColor.rgb=walnutFace>1.5?oakColour(walnutPosition,normalize(walnutNormal)):walnutColour(walnutPosition,normalize(walnutNormal));}\nif(finishEnabled>.5&&finishFace>-.5){if(finishFace<.5)diffuseColor.rgb=vec3(.0284,.2159,.8469);else if(finishFace>1.5)diffuseColor.rgb=finishTint;}');
+   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(walnutEnabled>.5&&walnutFace>3.5){vec2 p=abs(walnutNormal.y)>.5?walnutPosition.xz:walnutPosition.xy;float grain=walnutFbm(vec2(p.x*.012,p.y*.24+walnutNoise(p*.013)*2.5));diffuseColor.rgb*=.79+.4*grain;}else if(walnutEnabled>.5&&walnutFace>.99){diffuseColor.rgb=walnutFace>1.5?oakColour(walnutPosition,normalize(walnutNormal)):walnutColour(walnutPosition,normalize(walnutNormal));}\nif(finishEnabled>.5&&finishFace>-.5){if(finishFace<.5)diffuseColor.rgb=vec3(.0284,.2159,.8469);else if(finishFace>1.5)diffuseColor.rgb=finishTint;}');
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(walnutEnabled>.5&&walnutFace>.99){roughnessFactor=(walnutFace>1.5?.62:.48)+.12*walnutNoise(walnutPosition.xy*vec2(.02,.8));}\nif(finishEnabled>.5&&finishFace>-.5){roughnessFactor=finishFace>.5?.25:.9;}');
   }
   shader.uniforms.transparencyPass=transparencyPass;
@@ -235,7 +255,7 @@ function renderView(){
  renderer.setRenderTarget(null);renderer.render(compositeScene,compositeCamera);
  scene.background=background;transparencyPass.value=0;
 }
-function style(){const alpha=+$('alpha').value;for(const [id,obj] of objects){obj.visible=inAssembly(id)&&(visibility.get(id)??true);for(const child of obj.children){if(child.userData.monitorGeometries)child.geometry=child.userData.monitorGeometries[walnutEnabled.value&&!finishEnabled.value?'colour':'preview'];child.visible=!child.isLineSegments||$('edges').checked;opacity(child.material,child.isLineSegments?Math.min(1,alpha*1.5):alpha);}}$('alpha-value').value=`${Math.round(alpha*100)}%`;}
+function style(){const alpha=+$('alpha').value;for(const [id,obj] of objects){obj.visible=inAssembly(id)&&(visibility.get(id)??true);for(const child of obj.children){if(child.userData.ghostAppearances)child.geometry=child.userData.ghostAppearances[walnutEnabled.value&&!finishEnabled.value?'colour':'preview'];child.visible=!child.isLineSegments||$('edges').checked;opacity(child.material,child.isLineSegments?Math.min(1,alpha*1.5):alpha);}}$('alpha-value').value=`${Math.round(alpha*100)}%`;}
 function motion(){for(const row of rows){if(row.group)continue;const obj=objects.get(row.id),m=[...row.matrix];for(const [index,track] of Object.entries(row.tracks)){const p=track[Math.round(values[+index]*100)];for(let j=0;j<3;j++)m[12+j]+=p[j];}obj.matrix.fromArray(m);const hinged=manifest.storageChestPreview;if(hinged?.moving.includes(row.id)){const [x,y,z]=hinged.pivot;const turn=new THREE.Matrix4().makeTranslation(x,y,z).multiply(new THREE.Matrix4().makeRotationX(-Number($('lid-angle').value)*Math.PI/180)).multiply(new THREE.Matrix4().makeTranslation(-x,-y,-z));obj.matrix.premultiply(turn);}obj.matrixWorldNeedsUpdate=true;}}
 function withClampReference(sourceRows){
  const layout=manifest.clampPreview;if(!layout)return sourceRows;
@@ -245,7 +265,7 @@ function withClampReference(sourceRows){
  const copies=sourceRows.filter(r=>r.id===root||r.id.startsWith(root+'/')).map(r=>({...r,id:copyRoot+r.id.slice(root.length),name:r.id===root?layout.referenceName:r.name,depth:r.depth-rootRow.depth,ghost:layout.ghost===true,matrix:layout.matrices[r.id]||r.matrix,tracks:{}}));
  return [...sourceRows.map(r=>layout.matrices[r.id]&&!(r.id===root||r.id.startsWith(root+'/'))?{...r,matrix:layout.matrices[r.id],tracks:{}}:r),...copies];
 }
-async function switchSource(next){const request=++sourceRequest;status(`Loading ${next.toUpperCase()} assembly…`);try{const nextRows=withClampReference(await data(manifest.sources[next]));const built=await Promise.all(nextRows.filter(r=>!r.group).map(async r=>[r.id,await mesh(r.mesh,r.ghost,r.fullColourGhost)]));if(request!==sourceRequest){for(const [,o] of built)o.traverse(x=>x.material?.dispose());return;}const firstLoad=objects.size===0;clear(assembly);objects=new Map(built);rows=nextRows;if(firstLoad)collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));visibility=visibilityPreferences.restore(rows);for(const row of rows){if(!row.group){const o=objects.get(row.id);o.matrixAutoUpdate=false;assembly.add(o);}}source=next;motion();style();tree();$('python').setAttribute('aria-pressed',String(next==='python'));$('dxf').setAttribute('aria-pressed',String(next==='dxf'));$('stp').setAttribute('aria-pressed',String(next==='stp'));if(isAssemblyTab(tab)){if(firstLoad)restorePreviewCamera();sceneStatus();}}catch(e){if(request===sourceRequest){if(!objects.size)sourceRequest=0;fail(e);}}}
+async function switchSource(next){const request=++sourceRequest;status(`Loading ${next.toUpperCase()} assembly…`);try{const nextRows=withClampReference(await data(manifest.sources[next]));const built=await Promise.all(nextRows.filter(r=>!r.group).map(async r=>[r.id,await mesh(r.mesh,r.ghost,r.fullColourGhost,isReference(r.id))]));if(request!==sourceRequest){for(const [,o] of built)o.traverse(x=>x.material?.dispose());return;}const firstLoad=objects.size===0;clear(assembly);objects=new Map(built);rows=nextRows;if(firstLoad)collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));visibility=visibilityPreferences.restore(rows);for(const row of rows){if(!row.group){const o=objects.get(row.id);o.matrixAutoUpdate=false;assembly.add(o);}}source=next;motion();style();tree();$('python').setAttribute('aria-pressed',String(next==='python'));$('dxf').setAttribute('aria-pressed',String(next==='dxf'));$('stp').setAttribute('aria-pressed',String(next==='stp'));if(isAssemblyTab(tab)){if(firstLoad)restorePreviewCamera();sceneStatus();}}catch(e){if(request===sourceRequest){if(!objects.size)sourceRequest=0;fail(e);}}}
 function tree(){const root=$('tree');root.replaceChildren();const displayRows=visibilityRows(rows.filter(r=>inAssembly(r.id)));for(const row of displayRows){if([...collapsed].some(id=>row.displayParent===id||(!row.displayParent&&row.id.startsWith(id+'/'))))continue;const div=document.createElement('div');div.className='tree-row';div.style.paddingLeft=`${row.depth*12}px`;const toggle=document.createElement('button');toggle.textContent=row.group?(collapsed.has(row.id)?'▸':'▾'):'';toggle.disabled=!row.group;toggle.setAttribute('aria-label',`${collapsed.has(row.id)?'Expand':'Collapse'} ${row.name}`);toggle.onclick=()=>{collapsed.has(row.id)?collapsed.delete(row.id):collapsed.add(row.id);tree();};div.append(toggle);const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';const descendants=row.members||(row.group?displayRows.filter(r=>!r.group&&!r.displayParent&&r.id.startsWith(row.id+'/')):[row]);check.checked=descendants.every(r=>visibility.get(r.id));check.indeterminate=!check.checked&&descendants.some(r=>visibility.get(r.id));check.onchange=()=>{for(const d of descendants)visibility.set(d.id,check.checked);visibilityPreferences.save(rows,visibility);style();tree();};label.append(check,document.createTextNode(row.name));div.append(label);root.append(div);}}
 function showTab(next){
  const previous=tab;if(objects.size&&isAssemblyTab(previous)&&next!==previous)savePreviewCamera();tab=next;if(tab==='files')viewMode='isometric';
@@ -379,9 +399,10 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key);
- previewCameras=cameraPreferences.load();
  manifest=await json(new URL('manifest.json',projectBase));
+ // A saved close-up of the upright box cannot frame the installed scene.
+ cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
+ previewCameras=cameraPreferences.load();
  for(const scene of project.scenes){
   groupsByScene.set(scene.id, manifest.assemblies.filter(group=>scene.groups.includes(group.name)));
  }
@@ -390,7 +411,10 @@ export async function startViewer(selectedProject) {
  $('build-info').textContent=project.name+' · Published '+new Date(manifest.built).toLocaleString()+' · design '+manifest.modelSha256.slice(0,12);
  if(manifest.description){
   $('project-note').hidden=false;
-  $('project-note').textContent=manifest.description+' · Depth × width × height';
+  const note=$('project-note');
+  note.textContent=manifest.description;
+  note.append(document.createElement('br'),manifest.reference?'Width × depth × height':'Depth × width × height');
+  if(manifest.reference)note.append(document.createElement('br'),manifest.reference.note);
  }
  manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
  partsList();
