@@ -8,12 +8,17 @@ Long Table contains Table, Clamps and Safe storage. All three scenes
 contribute to the same plans according to their build settings. Existing
 links with a tab but no project still open Long Table.
 
-Under-bed Drawers contains two 958 × 800 × 236 mm drawers. Use the two
-position sliders to inspect them independently. Hide Existing bed frame in
-Visible parts to see the drawers alone. Only the ten drawer panels appear
-on the two 15 mm plywood sheets. The bed dimensions are estimates. The
-sliders illustrate travel with no hardware selected. Measure the openings
-and check runner clearances before cutting.
+Under-bed Drawers contains two 958 × 800 × 236 mm drawers with 903 mm wide
+bodies. The position sliders show 750 mm travel on two pairs of Eurofit
+DS53075 side runners. Toggle the bed, supports and runners separately in
+Visible parts. The plans include ten 15 mm plywood drawer panels and four
+970 × 256 × 18 mm plywood supports. The bed and bought-in slides are excluded.
+The bed dimensions are estimates. Check the post locations, full-height fit,
+existing bolts and load clearance before cutting. Fit the support fronts
+18 mm behind the posts' front face. Place the lower fixing 40 mm up on the
+left and 60 mm up on the right of each bay. Countersink the Ø4.5 mm holes
+from the bay side. Centre the runners 100 mm above the floor rail and mark
+their pilots directly from the slides.
 
 This repository contains the interactive viewer and generated design assets.
 The Python CAD source and development history are maintained separately.
