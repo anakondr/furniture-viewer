@@ -2,64 +2,75 @@
   "tolerance_mm3": 1e-05,
   "parts": [
     {
-      "file": "plywood_15/Box_Side.dxf",
-      "name": "Box Side",
-      "sha256": "ae914d75515a3f88a163ecf2be5636b887a25a39c70103a92fded5a95ea52136",
+      "file": "plywood_15/Drawer_Front.dxf",
+      "name": "Drawer Front",
+      "sha256": "ba3873263e0aa67d9635724401eaaf7d9de606bead6f8aec52634c63ab2eb73f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2400000.0,
-      "dxf_volume_mm3": 2400000.0,
+      "python_volume_mm3": 3253044.419171837,
+      "dxf_volume_mm3": 3253044.4191718376,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
-      "file": "plywood_15/Box_Top_And_Bottom.dxf",
-      "name": "Box Top And Bottom",
-      "sha256": "354a5693eeca54d89b5659700f7ef5a358b2a29ddd30913773a898c464593a50",
+      "file": "plywood_15/Drawer_Back.dxf",
+      "name": "Drawer Back",
+      "sha256": "b426e9b265e6bafb3e03b6422466db584b3430e32a5808e608e7332d5fc896ea",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1710000.0,
-      "dxf_volume_mm3": 1710000.0,
+      "python_volume_mm3": 3310948.134961621,
+      "dxf_volume_mm3": 3310948.134961621,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
-      "file": "plywood_15/Box_Front_And_Back.dxf",
-      "name": "Box Front And Back",
-      "sha256": "116ac876e0e1ef5781d959a70016fb7f4a771f9898cfe166ba2bfbeb500558e3",
+      "file": "plywood_15/Drawer_Side.dxf",
+      "name": "Drawer Side",
+      "sha256": "3d54efa4267375b46561044a1f454763bc423cf3179d2f8afdbdf0695212a691",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 6583500.0,
-      "dxf_volume_mm3": 6583500.0,
+      "python_volume_mm3": 2660157.5,
+      "dxf_volume_mm3": 2660157.5,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Drawer_Bottom.dxf",
+      "name": "Drawer Bottom",
+      "sha256": "97c1f71fd518e24fb93cb547f1729d26fae73e4072a17e8663c1e9c2ea44f7a6",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 10974600.0,
+      "dxf_volume_mm3": 10974600.0,
       "omitted_edge_holes": 0,
       "matches": true
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "31d88b6afa8e89042a13e356d307550c205d401941ab04e0b841154c4c195728",
+  "model_sha256": "1091d7ceb10b1f71dee520aa0c0ca3996e44dba61f4b126348695e2eb02db038",
   "scope": "DXF supplies sheet geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
       "id": "/0/0",
-      "name": "Box Side",
+      "name": "Drawer Front",
       "matrix": [
         [
-          0.0,
-          0.0,
           1.0,
-          233.0
+          0.0,
+          0.0,
+          54.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          0.0
+          54.0
         ],
         [
-          -1.0,
           0.0,
           0.0,
-          919.0
+          1.0,
+          973.0
         ],
         [
           0.0,
@@ -68,29 +79,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Box_Side.dxf"
+      "dxf": "plywood_15/Drawer_Front.dxf"
     },
     {
       "id": "/0/1",
-      "name": "Box Side",
+      "name": "Drawer Back",
       "matrix": [
-        [
-          0.0,
-          0.0,
-          1.0,
-          818.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
         [
           -1.0,
           0.0,
           0.0,
-          919.0
+          1012.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          54.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          203.0
         ],
         [
           0.0,
@@ -99,29 +110,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Box_Side.dxf"
+      "dxf": "plywood_15/Drawer_Back.dxf"
     },
     {
       "id": "/0/2",
-      "name": "Box Top And Bottom",
+      "name": "Drawer Side",
       "matrix": [
         [
-          -1.0,
           0.0,
           0.0,
-          818.0
+          1.0,
+          54.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          0.0
+          54.0
         ],
         [
-          0.0,
-          0.0,
           -1.0,
-          919.0
+          0.0,
+          0.0,
+          973.0
         ],
         [
           0.0,
@@ -130,29 +141,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Box_Top_And_Bottom.dxf"
+      "dxf": "plywood_15/Drawer_Side.dxf"
     },
     {
       "id": "/0/3",
-      "name": "Box Top And Bottom",
+      "name": "Drawer Side",
       "matrix": [
         [
+          0.0,
+          0.0,
           -1.0,
-          0.0,
-          0.0,
-          818.0
+          1012.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          0.0
+          54.0
         ],
         [
+          1.0,
           0.0,
           0.0,
-          -1.0,
-          134.0
+          203.0
         ],
         [
           0.0,
@@ -161,29 +172,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Box_Top_And_Bottom.dxf"
+      "dxf": "plywood_15/Drawer_Side.dxf"
     },
     {
       "id": "/0/4",
-      "name": "Box Front And Back",
+      "name": "Drawer Bottom",
       "matrix": [
         [
-          0.0,
           -1.0,
           0.0,
-          818.0
+          0.0,
+          1002.0
         ],
         [
           0.0,
           0.0,
           1.0,
-          0.0
+          64.0
         ],
         [
-          -1.0,
           0.0,
+          1.0,
           0.0,
-          904.0
+          198.0
         ],
         [
           0.0,
@@ -192,29 +203,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Box_Front_And_Back.dxf"
+      "dxf": "plywood_15/Drawer_Bottom.dxf"
     },
     {
-      "id": "/0/5",
-      "name": "Box Front And Back",
+      "id": "/1/0",
+      "name": "Drawer Front",
       "matrix": [
         [
+          1.0,
           0.0,
-          -1.0,
           0.0,
-          818.0
+          1076.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          54.0
         ],
         [
           0.0,
           0.0,
           1.0,
-          185.0
-        ],
-        [
-          -1.0,
-          0.0,
-          0.0,
-          904.0
+          973.0
         ],
         [
           0.0,
@@ -223,9 +234,133 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Box_Front_And_Back.dxf"
+      "dxf": "plywood_15/Drawer_Front.dxf"
+    },
+    {
+      "id": "/1/1",
+      "name": "Drawer Back",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2034.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          54.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          203.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Drawer_Back.dxf"
+    },
+    {
+      "id": "/1/2",
+      "name": "Drawer Side",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1076.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          54.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          973.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Drawer_Side.dxf"
+    },
+    {
+      "id": "/1/3",
+      "name": "Drawer Side",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2034.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          54.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          203.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Drawer_Side.dxf"
+    },
+    {
+      "id": "/1/4",
+      "name": "Drawer Bottom",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2024.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          64.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          198.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Drawer_Bottom.dxf"
     }
   ],
-  "matching_parts": 3,
-  "total_parts": 3
+  "matching_parts": 4,
+  "total_parts": 4
 }

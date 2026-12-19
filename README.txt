@@ -8,11 +8,12 @@ Long Table contains Table, Clamps and Safe storage. All three scenes
 contribute to the same plans according to their build settings. Existing
 links with a tab but no project still open Long Table.
 
-Plywood Box lies flat under the left side of an existing bed. The box is
-600 mm wide, 800 mm deep and 200 mm high in this position. The bed frame
-is a visual estimate. Hide Existing bed frame under Visible parts to see
-the box alone. Only its six panels are cut from one 15 mm plywood sheet.
-There are no hardware holes. Open Cutting plans for the CSV and sheet DXF.
+Under-bed Drawers contains two 958 × 800 × 236 mm drawers. Use the two
+position sliders to inspect them independently. Hide Existing bed frame in
+Visible parts to see the drawers alone. Only the ten drawer panels appear
+on the two 15 mm plywood sheets. The bed dimensions are estimates. The
+sliders illustrate travel with no hardware selected. Measure the openings
+and check runner clearances before cutting.
 
 This repository contains the interactive viewer and generated design assets.
 The Python CAD source and development history are maintained separately.
