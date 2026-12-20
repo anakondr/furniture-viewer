@@ -1,8 +1,11 @@
-DXF reconstruction: 7/8 unique parts match.
+DXF reconstruction: 7/9 unique parts match.
 DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.
-14 sheet parts, 4 plank parts, 12 non-DXF instances.
+14 sheet parts, 12 plank parts, 12 non-DXF instances.
 Boolean-difference tolerance: 0.00001 mm³ in each direction.
 
+Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf
+  Extra material: 245.436926 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 2; matches after those drills: True.
 Whitewood_plank_69x18/Runner_Backing_Plank.dxf
   Extra material: 706.858347 mm³; missing material: 0.000000 mm³.
   Omitted edge holes: 4; matches after those drills: True.

@@ -123,6 +123,9 @@ nav button:hover{color:#153831}
 .plank-plan{margin:20px 0;border:1px solid #cbd5cf;border-radius:7px;background:#fff}
 .plank-plan .plan-toolbar span,.plank-row{color:#506a61;font-size:13px}
 .plank-row{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;margin:12px}
+.plank-row.short-cuts{grid-template-columns:1fr;gap:6px;overflow-x:auto}
+.short-cuts>strong span{margin-left:12px;font-weight:400}
+.short-cuts .plank-bar{min-width:780px;height:44px}
 .plank-bar{position:relative;height:58px;background:#506a61;border-radius:4px}
 .plank-bar>*{position:absolute;top:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #fff;overflow:hidden;padding:0 3px;border-radius:4px;font:600 13px system-ui,sans-serif;color:#163c32;white-space:nowrap}
 .plank-bar span{font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis}

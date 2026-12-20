@@ -37,16 +37,32 @@ links with a tab but no project still open Long Table.
 Under-bed Drawers contains two 958 × 800 × 236 mm drawers with 903 mm wide
 bodies. The position sliders show 750 mm travel on two pairs of Eurofit
 DS53075 side runners. The manufacturing list includes ten 15 mm plywood
-drawer panels, four 970 × 256 × 18 mm plywood supports and four 900 × 69 ×
-18 mm whitewood backing planks. The existing bed and bought-in runners are
-excluded. Use Visible parts to inspect the runners, supports and planks
-separately. The Joinery view shows 68 screws when all parts are visible.
+drawer panels, eight 200 × 34 × 34 mm whitewood corner cleats, four 970 ×
+256 × 18 mm plywood supports and four 900 × 69 × 18 mm whitewood backing
+planks. The existing bed and bought-in runners are excluded from cutting.
+The Joinery view shows 100 screws when all parts are visible.
+
+Each drawer has four identical upright cleats in the inside corners.
+Cut all eight from one 2400 mm length of 34 × 34 mm planed whitewood.
+Drill along the centreline of two adjacent faces, 17 mm in from the edge.
+On face B, drill 25 mm from each end. On L1, drill 55 mm from each end.
+Use Ø2.5 mm pilots, 25 mm deep. See the DXF for B and the separate edge
+diagram for L1. Fit B against the drawer side and L1 against the front
+or back. Either end can go up.
+
+Dry-fit the bottom in all four grooves. Space the cleats 5 mm above the
+bottom and clamp the walls square. Check both diagonals are equal. Test
+on scrap first. Hand-countersink the Ø4.5 mm holes on the outside of each
+wall, face A on the front and back and B on the sides. For a permanent
+joint, glue both bare mating faces of each cleat. Drive two 4 × 40 mm
+screws through each adjoining wall into each cleat. Keep the heads flush.
+Check squareness again before the glue sets. Fit the slides afterwards.
 
 Each fixed runner screws through its plywood support into a backing plank.
 The slides are 100 mm above the floor rail, set back 13 mm from the support
 front. The supports start 18 mm behind the bed front. Face A of each support
 faces the drawer. Countersink only the four post holes on each support.
-Click a plank in Cutting plans for the W1/W2 end-drilling diagram. W2 faces
+Click a runner backing plank for the W1/W2 end-drilling diagram. W2 faces
 the front. Download screws.csv for quantities and post-drilling.csv for the
 16 holes through the existing posts. Always measure from the left edge of
 each post as viewed from the front of the bed, including at the rear.

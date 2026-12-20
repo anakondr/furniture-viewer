@@ -4,51 +4,51 @@
     {
       "file": "plywood_15/Drawer_Front.dxf",
       "name": "Drawer Front",
-      "sha256": "f3ced0e87e453d6ce1c540a4d0426d11423c10cd9b847419c41aced180d76df9",
+      "sha256": "90a33a422b336f9e0593aef0c789844a8302fcc6f0042c5e591d2db65eaaac3a",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 3257733.1691718358,
-      "dxf_volume_mm3": 3257733.169171836,
+      "python_volume_mm3": 3256778.910403308,
+      "dxf_volume_mm3": 3256778.910403309,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Back.dxf",
       "name": "Drawer Back",
-      "sha256": "abf67a435dca1d3a629380e4054d3bce1529a06c12c51071f3bd82cbdea2defa",
+      "sha256": "c6179061a13f349fe77ce726a08a91c2666f5d6901013717ebf0f391f1471540",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 3120936.884961621,
-      "dxf_volume_mm3": 3120936.884961621,
+      "python_volume_mm3": 3119982.6261930927,
+      "dxf_volume_mm3": 3119982.6261930927,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Side_Left.dxf",
       "name": "Drawer Side Left",
-      "sha256": "4976d57f9d6f7b172e838ac2835432cbc63b5348b4cefc66c9fb8a5161feef38",
+      "sha256": "0575a3efd5a80fd217b11496ce53da6a6a2522ba804152426ff8f544f9c48021",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2659951.332982108,
-      "dxf_volume_mm3": 2659951.332982108,
+      "python_volume_mm3": 2658997.074213579,
+      "dxf_volume_mm3": 2658997.074213579,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Side_Right.dxf",
       "name": "Drawer Side Right",
-      "sha256": "3501e889d616e2ad6aee7cc08e08af8844fae983d913da85b22836cc779997dd",
+      "sha256": "c4981bcbc2af07acdabf18a907b7a7d1152a00c888f015fe4cfc404668bd2ed3",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2659951.332982108,
-      "dxf_volume_mm3": 2659951.332982108,
+      "python_volume_mm3": 2658997.074213579,
+      "dxf_volume_mm3": 2658997.074213579,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "35ee932c65df25883f70c17418f2a2d42a3f18b5c70abc935e6e6ce07025a683",
+      "sha256": "8972b6ac780f80a32c30397b8b2ea808d98c3e22275bad4e1798d1cb48fb2dba",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 10331099.999999998,
@@ -57,9 +57,21 @@
       "matches": true
     },
     {
+      "file": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "name": "Drawer Corner Cleat",
+      "sha256": "c34b2b685ef413822b807f8ddba07e3c128c3ee623b122a7637c2388565368cb",
+      "extra_mm3": 245.43692606170276,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 230709.1261478766,
+      "dxf_volume_mm3": 230954.56307393833,
+      "omitted_edge_holes": 2,
+      "matches": false,
+      "matches_after_omitted_edge_drilling": true
+    },
+    {
       "file": "plywood_18/Runner_Support_Left.dxf",
       "name": "Runner Support Left",
-      "sha256": "957d0ee8fa75bcb734a9a58143f2e52bc889a7332e37526b3e9d2d4a20b89306",
+      "sha256": "45aef7763920224e54eacb51682994672500186b9805cb6c430551b7f52df811",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4467183.501324979,
@@ -70,7 +82,7 @@
     {
       "file": "plywood_18/Runner_Support_Right.dxf",
       "name": "Runner Support Right",
-      "sha256": "77a01f4575533e57cf0720708b73e53784ac93835d9713726db46578ea1908fb",
+      "sha256": "38b8208802cc76d03d790cd5c603200033e0bec29ec84987fcf4a7f3c3db3a50",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4467183.501324979,
@@ -81,7 +93,7 @@
     {
       "file": "Whitewood_plank_69x18/Runner_Backing_Plank.dxf",
       "name": "Runner Backing Plank",
-      "sha256": "3295c1a5fdb2e4347e2ea3ae31a141e737f444d39c80b8242ba937b72367225e",
+      "sha256": "6314413cff4899a9a26bbe3e2e305ca93c5c8e1932dfd5554e03734d328e3e31",
       "extra_mm3": 706.8583470577031,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1116712.7144175463,
@@ -92,7 +104,7 @@
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "a8c553117683c497dded8903680ef11fa1956a7ea1903a333c8e6275ebb2ed69",
+  "model_sha256": "1362135d46c7e17a233b69b8e6a79bc2ae3f6f0535299563fe980e61985dc5da",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
@@ -251,6 +263,134 @@
       "dxf": "plywood_15/Drawer_Bottom.dxf"
     },
     {
+      "id": "/0/5",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          96.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          84.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          203.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/0/6",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          96.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          284.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          973.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/0/7",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          969.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          284.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          203.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/0/8",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          969.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          84.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          973.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
       "id": "/1/0",
       "name": "Drawer Front",
       "matrix": [
@@ -404,6 +544,134 @@
         ]
       ],
       "dxf": "plywood_15/Drawer_Bottom.dxf"
+    },
+    {
+      "id": "/1/5",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1118.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          84.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          203.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/1/6",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1118.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          284.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          973.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/1/7",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          1991.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          284.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          203.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/1/8",
+      "name": "Drawer Corner Cleat",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          1991.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          84.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          973.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf",
+      "stockType": "plank"
     },
     {
       "id": "/3/0",
@@ -1031,5 +1299,5 @@
     }
   ],
   "matching_parts": 7,
-  "total_parts": 8
+  "total_parts": 9
 }
