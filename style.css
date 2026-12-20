@@ -108,3 +108,22 @@ nav button:hover{color:#153831}
  #joinery-key{bottom:8px;right:8px;font-size:12px;padding:5px 9px}
  #viewport.show-scene #appearance-control{order:-1}
 }
+
+.plank-plan{margin:20px 0;border:1px solid #cbd5cf;border-radius:7px;background:#fff}
+.plank-plan .plan-toolbar span,.plank-row{color:#506a61;font-size:13px}
+.plank-row{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;margin:12px}
+.plank-bar{position:relative;height:58px;background:#506a61;border-radius:4px}
+.plank-bar>*{position:absolute;top:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #fff;overflow:hidden;padding:0 3px;border-radius:4px;font:600 13px system-ui,sans-serif;color:#163c32;white-space:nowrap}
+.plank-bar span{font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.plank-cut{background:#cce3d6}
+.plank-cut:hover,.plank-cut:focus-visible{background:#add5c2;box-shadow:inset 0 0 0 2px #27775c}
+.plank-cut.plan-part-selected{background:#fbe4b5;box-shadow:inset 0 0 0 2px #b96a0b}
+.plank-bar>div{color:#5b625e;background:repeating-linear-gradient(-45deg,#efefea 0 5px,#e4e5df 5px 6px)}
+.project-stats{flex-wrap:wrap}
+@media(max-width:600px){
+ .plank-row{grid-template-columns:1fr;gap:4px;margin:10px}
+ .plank-bar>*{font-size:12px}
+ .plank-bar .plank-cut span{white-space:normal;line-height:1.1}
+ .project-stats{gap:6px;font-size:12px}
+ .project-stats span+span:before{margin-right:6px}
+}

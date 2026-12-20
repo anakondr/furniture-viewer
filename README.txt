@@ -16,15 +16,26 @@ links with a tab but no project still open Long Table.
 
 Under-bed Drawers contains two 958 × 800 × 236 mm drawers with 903 mm wide
 bodies. The position sliders show 750 mm travel on two pairs of Eurofit
-DS53075 side runners. Toggle the bed, supports and runners separately in
-Visible parts. The plans include ten 15 mm plywood drawer panels and four
-970 × 256 × 18 mm plywood supports. The bed and bought-in slides are excluded.
-The bed dimensions are estimates. Check the post locations, full-height fit,
-existing bolts and load clearance before cutting. Fit the support fronts
-18 mm behind the posts' front face. Place the lower fixing 40 mm up on the
-left and 60 mm up on the right of each bay. Countersink the Ø4.5 mm holes
-from the bay side. Centre the runners 100 mm above the floor rail and mark
-their pilots directly from the slides.
+DS53075 side runners. The manufacturing list includes ten 15 mm plywood
+drawer panels, four 970 × 256 × 18 mm plywood supports and four 900 × 69 ×
+18 mm whitewood backing planks. The existing bed and bought-in runners are
+excluded. Use Visible parts to inspect the runners, supports and planks
+separately. The Joinery view shows 68 screws when all parts are visible.
+
+Each fixed runner screws through its plywood support into a backing plank.
+The slides are 100 mm above the floor rail, set back 13 mm from the support
+front. The supports start 18 mm behind the bed front. Face A of each support
+faces the drawer. Countersink only the four post holes on each support.
+Click a plank in Cutting plans for the W1/W2 end-drilling diagram. W2 faces
+the front. Download screws.csv for quantities and post-drilling.csv for the
+16 holes through the existing posts. Always measure from the left edge of
+each post as viewed from the front of the bed, including at the rear.
+
+The bed dimensions are estimates and the screw selection is provisional.
+Verify the measured span, posts, existing bolts, slide hole pattern and
+head clearance before cutting. Check with the bed maker before drilling.
+The plank end screws supplement the support fixings. The design checks
+unloaded travel only.
 
 This repository contains the interactive viewer and generated design assets.
 The Python CAD source and development history are maintained separately.

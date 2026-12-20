@@ -234,7 +234,7 @@
           "label": 2
         },
         {
-          "part": "plywood_15/Drawer_Side.dxf",
+          "part": "plywood_15/Drawer_Side_Left.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -261,16 +261,20 @@
             236.0
           ],
           "handles": [
-            "45",
             "46",
             "47",
             "48",
-            "49"
+            "49",
+            "4A",
+            "4B",
+            "4C",
+            "4D",
+            "4E"
           ],
           "label": 3
         },
         {
-          "part": "plywood_15/Drawer_Side.dxf",
+          "part": "plywood_15/Drawer_Side_Left.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -297,52 +301,60 @@
             236.0
           ],
           "handles": [
-            "4E",
-            "4F",
-            "50",
-            "51",
-            "52"
-          ],
-          "label": 4
-        },
-        {
-          "part": "plywood_15/Drawer_Side.dxf",
-          "rotated": false,
-          "matrix": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            12.01,
-            748.0,
-            0.0,
-            1.0
-          ],
-          "envelope": [
-            10.0,
-            748.0,
-            774.02,
-            236.0
-          ],
-          "handles": [
+            "54",
+            "55",
+            "56",
             "57",
             "58",
             "59",
             "5A",
-            "5B"
+            "5B",
+            "5C"
+          ],
+          "label": 4
+        },
+        {
+          "part": "plywood_15/Drawer_Side_Right.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            12.01,
+            748.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            10.0,
+            748.0,
+            774.02,
+            236.0
+          ],
+          "handles": [
+            "62",
+            "63",
+            "64",
+            "65",
+            "66",
+            "67",
+            "68",
+            "69",
+            "6A"
           ],
           "label": 5
         },
         {
-          "part": "plywood_15/Drawer_Side.dxf",
+          "part": "plywood_15/Drawer_Side_Right.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -369,11 +381,15 @@
             236.0
           ],
           "handles": [
-            "60",
-            "61",
-            "62",
-            "63",
-            "64"
+            "70",
+            "71",
+            "72",
+            "73",
+            "74",
+            "75",
+            "76",
+            "77",
+            "78"
           ],
           "label": 6
         }
@@ -386,7 +402,7 @@
       "height": 1220.0,
       "placements": [
         {
-          "part": "plywood_18/Runner_Support.dxf",
+          "part": "plywood_18/Runner_Support_Left.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -420,12 +436,17 @@
             "37",
             "38",
             "39",
-            "3A"
+            "3A",
+            "3B",
+            "3C",
+            "3D",
+            "3E",
+            "3F"
           ],
           "label": 1
         },
         {
-          "part": "plywood_18/Runner_Support.dxf",
+          "part": "plywood_18/Runner_Support_Left.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -452,58 +473,24 @@
             256.0
           ],
           "handles": [
-            "3F",
-            "40",
-            "41",
-            "42",
-            "43",
             "44",
             "45",
-            "46"
-          ],
-          "label": 2
-        },
-        {
-          "part": "plywood_18/Runner_Support.dxf",
-          "rotated": false,
-          "matrix": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            10.0,
-            276.0,
-            0.0,
-            1.0
-          ],
-          "envelope": [
-            10.0,
-            276.0,
-            970.0,
-            256.0
-          ],
-          "handles": [
+            "46",
+            "47",
+            "48",
+            "49",
+            "4A",
             "4B",
             "4C",
             "4D",
             "4E",
             "4F",
-            "50",
-            "51",
-            "52"
+            "50"
           ],
-          "label": 3
+          "label": 2
         },
         {
-          "part": "plywood_18/Runner_Support.dxf",
+          "part": "plywood_18/Runner_Support_Right.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -519,17 +506,19 @@
             1.0,
             0.0,
             10.0,
-            542.0,
+            276.0,
             0.0,
             1.0
           ],
           "envelope": [
             10.0,
-            542.0,
+            276.0,
             970.0,
             256.0
           ],
           "handles": [
+            "55",
+            "56",
             "57",
             "58",
             "59",
@@ -537,7 +526,54 @@
             "5B",
             "5C",
             "5D",
-            "5E"
+            "5E",
+            "5F",
+            "60",
+            "61"
+          ],
+          "label": 3
+        },
+        {
+          "part": "plywood_18/Runner_Support_Right.dxf",
+          "rotated": false,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            10.0,
+            542.0,
+            0.0,
+            1.0
+          ],
+          "envelope": [
+            10.0,
+            542.0,
+            970.0,
+            256.0
+          ],
+          "handles": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "6A",
+            "6B",
+            "6C",
+            "6D",
+            "6E",
+            "6F",
+            "70",
+            "71",
+            "72"
           ],
           "label": 4
         }

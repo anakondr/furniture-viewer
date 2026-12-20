@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {ScrewOverlay} from './joinery.js?v=joinery-171';
+import {ScrewOverlay} from './joinery.js?v=planks-172';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -85,7 +85,7 @@ function geometries(payload,url,timber){
  const result={};
  if(payload.positions?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(payload.positions,3));g.setAttribute('color',colorAttribute(payload.colors));if(payload.normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(payload.normals,3));else g.computeVertexNormals();const marker=manifest.walnutColor||[89,82,53],oak=manifest.oakColor||[241,229,172],isOak=(manifest.oakMeshes||[]).includes(url);const ply=manifest.plywoodColor;const mask=new Float32Array(payload.colors.length/3);for(let i=0;i<mask.length;i++)mask[i]=marker.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?1:(isOak&&oak.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?2:(ply&&ply.every((v,c)=>Math.abs(payload.colors[i*3+c]-v)<=1)?4:0));g.setAttribute('walnutMask',new THREE.BufferAttribute(mask,1));
  const finish=manifest.finishMeshes?.[url],fm=new Float32Array(mask.length).fill(-1),fc=new Float32Array(payload.colors.length),colour=new THREE.Color();
- if(timber)mask.fill(4);
+ if(timber||finish?.plank)mask.fill(4);
  if(finish?.veneer)veneerGeometry(g,mask,finish);
  if(finish)for(let i=0;i<mask.length;i+=3){const zs=[payload.positions[i*3+2],payload.positions[(i+1)*3+2],payload.positions[(i+2)*3+2]];const side=zs.every(z=>Math.abs(z-finish.thickness)<1e-5)?'A':zs.every(z=>Math.abs(z)<1e-5)?'B':null;const value=side?finish[side]:(finish.A||finish.B);const paint=value?.split('|')[0];const state=!value?0:paint==='pu'?1:2;if(state===2)colour.set(paint);for(let j=0;j<3;j++){fm[i+j]=state;if(state===2)fc.set([colour.r,colour.g,colour.b],(i+j)*3);}}
  g.setAttribute('finishMask',new THREE.BufferAttribute(fm,1));g.setAttribute('finishColour',new THREE.BufferAttribute(fc,3));result.surface=g;}
@@ -296,7 +296,8 @@ function showTab(next){
   style();tree();sceneStatus();
   if(!objects.size&&!sourceRequest)switchSource('python');
  }else if(tab==='files')status(selectedFile?.name||'Choose an exported file to preview.');
- else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+' · Millimetres');
+ else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+
+  (project.planks?' · '+project.planks+(project.planks===1?' plank':' planks'):'')+' · Millimetres');
  else if(tab==='parts')status(project.name+' · '+project.pieces+' pieces · Millimetres');
  else status(project.name+' · DXF reconstruction compared with Python');
  if(preview||tab==='files'){resize();if(preview&&objects.size&&previous!==tab)restorePreviewCamera();else if(fileGroup.visible)fit();}
@@ -339,6 +340,33 @@ function openPlanPart(path,recordHistory=true,preserveFilter=false){
  const row=[...$('parts-table-wrap').querySelectorAll('tbody tr')].find(r=>r.dataset.part===url);
  if(row){row.classList.add('part-selected');requestAnimationFrame(()=>{if(tab==='parts'&&selectedPart===path){row.scrollIntoView({block:'center'});row.focus({preventScroll:true});}});}status(part.name);
 }
+function plankPlan(plan){
+ const card=document.createElement('article');card.className='plank-plan';
+ const toolbar=document.createElement('div');toolbar.className='plan-toolbar';
+ const title=document.createElement('strong'),description=document.createElement('span');
+ title.textContent=plan.material.replace(/(\d)x(\d)/,'$1 × $2')+' mm';
+ description.textContent=`${plan.stockLength} mm stock · ${plan.kerf} mm saw kerf`;
+ toolbar.append(title,description);card.append(toolbar);
+ for(const [i,board] of plan.boards.entries()){
+  const row=document.createElement('div'),label=document.createElement('strong'),bar=document.createElement('div');
+  row.className='plank-row';label.textContent='Plank '+(i+1);bar.className='plank-bar';
+  function segment(node,start,length,name){
+   node.style.left=(start/plan.stockLength*100)+'%';
+   node.style.width=(length/plan.stockLength*100)+'%';
+   const caption=document.createElement('span');caption.textContent=name;
+   node.title=name+' · '+length+' mm';node.append(caption,length+' mm');bar.append(node);
+  }
+  for(const cut of board.cuts){
+   const button=document.createElement('button');button.type='button';
+   button.className='plan-part-hit plank-cut';button.dataset.part=cut.part;
+   button.onclick=()=>openPlanPart(cut.part);
+   segment(button,cut.start,cut.length,cut.name);
+  }
+  if(board.offcut)segment(document.createElement('div'),plan.stockLength-board.offcut,board.offcut,'Offcut');
+  row.append(label,bar);card.append(row);
+ }
+ return card;
+}
 function cuttingPlan(url,index){
  const card=document.createElement('article');card.className='cutting-plan';
  const toolbar=document.createElement('div');toolbar.className='plan-toolbar';
@@ -372,7 +400,9 @@ function partsList(){
  $('parts-count').textContent=`${parts.length} unique parts · ${parts.reduce((n,p)=>n+p.quantity,0)} pieces required`;
  const table=document.createElement('table');table.className='parts-table';table.setAttribute('aria-label','Manufacturing parts');
  const diameters=[...new Set(all.flatMap(p=>Object.keys(p.edgeDrilling||{})))].sort((a,b)=>Number(a)-Number(b));
- const head=table.createTHead().insertRow();for(const label of ['Name','Sheet','Finish','Finished L × W (mm)','Cutting L × W (mm)','Quantity required','Image','Can rotate','Preview','Downloads',...diameters.map(d=>`Edge drilling Ø ${d} mm`)]){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
+ const stock=manifest.plankPlans?.length?'Material':'Sheet';
+ $('parts-filter').placeholder='Part name or '+stock.toLowerCase();
+ const head=table.createTHead().insertRow();for(const label of ['Name',stock,'Finish','Finished L × W (mm)','Cutting L × W (mm)','Quantity required','Image','Can rotate','Preview','Downloads',...diameters.map(d=>`Edge drilling Ø ${d} mm`)]){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
  const body=table.createTBody();
  for(const p of parts){const row=body.insertRow(),name=document.createElement('th');name.scope='row';name.textContent=p.name;row.dataset.part=p.downloads.dxf;row.tabIndex=0;row.append(name);const partPath=p.downloads.dxf.slice('exports/cnc/'.length);row.onclick=e=>{if(!e.target.closest('a,button,input'))selectPartRow(partPath);};row.onkeydown=e=>{if(e.target===row&&['Enter',' '].includes(e.key)){e.preventDefault();selectPartRow(partPath);}};
  if(p.reviewNote){const note=document.createElement('span');note.className='part-review';note.textContent=p.reviewNote;name.append(note);}
@@ -439,7 +469,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=joinery-171',projectBase));
+ manifest=await json(new URL('manifest.json?v=planks-172',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
@@ -472,6 +502,7 @@ export async function startViewer(selectedProject) {
   $('plans').append(details);
   data(f.preview).then(rows=>details.append(table(rows))).catch(fail);
  }
+ for(const plan of manifest.plankPlans||[])$('plans').append(plankPlan(plan));
  manifest.plans.forEach((url,i)=>$('plans').append(cuttingPlan(url,i)));
  fetch(assetUrl('comparison/comparison.txt')).then(res=>{
   if(!res.ok)throw Error('Cannot load comparison report');

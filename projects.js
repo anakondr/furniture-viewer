@@ -18,7 +18,9 @@ function openLibrary(projects) {
     card.querySelector('img').src = project.path + project.cover + '?v=' + project.revision;
     card.querySelector('h2').textContent = project.name;
     card.querySelector('p').textContent = project.description;
-    for (const [n, label] of [[project.scenes.length, 'scene'], [project.pieces, 'piece'], [project.sheets, 'sheet']]) {
+    const stats = [[project.scenes.length, 'scene'], [project.pieces, 'piece'], [project.sheets, 'sheet']];
+    if (project.planks) stats.push([project.planks, 'plank']);
+    for (const [n, label] of stats) {
       const stat = document.createElement('span');
       stat.textContent = n + ' ' + label + (n === 1 ? '' : 's');
       card.querySelector('.project-stats').append(stat);
@@ -54,7 +56,7 @@ async function openProject(project) {
   $('build-info').hidden = false;
   document.querySelector('nav').hidden = false;
   // Only load Three.js and the selected model after a project is opened.
-  const {startViewer} = await import('./app.js?v=joinery-171');
+  const {startViewer} = await import('./app.js?v=planks-172');
   await startViewer(project);
 }
 

@@ -4,7 +4,7 @@
     {
       "file": "plywood_15/Drawer_Front.dxf",
       "name": "Drawer Front",
-      "sha256": "4d6d7d82de7e60069c0fce6e4863a146fddd890e92e707d6d962831952466f5f",
+      "sha256": "f3ced0e87e453d6ce1c540a4d0426d11423c10cd9b847419c41aced180d76df9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3257733.1691718358,
@@ -15,7 +15,7 @@
     {
       "file": "plywood_15/Drawer_Back.dxf",
       "name": "Drawer Back",
-      "sha256": "b0ef723193c673483b704ca77b45dc0a4a0c981e34c879c03d882876900d384a",
+      "sha256": "abf67a435dca1d3a629380e4054d3bce1529a06c12c51071f3bd82cbdea2defa",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3120936.884961621,
@@ -24,20 +24,31 @@
       "matches": true
     },
     {
-      "file": "plywood_15/Drawer_Side.dxf",
-      "name": "Drawer Side",
-      "sha256": "b7b50dae3a90b9ba27da92075aec4669a89a1dad6fdb6d52468a69dc25a893c9",
+      "file": "plywood_15/Drawer_Side_Left.dxf",
+      "name": "Drawer Side Left",
+      "sha256": "4976d57f9d6f7b172e838ac2835432cbc63b5348b4cefc66c9fb8a5161feef38",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2660157.5,
-      "dxf_volume_mm3": 2660157.5,
+      "python_volume_mm3": 2659951.332982108,
+      "dxf_volume_mm3": 2659951.332982108,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Drawer_Side_Right.dxf",
+      "name": "Drawer Side Right",
+      "sha256": "3501e889d616e2ad6aee7cc08e08af8844fae983d913da85b22836cc779997dd",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 2659951.332982108,
+      "dxf_volume_mm3": 2659951.332982108,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "15ac160412706148f34004a61f24324503c3ab4b9cb038695bffbad0f56b0fd8",
+      "sha256": "35ee932c65df25883f70c17418f2a2d42a3f18b5c70abc935e6e6ce07025a683",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 10331099.999999998,
@@ -46,20 +57,43 @@
       "matches": true
     },
     {
-      "file": "plywood_18/Runner_Support.dxf",
-      "name": "Runner Support",
-      "sha256": "1f6bff6ef2c4d8b38ac9b73e99607b10de6846e7ba9544337606d355001259c2",
+      "file": "plywood_18/Runner_Support_Left.dxf",
+      "name": "Runner Support Left",
+      "sha256": "957d0ee8fa75bcb734a9a58143f2e52bc889a7332e37526b3e9d2d4a20b89306",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 4468614.889477768,
-      "dxf_volume_mm3": 4468614.889477768,
+      "python_volume_mm3": 4467183.501324979,
+      "dxf_volume_mm3": 4467183.501324979,
       "omitted_edge_holes": 0,
       "matches": true
+    },
+    {
+      "file": "plywood_18/Runner_Support_Right.dxf",
+      "name": "Runner Support Right",
+      "sha256": "77a01f4575533e57cf0720708b73e53784ac93835d9713726db46578ea1908fb",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 4467183.501324979,
+      "dxf_volume_mm3": 4467183.501324979,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "Whitewood_plank_69x18/Runner_Backing_Plank.dxf",
+      "name": "Runner Backing Plank",
+      "sha256": "3295c1a5fdb2e4347e2ea3ae31a141e737f444d39c80b8242ba937b72367225e",
+      "extra_mm3": 706.8583470577031,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 1116712.7144175463,
+      "dxf_volume_mm3": 1117419.5727646046,
+      "omitted_edge_holes": 4,
+      "matches": false,
+      "matches_after_omitted_edge_drilling": true
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "966f00954b3c87194cafb9ee9f5f32b7206c95fcbe11f741d084b685ad795a45",
-  "scope": "DXF supplies sheet geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
+  "model_sha256": "a8c553117683c497dded8903680ef11fa1956a7ea1903a333c8e6275ebb2ed69",
+  "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
       "id": "/0/0",
@@ -125,7 +159,7 @@
     },
     {
       "id": "/0/2",
-      "name": "Drawer Side",
+      "name": "Drawer Side Left",
       "matrix": [
         [
           0.0,
@@ -152,11 +186,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Side.dxf"
+      "dxf": "plywood_15/Drawer_Side_Left.dxf"
     },
     {
       "id": "/0/3",
-      "name": "Drawer Side",
+      "name": "Drawer Side Right",
       "matrix": [
         [
           0.0,
@@ -183,7 +217,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Side.dxf"
+      "dxf": "plywood_15/Drawer_Side_Right.dxf"
     },
     {
       "id": "/0/4",
@@ -280,7 +314,7 @@
     },
     {
       "id": "/1/2",
-      "name": "Drawer Side",
+      "name": "Drawer Side Left",
       "matrix": [
         [
           0.0,
@@ -307,11 +341,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Side.dxf"
+      "dxf": "plywood_15/Drawer_Side_Left.dxf"
     },
     {
       "id": "/1/3",
-      "name": "Drawer Side",
+      "name": "Drawer Side Right",
       "matrix": [
         [
           0.0,
@@ -338,7 +372,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Side.dxf"
+      "dxf": "plywood_15/Drawer_Side_Right.dxf"
     },
     {
       "id": "/1/4",
@@ -373,7 +407,7 @@
     },
     {
       "id": "/3/0",
-      "name": "Runner Support",
+      "name": "Runner Support Left",
       "matrix": [
         [
           0.0,
@@ -400,11 +434,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support.dxf"
+      "dxf": "plywood_18/Runner_Support_Left.dxf"
     },
     {
       "id": "/3/1",
-      "name": "Runner Support",
+      "name": "Runner Support Right",
       "matrix": [
         [
           0.0,
@@ -431,11 +465,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support.dxf"
+      "dxf": "plywood_18/Runner_Support_Right.dxf"
     },
     {
       "id": "/3/2",
-      "name": "Runner Support",
+      "name": "Runner Support Left",
       "matrix": [
         [
           0.0,
@@ -462,11 +496,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support.dxf"
+      "dxf": "plywood_18/Runner_Support_Left.dxf"
     },
     {
       "id": "/3/3",
-      "name": "Runner Support",
+      "name": "Runner Support Right",
       "matrix": [
         [
           0.0,
@@ -493,7 +527,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support.dxf"
+      "dxf": "plywood_18/Runner_Support_Right.dxf"
     },
     {
       "id": "/4/0/0/0",
@@ -515,7 +549,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -546,7 +580,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -577,7 +611,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -608,7 +642,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -639,7 +673,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -670,7 +704,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -701,7 +735,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -732,7 +766,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -763,7 +797,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -794,7 +828,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -825,7 +859,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -856,7 +890,7 @@
           0.0,
           0.0,
           1.0,
-          220.0
+          207.0
         ],
         [
           0.0,
@@ -866,8 +900,136 @@
         ]
       ],
       "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/5/0",
+      "name": "Runner Backing Plank",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          26.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          109.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          944.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_69x18/Runner_Backing_Plank.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/5/1",
+      "name": "Runner Backing Plank",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          1040.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          178.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          944.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_69x18/Runner_Backing_Plank.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/5/2",
+      "name": "Runner Backing Plank",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1048.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          109.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          944.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_69x18/Runner_Backing_Plank.dxf",
+      "stockType": "plank"
+    },
+    {
+      "id": "/5/3",
+      "name": "Runner Backing Plank",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2062.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          178.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          944.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "Whitewood_plank_69x18/Runner_Backing_Plank.dxf",
+      "stockType": "plank"
     }
   ],
-  "matching_parts": 5,
-  "total_parts": 5
+  "matching_parts": 7,
+  "total_parts": 8
 }
