@@ -3,7 +3,7 @@ import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {ScrewOverlay} from './joinery.js?v=toggles-174';
-import {renderMaterials} from './materials.js?v=cleats-176';
+import {renderMaterials} from './materials.js?v=bunk-177';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -358,22 +358,33 @@ function plankPlan(plan){
  for(const [i,board] of plan.boards.entries()){
   const row=document.createElement('div'),label=document.createElement('strong'),bar=document.createElement('div');
   row.className='plank-row';label.textContent='Plank '+(i+1);bar.className='plank-bar';
-  const names=new Set(board.cuts.map(cut=>cut.name));
-  const shared=names.size===1 && board.cuts.length>2;
-  if(shared){
-   const part=document.createElement('span');
-   part.textContent=board.cuts.length+' × '+board.cuts[0].name;
-   label.append(part);row.classList.add('short-cuts');
+  const compact=board.cuts.length>2;
+  if(compact){
+   const summary=new Map();
+   for(const cut of board.cuts){
+    const item=cut.name+' ('+cut.length+' mm)';
+    summary.set(item,(summary.get(item)||0)+1);
+   }
+   for(const [item,quantity] of summary){
+    const part=document.createElement('span');
+    part.textContent=quantity+' × '+item;label.append(part);
+   }
+   if(board.offcut){
+    const rest=document.createElement('span');
+    rest.textContent='Offcut '+board.offcut+' mm';label.append(rest);
+   }
+   row.classList.add('short-cuts');
   }
   function segment(node,start,length,name){
    node.style.left=(start/plan.stockLength*100)+'%';
    node.style.width=(length/plan.stockLength*100)+'%';
    node.title=name+' · '+length+' mm';
-   if(shared && node.tagName==='BUTTON')node.setAttribute('aria-label',node.title);
+   if(compact)node.setAttribute('aria-label',node.title);
    else{
     const caption=document.createElement('span');caption.textContent=name;node.append(caption);
    }
-   node.append(length+' mm');bar.append(node);
+   if(!compact || node.tagName==='BUTTON')node.append(length+' mm');
+   bar.append(node);
   }
   for(const cut of board.cuts){
    const button=document.createElement('button');button.type='button';
@@ -484,7 +495,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=cleats-176',projectBase));
+ manifest=await json(new URL('manifest.json?v=bunk-177',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
