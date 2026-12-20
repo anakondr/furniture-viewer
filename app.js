@@ -208,7 +208,7 @@ function prepareTransparency(material){
     : 'vec3(.38)';
   shader.fragmentShader='uniform float joineryEnabled;\n'+shader.fragmentShader.replace(
    '#include <colorspace_fragment>',
-   `if(joineryEnabled>.5)gl_FragColor.rgb=mix(${joineryGrey},gl_FragColor.rgb,.25);\n#include <colorspace_fragment>`);
+   `if(joineryEnabled>.5)gl_FragColor.rgb=mix(${joineryGrey},gl_FragColor.rgb,.5);\n#include <colorspace_fragment>`);
   shader.uniforms.transparencyPass=transparencyPass;
   shader.uniforms.transparencyDistance=transparencyDistance;shader.uniforms.transparencyRange=transparencyRange;shader.uniforms.transparencyOrthographic=transparencyOrthographic;
   shader.uniforms.frontDepth=frontDepth;shader.uniforms.transparencySize=transparencySize;

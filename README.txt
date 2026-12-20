@@ -22,8 +22,8 @@ one-handed release shaft is excluded. Finish areas use the
 rectangular face blanks. Allow separately for edges, waste and application.
 
 Choose Joinery in an assembly or a 3D part preview to see screws through pale
-panels. Each surface keeps a faint tint of its Preview colour. Use the
-coloured size buttons to show or hide each screw type.
+panels. The surfaces blend 50% Preview colour with 50% pale grey.
+Use the coloured size buttons to show or hide each screw type.
 All sizes start on. Each button gives diameter × length in millimetres.
 Counts in parentheses include all screws of that size on visible parts,
 even when the size is switched off. Hiding a panel hides its screws.
