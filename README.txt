@@ -53,8 +53,8 @@ Fit B down and screw up from below. The inside heights are 187 mm left and
 
 No router is required. Cut the finger pulls with a drill and jigsaw.
 From four 2400 mm lengths of 34 × 34 mm whitewood, cut four uprights at
-181 mm, four at 210 mm and two of each horizontal length listed below.
-Mark the two A and two B uprights before drilling.
+181 mm, four at 215 mm and two of each horizontal length listed below.
+Mark two A and two B uprights of each length before drilling.
 All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
 See each DXF for B and the separate edge diagram for L1.
 
@@ -74,12 +74,12 @@ Measure the following centres in mm from either end.
             L1  41.5, 221.5, 401.5, 581.5, 761.5
 
 On each upright, B meets the side and L1 meets the front or back.
-Stand the left drawer's 181 mm uprights directly on the bottom panel.
+Stand all four uprights in each drawer directly on its bottom panel.
 Put the A pieces at front right and rear left with W2 down. Put the B
 pieces at front left and rear right with W1 down. From the installed
-lower end, drill B at 81 and 156 mm and L1 at 30 and 126 mm.
-On the right, leave 5 mm between the bottom panel and the four 210 mm
-uprights. Drill B at 25 mm from both ends and L1 at 55 mm from both ends.
+lower end, measure the following centres in mm.
+  Left     181 mm    B   81, 156    L1   30, 126
+  Right    215 mm    B   30, 190    L1   60, 160
 
 Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
 on A of the front and back and B of the sides and bottom. Leave runner
