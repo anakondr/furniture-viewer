@@ -513,8 +513,8 @@ export async function startViewer(selectedProject) {
   button.textContent='Frame measurements';
   button.onclick=()=>navigateTab('measurements');
   $('scene-tabs').after(button);
-  const {mountMeasurements}=await import('./measurements.js?v=measure-185');
-  mountMeasurements($('measurements'),manifest.reference.measurements,project.id);
+  const {mountMeasurements}=await import('./measurements.js?v=measure-186');
+  mountMeasurements($('measurements'),manifest.reference,project.id);
  }
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));

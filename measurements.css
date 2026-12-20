@@ -1,7 +1,7 @@
 /* Frame survey. The guide drawings are in their own fixed coordinates. */
 #measurements{flex:1;min-height:0;min-width:0;overflow:auto;scroll-padding-block:12px 92px;--ink:#203d36;--green:#17644e;--line:#d6dfd9;--muted:#526c63}
 .measure-wrap{max-width:1240px;margin:auto;padding:22px 30px 0}
-.measure-head,.measure-actions,.measure-bottom,.measure-entry,.measure-groups button,.measure-card-top,
+.measure-head,.measure-actions,.measure-bottom,.measure-entry,.measure-card-top,
 .measure-view-buttons,#measure-values button{display:flex;align-items:center;gap:9px}
 .measure-head{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 #measure-title{font-size:25px;line-height:1.18;letter-spacing:-.75px;margin:0;outline:none}
@@ -15,11 +15,7 @@
 #measure-import svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 #measure-error,#measure-storage,#measurements #measure-review{font-size:13px;padding:10px 14px;margin-bottom:12px;background:#fff0ed;color:#9a321e;border-left:3px solid #be4828;border-radius:3px}
 #measure-storage,#measurements #measure-review{background:#fff2da;color:#714419;border-left-color:#c9842f}
-.measure-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:15px;background:#e6ece7;padding:4px;border-radius:9px}
-#measurements .measure-groups button{justify-content:space-between;gap:4px;border:none;background:transparent;border-radius:6px;text-align:left;color:#435f56;padding:9px 13px}
-#measurements .measure-groups button[aria-pressed=true]{background:var(--ink);color:white}
-#measurements .measure-groups button:not([aria-pressed=true]):hover{background:#f6faf7}
-.measure-groups span{font-size:12px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+#measure-form h3{font-size:15px;font-weight:650;letter-spacing:-.15px;margin:18px 0 10px}
 .measure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .measure-card{background:white;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;padding:15px 17px 16px}
 .measure-card:focus-within{border-color:#498675;box-shadow:0 0 0 2px #4c83731c}
@@ -76,13 +72,10 @@
  #measure-result{grid-template-columns:minmax(0,1fr) 285px;gap:14px}
  .measure-summary{flex-wrap:wrap;gap:8px}
  .measure-summary strong{font-size:14px}
- .measure-groups button{flex-wrap:wrap}
 }
 @media(max-width:740px){
  #measure-result{display:block}
  .measure-visual{position:static}
- .measure-groups{grid-template-columns:1fr 1fr}
- #measurements .measure-groups button{padding:8px;font-size:12px}
  .measure-head{margin-bottom:12px}
  #measure-title{font-size:22px}
  .measure-wrap{padding:15px 12px 0}
@@ -101,7 +94,7 @@
  .measure-progress{width:100%;flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:3px}
  .measure-progress progress{width:23%}
  #measure-clear{margin-right:auto}
- .measure-summary div:first-child{width:100%}
+ .measure-summary{display:grid;grid-template-columns:1fr 1fr}
  .measure-summary{padding:12px 14px}
 }
 #measurements .measure-problem{color:#99391e;margin:6px 0 0}

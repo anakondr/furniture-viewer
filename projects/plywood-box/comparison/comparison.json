@@ -244,7 +244,7 @@
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "8e1263849dfcb875e8d05a26fd9192de05fe02537335b1de6df915064b05372a",
+  "model_sha256": "91c8aec3be4d7728a08c30fe0bfed947bfdc0b0f76645fcb0af4e424ec174860",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
