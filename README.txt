@@ -47,13 +47,13 @@ The Joinery view shows 172 screws in total.
 The left drawer uses the Supported parts. Its bottom rests on four cleats
 flush with the lower edges of the walls. Fit the bottom B up and screw
 down from inside. The right drawer uses the Suspended parts. Fit its bottom
-10 mm above the lower edges of the walls, with the four cleats on top.
+flush with the lower edges of the walls, with the four cleats on top.
 Fit B down and screw up from below. The inside heights are 187 mm left and
-211 mm right. Both clear the floor rail by 10 mm in the unloaded model.
+221 mm right. Both clear the floor rail by 10 mm in the unloaded model.
 
 No router is required. Cut the finger pulls with a drill and jigsaw.
 From four 2400 mm lengths of 34 × 34 mm whitewood, cut four uprights at
-176 mm, four at 200 mm and two of each horizontal length listed below.
+181 mm, four at 210 mm and two of each horizontal length listed below.
 Mark the two A and two B uprights before drilling.
 All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
 See each DXF for B and the separate edge diagram for L1.
@@ -62,6 +62,8 @@ On the left, the 770 mm side cleats run from back to front. Butt the
 805 mm front and rear cleats between them to support all four corners.
 On the right, centre each 700 mm side cleat and 803 mm front and rear
 cleat between the uprights with 1 mm clearance at both ends.
+Set their lower edges 15 mm above the lower edges of the walls.
+Drill the horizontal fixing row 32 mm above the lower edges of the walls.
 B faces the wall and L1 faces the bottom panel.
 Measure the following centres in mm from either end.
   770 mm    B   145, 305, 465, 625          L1   65, 225, 385, 545, 705
@@ -71,12 +73,13 @@ Measure the following centres in mm from either end.
   803 mm    B   131.5, 311.5, 491.5, 671.5
             L1  41.5, 221.5, 401.5, 581.5, 761.5
 
-The uprights sit 5 mm above the bottom. B meets the side and L1 meets
-the front or back. On the left drawer, put the 176 mm A pieces at front
-right and rear left with W2 down. Put the B pieces at front left and rear
-right with W1 down. From the installed lower end, drill B at 76 and 151 mm
-and L1 at 25 and 121 mm. The right drawer takes four 200 mm uprights.
-Drill B at 25 mm from both ends and L1 at 55 mm from both ends.
+On each upright, B meets the side and L1 meets the front or back.
+Stand the left drawer's 181 mm uprights directly on the bottom panel.
+Put the A pieces at front right and rear left with W2 down. Put the B
+pieces at front left and rear right with W1 down. From the installed
+lower end, drill B at 81 and 156 mm and L1 at 30 and 126 mm.
+On the right, leave 5 mm between the bottom panel and the four 210 mm
+uprights. Drill B at 25 mm from both ends and L1 at 55 mm from both ends.
 
 Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
 on A of the front and back and B of the sides and bottom. Leave runner
