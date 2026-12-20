@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {ScrewOverlay} from './joinery.js?v=planks-172';
+import {ScrewOverlay} from './joinery.js?v=colours-173';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -429,17 +429,13 @@ function zoom(factor,x,y){if(!svg)return;const old=view[2];const width=Math.min(
 $('drawing').addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom(Math.exp(Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode===1?16:1)))*.002),e.clientX,e.clientY);},{passive:false});
 $('drawing').onpointerdown=e=>{if(!svg)return;drag=point(e.clientX,e.clientY);$('drawing').setPointerCapture(e.pointerId);};$('drawing').onpointermove=e=>{if(!drag)return;const p=point(e.clientX,e.clientY);view[0]+=drag.x-p.x;view[1]+=drag.y-p.y;drawDxf();};$('drawing').onpointerup=$('drawing').onpointercancel=()=>drag=null;
 $('zoom-in').onclick=()=>zoom(1/1.25);$('zoom-out').onclick=()=>zoom(1.25);$('zoom-fit').onclick=()=>{view=[...full];drawDxf();};for(const [id,checked] of [['layers-all',true],['layers-none',false]])$(id).onclick=()=>{for(const c of $('layers').querySelectorAll('input')){c.checked=checked;c.onchange();}};
-function resize(){const r=$('canvas').getBoundingClientRect();if(r.width&&r.height){renderer.setSize(r.width,r.height);if(camera.isPerspectiveCamera)camera.aspect=r.width/r.height;else{camera.left=-viewHeight*r.width/r.height/2;camera.right=-camera.left;camera.top=viewHeight/2;camera.bottom=-camera.top;}camera.updateProjectionMatrix();}drawDxf();}new ResizeObserver(resize).observe($('viewport'));
+function resize(){const r=$('canvas').getBoundingClientRect();if(r.width&&r.height){renderer.setSize(r.width,r.height);if(camera.isPerspectiveCamera)camera.aspect=r.width/r.height;else{camera.left=-viewHeight*r.width/r.height/2;camera.right=-camera.left;camera.top=viewHeight/2;camera.bottom=-camera.top;}camera.updateProjectionMatrix();}drawDxf();}new ResizeObserver(resize).observe($('canvas'));
 renderer.setAnimationLoop(()=>{
  if(!(isAssemblyTab(tab)||fileGroup.visible)||document.hidden)return;
  controls.update();
  renderView();
  if(joineryEnabled.value && (fileGroup.visible || objects.size)){
-  const count=screws.draw(renderer,camera,objects,fileGroup.visible?selectedFile.name:null);
-  const key=$('joinery-key');
-  const description=count ? count+' screw'+(count===1?'':'s') : 'No screws on visible parts';
-  if(key.textContent!==description)key.textContent=description;
-  if(key.hidden)key.hidden=false;
+  screws.draw(renderer,camera,objects,fileGroup.visible?selectedFile.name:null);
  }
 });
 const appearances=['preview','wood','finish','joinery'];
@@ -447,7 +443,7 @@ function setAppearance(mode){
  walnutEnabled.value=Number(mode==='wood'||mode==='finish');
  finishEnabled.value=Number(mode==='finish');
  joineryEnabled.value=Number(mode==='joinery');
- if(joineryEnabled.value&&!screws)screws=new ScrewOverlay(manifest.joinery);
+ if(joineryEnabled.value&&!screws)screws=new ScrewOverlay(manifest.joinery,$('joinery-key'));
  $('joinery-key').hidden=true;
  for(const name of appearances)$('appearance-'+name).setAttribute('aria-pressed',String(name===mode));
  style();
@@ -469,7 +465,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=planks-172',projectBase));
+ manifest=await json(new URL('manifest.json?v=colours-173',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();

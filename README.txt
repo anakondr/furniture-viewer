@@ -4,9 +4,10 @@ Open https://anakondr.github.io/furniture-viewer/ and choose a project.
 Close project returns to the library. The projects have independent cutting
 plans, parts, downloads and saved views.
 
-Choose Joinery in an assembly or a 3D part preview to see the screw positions
-in orange through pale panels. Hiding a panel hides the screws whose heads
-sit on it. The count includes fixings on the far side. Zoom in to see the
+Choose Joinery in an assembly or a 3D part preview to see screws through pale
+panels. Each diameter and length has its own colour. The key gives the size
+in millimetres and the visible count in parentheses. Hiding a panel hides
+its screws. The count includes fixings on the far side. Zoom in to see the
 heads and tips. Screw sizes are illustrative, especially at a distance.
 Only modelled screw positions appear. The overlay leaves downloads unchanged.
 

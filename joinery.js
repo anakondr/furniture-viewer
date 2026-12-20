@@ -1,5 +1,11 @@
 import * as THREE from 'three';
 
+// The same screw size keeps its colour across projects, hidden parts and files.
+const sizeColours = {
+  '2.5x13':'#00899d', '3x13':'#7d3cea', '3x30':'#e43220',
+  '4x12':'#009961', '4x35':'#ff6500', '4x40':'#1065ee', '4x80':'#d30988',
+};
+
 // The head sits at the local origin. The tip is one shank length along +Y.
 function screwGeometry() {
   const profile = [[0,0], [.98,0], [1.06,.018], [1.06,.052], [.47,.12], [.42,.25]];
@@ -12,9 +18,7 @@ function screwGeometry() {
 }
 
 function screwMaterial(height) {
-  const material = new THREE.MeshStandardMaterial({
-    color:0xff4a0b, emissive:0xa32a00, roughness:.48,
-  });
+  const material = new THREE.MeshStandardMaterial({roughness:.48});
   material.onBeforeCompile = shader => {
     shader.uniforms.viewHeightPx = height;
     // At room scale a real screw can be narrower than a pixel. Enlarge just
@@ -25,8 +29,10 @@ function screwMaterial(height) {
         vec4 head = projectionMatrix * modelViewMatrix * instanceMatrix[3];
         float pixels = .5 * viewHeightPx * projectionMatrix[1][1] * length(instanceMatrix[0].xyz);
         transformed.xz *= max(1., 2.8 * head.w / pixels);`);
-    shader.fragmentShader = 'varying vec3 screwLocal;\n'+
-      shader.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
+    // Tint the shadowed side with the instance colour as well.
+    shader.fragmentShader = 'varying vec3 screwLocal;\n'+shader.fragmentShader
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = .34 * diffuseColor.rgb;')
+      .replace('#include <opaque_fragment>', `#include <opaque_fragment>
         vec2 d = abs(screwLocal.xz);
         if (screwLocal.y < .001 && max(d.x,d.y) < .61 && min(d.x,d.y) < .14)
           gl_FragColor.rgb *= .14;`);
@@ -34,23 +40,36 @@ function screwMaterial(height) {
   return material;
 }
 
-function matrices(screws) {
-  return screws.map(({head,axis,length,diameter})=>new THREE.Matrix4().compose(
-    new THREE.Vector3(...head),
-    new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(...axis)),
-    new THREE.Vector3(diameter,length,diameter)
-  ));
+function prepare(screws, sizes) {
+  return screws.map(({head,axis,length,diameter})=>{
+    const id = diameter+'x'+length;
+    if (!sizes.has(id)) {
+      const colour = new THREE.Color(sizeColours[id] ||
+        `hsl(${(diameter*137 + length*71) % 360}, 90%, 43%)`);
+      sizes.set(id,{diameter,length,colour,count:0,previous:-1});
+    }
+    const matrix = new THREE.Matrix4().compose(
+      new THREE.Vector3(...head),
+      new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(...axis)),
+      new THREE.Vector3(diameter,length,diameter)
+    );
+    return {matrix,size:sizes.get(id)};
+  });
 }
 
 export class ScrewOverlay {
-  constructor({assembly,parts}) {
-    this.owners = Object.entries(assembly).map(([id,list])=>[id,matrices(list)]);
-    this.files = new Map(Object.entries(parts).map(([name,list])=>[name,matrices(list)]));
+  constructor({assembly,parts},legend) {
+    this.legend = legend;
+    const sizes = new Map();
+    this.owners = Object.entries(assembly).map(([id,list])=>[id,prepare(list,sizes)]);
+    this.files = new Map(Object.entries(parts).map(([name,list])=>[name,prepare(list,sizes)]));
+    this.sizes = [...sizes.values()].sort((a,b)=>a.diameter-b.diameter || a.length-b.length);
     const capacity = Math.max(1, this.owners.reduce((n,[,list])=>n+list.length,0),
                               ...Array.from(this.files.values(),list=>list.length));
     this.height = {value:1};
     this.mesh = new THREE.InstancedMesh(screwGeometry(),screwMaterial(this.height),capacity);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.slots = new Array(capacity);
     this.mesh.frustumCulled = false;
     this.world = new THREE.Matrix4();
     this.scene = new THREE.Scene();
@@ -59,21 +78,55 @@ export class ScrewOverlay {
     this.scene.add(this.mesh,key,new THREE.HemisphereLight(0xffffff,0xffdac5,1.6));
   }
 
+  updateKey(count) {
+    if (this.legend.hidden) this.legend.hidden = false;
+    if (this.legend.childElementCount && this.sizes.every(s=>s.count===s.previous)) return;
+    const total = document.createElement('strong');
+    total.textContent = count ? count+' screw'+(count===1?'':'s') : 'No screws on visible parts';
+    this.legend.replaceChildren(total);
+    const labels = document.createElement('span');
+    labels.className = 'screw-sizes';
+    for (const size of this.sizes) {
+      size.previous = size.count;
+      if (!size.count) continue;
+      const item = document.createElement('span');
+      item.className = 'screw-size';
+      item.style.setProperty('--screw-colour','#'+size.colour.getHexString());
+      item.textContent = `${size.diameter} × ${size.length} mm (${size.count})`;
+      labels.append(item);
+    }
+    if (count) this.legend.append(labels);
+  }
+
+  place(index,{matrix,size},parent) {
+    this.mesh.setMatrixAt(index,parent ? this.world.multiplyMatrices(parent,matrix) : matrix);
+    size.count++;
+    // Sliding a drawer only changes transforms. Hiding a part can also
+    // move a different screw size into an existing instance slot.
+    if (this.slots[index] !== size) {
+      this.slots[index] = size;
+      this.mesh.setColorAt(index,size.colour);
+      this.coloursChanged = true;
+    }
+  }
+
   draw(renderer,camera,objects,file) {
     let count = 0;
+    this.coloursChanged = false;
+    for (const size of this.sizes) size.count = 0;
     if (file) {
       const part = file.replace(/^cnc\//,'').replace(/\.(stp|step|stl)$/i,'.dxf');
-      for (const local of this.files.get(part) || []) this.mesh.setMatrixAt(count++,local);
+      for (const screw of this.files.get(part) || []) this.place(count++,screw);
     } else {
       for (const [id,list] of this.owners) {
         const owner = objects.get(id);
         if (!owner?.visible) continue;
-        for (const local of list) {
-          this.mesh.setMatrixAt(count++,this.world.multiplyMatrices(owner.matrixWorld,local));
-        }
+        for (const screw of list) this.place(count++,screw,owner.matrixWorld);
       }
     }
-    if (!count) return 0;
+    this.updateKey(count);
+    if (!count) return;
+    if (this.coloursChanged) this.mesh.instanceColor.needsUpdate = true;
     this.height.value = renderer.domElement.height / renderer.getPixelRatio();
     this.mesh.count = count;
     this.mesh.instanceMatrix.needsUpdate = true;
@@ -87,6 +140,5 @@ export class ScrewOverlay {
     } finally {
       renderer.autoClear = autoClear;
     }
-    return count;
   }
 }
