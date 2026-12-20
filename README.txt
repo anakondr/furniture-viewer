@@ -22,7 +22,8 @@ one-handed release shaft is excluded. Finish areas use the
 rectangular face blanks. Allow separately for edges, waste and application.
 
 Choose Joinery in an assembly or a 3D part preview to see screws through pale
-panels. Use the coloured size buttons to show or hide each screw type.
+panels. Each surface keeps a faint tint of its Preview colour. Use the
+coloured size buttons to show or hide each screw type.
 All sizes start on. Each button gives diameter × length in millimetres.
 Counts in parentheses include all screws of that size on visible parts,
 even when the size is switched off. Hiding a panel hides its screws.
@@ -37,39 +38,46 @@ links with a tab but no project still open Long Table.
 Under-bed Drawers contains two 958 × 800 × 236 mm drawers with 903 mm wide
 bodies. The position sliders show 750 mm travel on two pairs of Eurofit
 DS53075 side runners. The manufacturing list includes ten 15 mm plywood
-drawer panels, eight 200 mm corner cleats, four 700 mm bottom cleats,
-four 970 × 256 × 18 mm plywood supports and four 900 × 69 × 18 mm
-whitewood backing planks. The existing bunk bed and bought-in runners
-are excluded from cutting. The upper mattress rails start at an estimated
-1100 mm above the floor. The Joinery view shows 136 screws in total.
+drawer panels, sixteen 34 × 34 mm cleats, four 970 × 256 × 18 mm plywood
+supports and four 900 × 69 × 18 mm whitewood backing planks. The existing
+bunk bed and bought-in runners are excluded from cutting. The bed dimensions
+are estimated. Check actual rail heights and post positions before cutting.
+The Joinery view shows 172 screws in total.
+
+The left drawer uses the Supported parts. Its bottom rests on four cleats
+flush with the lower edges of the walls. Fit the bottom B up and screw
+down from inside. The right drawer uses the Suspended parts. Fit its bottom
+10 mm above the lower edges of the walls, with the four cleats on top.
+Fit B down and screw up from below. The inside heights are 187 mm left and
+211 mm right. Both clear the floor rail by 10 mm in the unloaded model.
 
 No router is required. Cut the finger pulls with a drill and jigsaw.
-Follow the mixed cutting plan for the twelve cleats, which use two
-2400 mm lengths of 34 × 34 mm planed whitewood.
+From four 2400 mm lengths of 34 × 34 mm whitewood, cut four each of
+176, 200, 700 and 803 mm. Mark the two A and two B uprights before drilling.
+All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
+See each DXF for B and the separate edge diagram for L1.
 
-Each drawer has four identical upright cleats in the inside corners.
-Fit them 30 mm above the lower edges of the walls.
-Drill along the centreline of two adjacent faces, 17 mm in from the edge.
-On face B, drill 25 mm from each end. On L1, drill 55 mm from each end.
-Use Ø2.5 mm pilots, 25 mm deep. See the DXF for B and the separate edge
-diagram for L1. Fit B against the drawer side and L1 against the front
-or back. Either end can go up.
+Centre one 700 mm cleat against each side and an 803 mm cleat against
+each front and back. B faces the wall and L1 faces the bottom panel.
+Measure the following centres in mm from either end.
+  700 mm    B   110, 270, 430, 590          L1   30, 190, 350, 510, 670
+  803 mm    B   131.5, 311.5, 491.5, 671.5
+            L1  41.5, 221.5, 401.5, 581.5, 761.5
 
-Each drawer also has two 700 mm cleats along the inside of the sides.
-Set their lower edges 25 mm up and leave 35 mm at each end of the side.
-Drill Ø2.5 mm pilots 25 mm deep on the centreline of two adjacent faces.
-On face B against the side, measure 110, 270, 430 and 590 mm from one end.
-On L1 facing down, measure 30, 190, 350, 510 and 670 mm from that end.
+The uprights sit 5 mm above the bottom. B meets the side and L1 meets
+the front or back. On the left drawer, put the 176 mm A pieces at front
+right and rear left with W2 down. Put the B pieces at front left and rear
+right with W1 down. From the installed lower end, drill B at 76 and 151 mm
+and L1 at 25 and 121 mm. The right drawer takes four 200 mm uprights.
+Drill B at 25 mm from both ends and L1 at 55 mm from both ends.
 
-Dry-fit and clamp the walls square. Check both diagonals are equal.
-Test on scrap first. Hand-countersink the Ø4.5 mm clearance holes on the
-outside, face A on the front and back and B on the sides and bottom.
-Leave the smaller runner pilots plain. For permanent joints, glue the
-bare mating faces. Use 4 × 40 mm screws through the walls into the cleats.
-Turn the drawer over. Centre the 871 × 768 mm bottom on the long cleats,
-leaving 1 mm around each edge. Drive five screws through the underside
-into each long cleat. Keep the heads flush and check squareness again
-before the glue sets. Fit the slides afterwards.
+Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
+on A of the front and back and B of the sides and bottom. Leave runner
+pilots plain. Use 4 × 40 mm screws and glue on bare mating faces. Fix the
+horizontal cleats with four screws through each wall. Centre the bottom
+with 1 mm around each edge. Drive five screws through the bottom into
+each cleat. Fit the uprights last, using two screws per adjoining wall.
+Keep heads flush, check for square, then fit the slides.
 
 Each fixed runner screws through its plywood support into a backing plank.
 The slides are 100 mm above the floor rail, set back 13 mm from the support

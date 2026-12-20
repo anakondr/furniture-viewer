@@ -3,7 +3,7 @@ import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {ScrewOverlay} from './joinery.js?v=toggles-174';
-import {renderMaterials} from './materials.js?v=bunk-177';
+import {renderMaterials} from './materials.js?v=support-178';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -201,12 +201,14 @@ function prepareTransparency(material){
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(walnutEnabled>.5&&walnutFace>.99){roughnessFactor=(walnutFace>1.5?.62:.48)+.12*walnutNoise(walnutPosition.xy*vec2(.02,.8));}\nif(finishEnabled>.5&&finishFace>-.5){roughnessFactor=finishFace>.5?.25:.9;}');
   }
   shader.uniforms.joineryEnabled=joineryEnabled;
-  const paleColour=material.isMeshStandardMaterial
-    ? 'vec3(.76,.83,.87) * (.86 + .18 * dot(normal,normalize(vec3(.4,.7,1.))))'
-    : 'vec3(.30,.40,.45)';
+  // Blend the lit Preview colour into a neutral grey before display conversion.
+  // Screws are drawn separately, so their size colours stay fully saturated.
+  const joineryGrey=material.isMeshStandardMaterial
+    ? 'vec3(.81) * (.86 + .18 * dot(normal,normalize(vec3(.4,.7,1.))))'
+    : 'vec3(.38)';
   shader.fragmentShader='uniform float joineryEnabled;\n'+shader.fragmentShader.replace(
    '#include <colorspace_fragment>',
-   `if(joineryEnabled>.5)gl_FragColor.rgb=${paleColour};\n#include <colorspace_fragment>`);
+   `if(joineryEnabled>.5)gl_FragColor.rgb=mix(${joineryGrey},gl_FragColor.rgb,.25);\n#include <colorspace_fragment>`);
   shader.uniforms.transparencyPass=transparencyPass;
   shader.uniforms.transparencyDistance=transparencyDistance;shader.uniforms.transparencyRange=transparencyRange;shader.uniforms.transparencyOrthographic=transparencyOrthographic;
   shader.uniforms.frontDepth=frontDepth;shader.uniforms.transparencySize=transparencySize;
@@ -379,7 +381,13 @@ function plankPlan(plan){
    node.style.left=(start/plan.stockLength*100)+'%';
    node.style.width=(length/plan.stockLength*100)+'%';
    node.title=name+' · '+length+' mm';
-   if(compact)node.setAttribute('aria-label',node.title);
+   if(compact){
+    node.setAttribute('aria-label',node.title);
+    // Equal-length pieces can have different drilling patterns.
+    if(board.cuts.some(c=>c.length===length&&c.name!==name)&&node.tagName==='BUTTON'){
+     const hand=document.createElement('span');hand.textContent=name.split(' ').at(-1);node.append(hand);
+    }
+   }
    else{
     const caption=document.createElement('span');caption.textContent=name;node.append(caption);
    }
@@ -495,7 +503,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=bunk-177',projectBase));
+ manifest=await json(new URL('manifest.json?v=support-178',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
