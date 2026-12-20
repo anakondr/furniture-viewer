@@ -1,0 +1,107 @@
+/* Frame survey. The guide drawings are in their own fixed coordinates. */
+#measurements{flex:1;min-height:0;min-width:0;overflow:auto;scroll-padding-block:12px 92px;--ink:#203d36;--green:#17644e;--line:#d6dfd9;--muted:#526c63}
+.measure-wrap{max-width:1240px;margin:auto;padding:22px 30px 0}
+.measure-head,.measure-actions,.measure-bottom,.measure-entry,.measure-groups button,.measure-card-top,
+.measure-view-buttons,#measure-values button{display:flex;align-items:center;gap:9px}
+.measure-head{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+#measure-title{font-size:25px;line-height:1.18;letter-spacing:-.75px;margin:0;outline:none}
+#measurements p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+#measurements #measure-lead{margin-top:5px}
+#measurements button{font-size:13px;font-weight:550;line-height:1.4}
+#measurements button:focus-visible{outline:3px solid #397861;outline-offset:1px}
+#measurements button.measure-primary{background:var(--green);color:#fff;border-color:var(--green)}
+#measurements button.measure-primary:hover{background:#114835}
+#measure-import{display:flex;gap:7px;align-items:center}
+#measure-import svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#measure-error,#measure-storage,#measurements #measure-review{font-size:13px;padding:10px 14px;margin-bottom:12px;background:#fff0ed;color:#9a321e;border-left:3px solid #be4828;border-radius:3px}
+#measure-storage,#measurements #measure-review{background:#fff2da;color:#714419;border-left-color:#c9842f}
+.measure-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:15px;background:#e6ece7;padding:4px;border-radius:9px}
+#measurements .measure-groups button{justify-content:space-between;gap:4px;border:none;background:transparent;border-radius:6px;text-align:left;color:#435f56;padding:9px 13px}
+#measurements .measure-groups button[aria-pressed=true]{background:var(--ink);color:white}
+#measurements .measure-groups button:not([aria-pressed=true]):hover{background:#f6faf7}
+.measure-groups span{font-size:12px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.measure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.measure-card{background:white;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;padding:15px 17px 16px}
+.measure-card:focus-within{border-color:#498675;box-shadow:0 0 0 2px #4c83731c}
+.measure-card-top span{font-size:12px;color:#668379;font-variant-numeric:tabular-nums}
+.measure-card-top label{font-size:15px;font-weight:650;line-height:1.3;letter-spacing:-.17px;margin:0}
+.measure-card svg{display:block;width:100%;height:clamp(96px,13.5vh,134px);margin:6px auto}
+.measure-card .timber{fill:#edddc5;stroke:#82694d;stroke-width:1.1}
+.measure-card .target{fill:#efba78;stroke:#915f34}
+.measure-card .datum{fill:none;stroke:#819c92;stroke-width:1.1}
+.measure-card .measure-arrow{color:#006959;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linejoin:round}
+.measure-card text{fill:#495c54;text-anchor:middle;font:12px system-ui,sans-serif}
+#measurements .measure-card p{margin-bottom:12px;line-height:1.4}
+.measure-entry{margin-top:auto;gap:0}
+.measure-entry input{max-width:calc(100% - 108px);width:135px;min-width:76px;height:38px;padding:7px 10px;color:var(--ink);border:1px solid #abbbb4;border-radius:5px 0 0 5px;font-size:16px;font-variant-numeric:tabular-nums}
+.measure-entry input:focus{outline:2px solid var(--green);outline-offset:-1px;z-index:1}
+.measure-entry input[aria-invalid=true]{outline:2px solid #bb5138}
+.measure-entry span{font-size:13px;border:1px solid #abbbb4;border-left:none;background:#f4f7f4;border-radius:0 5px 5px 0;color:var(--muted);padding:0 10px;line-height:36px}
+#measurements small{font-weight:500;font-size:11px;color:#875522;background:#fdf2de;padding:3px 6px;border-radius:4px}
+.measure-entry small{margin-left:auto}
+.measure-bottom{position:sticky;bottom:0;background:#f8f7f3;border-top:1px solid var(--line);margin-top:16px;padding:13px 0;z-index:2}
+.measure-progress{display:flex;flex-direction:column;gap:6px;margin-right:auto;min-width:170px}
+.measure-progress strong{font-size:12px;font-weight:550}
+.measure-progress progress{display:block;width:100%;border:0;background:#d8e3dc;color:var(--green);accent-color:var(--green);height:5px;border-radius:5px;overflow:hidden}
+.measure-progress progress::-webkit-progress-bar{background:#d8e3dc}
+.measure-progress progress::-webkit-progress-value{background:var(--green)}
+#measurements #measure-clear{border-color:transparent;background:transparent;color:var(--muted);font-weight:450}
+#measurements #measure-clear:hover{color:#91351b;background:#f5e9e3}
+#measure-result{display:grid;grid-template-columns:minmax(0,1fr) 325px;align-items:start;gap:22px;padding-bottom:22px}
+.measure-visual{position:sticky;top:15px}
+.measure-summary{display:flex;gap:15px;justify-content:space-between;border-radius:10px 10px 0 0;border:1px solid var(--line);padding:15px 18px;background:#fff}
+.measure-summary span,.measure-summary strong{display:block}
+.measure-summary span{color:var(--muted);font-size:12px}
+.measure-summary strong{margin-top:4px;font-size:16px;letter-spacing:-.2px;font-weight:600}
+.measure-model{background:#f4f2eb;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.measure-view-buttons{padding:12px 14px 0;gap:5px}
+#measurements .measure-view-buttons button{padding:6px 12px;font-size:12px}
+.measure-view-buttons button:last-child{margin-left:auto}
+#measure-canvas{height:clamp(275px,calc(100dvh - 475px),710px)}
+#measure-canvas canvas{width:100%;height:100%;cursor:grab;touch-action:none}
+#measure-canvas canvas:active{cursor:grabbing}
+#measurements .measure-caption{font-size:12px;margin:10px 0 14px}
+#measure-values{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#measure-values h3{margin:0;font-size:13px;font-weight:650;padding:11px 13px;background:#e5ede8}
+#measure-values button{width:100%;justify-content:space-between;text-align:left;background:white;color:#354f47;font-weight:400;border:0;border-radius:0;border-bottom:1px solid #e7ede8;padding:10px 13px}
+#measure-values button:hover{background:#f2f7f4}
+#measure-values button strong{white-space:nowrap;color:var(--ink);font-weight:600}
+@media(min-width:1161px) and (max-width:1290px){
+ header:has([data-tab=measurements]){gap:12px;padding-inline:14px}
+ header:has([data-tab=measurements]) nav button{padding-inline:7px}
+}
+@media(max-width:970px){
+ .measure-wrap{padding:18px 18px 0}
+ .measure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #measure-result{grid-template-columns:minmax(0,1fr) 285px;gap:14px}
+ .measure-summary{flex-wrap:wrap;gap:8px}
+ .measure-summary strong{font-size:14px}
+ .measure-groups button{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ #measure-result{display:block}
+ .measure-visual{position:static}
+ .measure-groups{grid-template-columns:1fr 1fr}
+ #measurements .measure-groups button{padding:8px;font-size:12px}
+ .measure-head{margin-bottom:12px}
+ #measure-title{font-size:22px}
+ .measure-wrap{padding:15px 12px 0}
+ .measure-actions{flex-wrap:wrap;gap:6px}
+ #measurements .measure-actions button,#measurements .measure-bottom button{padding:8px 9px;font-size:12px}
+ #measure-canvas{height:clamp(250px,42dvh,430px)}
+ .measure-bottom{flex-wrap:wrap;gap:5px;padding:9px 0}
+ .measure-progress{min-width:135px}
+ .measure-card{padding:14px}
+ #measurements .measure-view-buttons button{padding:6px 8px}
+ .measure-view-buttons{gap:4px;padding:10px 8px 0}
+}
+@media(max-width:580px){
+ .measure-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .measure-card svg{height:122px}
+ .measure-progress{width:100%;flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:3px}
+ .measure-progress progress{width:23%}
+ #measure-clear{margin-right:auto}
+ .measure-summary div:first-child{width:100%}
+ .measure-summary{padding:12px 14px}
+}
+#measurements .measure-problem{color:#99391e;margin:6px 0 0}

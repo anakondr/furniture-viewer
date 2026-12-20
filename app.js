@@ -298,6 +298,7 @@ function showTab(next){
  $('viewport').hidden=!preview&&tab!=='files';$('source-control').hidden=!preview;$('projection-control').hidden=!preview;
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
  $('screw-control').hidden=true;
+ $('measurements').hidden=tab!=='measurements';
  $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('materials').hidden=tab!=='materials';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
@@ -307,6 +308,7 @@ function showTab(next){
  }else if(tab==='files')status(selectedFile?.name||'Choose an exported file to preview.');
  else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+
   (project.planks?' · '+project.planks+(project.planks===1?' plank':' planks'):'')+' · Millimetres');
+ else if(tab==='measurements')status('Existing bed frame · Millimetres · Preview only. Cutting plans stay unchanged.');
  else if(tab==='materials')status(project.name+' · UK retail estimates · '+new Date(manifest.materials.checked+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
  else if(tab==='parts')status(project.name+' · '+project.pieces+' pieces · Millimetres');
  else status(project.name+' · DXF reconstruction compared with Python');
@@ -315,7 +317,7 @@ function showTab(next){
 }
 function table(rows){const t=document.createElement('table');rows.forEach((row,i)=>{const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell);}t.append(tr);});return t;}
 let selectedPart=null;
-const navigationScrollIds=['plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison'];
+const navigationScrollIds=['plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison','measurements'];
 function navigationState(){return {tab,part:selectedPart,file:selectedFile?.url,partsFilter:$('parts-filter').value,fileFilter:$('filter').value,scroll:Object.fromEntries(navigationScrollIds.map(id=>[id,[$(id).scrollLeft,$(id).scrollTop]]))};}
 function navigationUrl(state){const hash=new URLSearchParams({tab:state.tab});if(state.part)hash.set('part',state.part);if(state.file&&state.tab==='files')hash.set('file',state.file);return location.pathname+location.search+'#'+hash;}
 function rememberNavigation(){const state=navigationState();history.replaceState(state,'',navigationUrl(state));}
@@ -324,7 +326,8 @@ function navigationFromUrl(){const hash=new URLSearchParams(location.hash.slice(
 function navigateTab(next){if(!manifest||next===tab)return;++fileRequest;pushNavigation({...navigationState(),tab:next});showTab(next);syncPartSelection();}
 async function restoreNavigation(state){
  if(!manifest)return;++fileRequest;
- state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','materials','parts','files','comparison'].includes(state.tab)?state.tab:project.scenes[0].id;
+ state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','materials','parts','files','comparison'].includes(state.tab)
+   || (state.tab==='measurements'&&manifest.reference?.measurements) ? state.tab : project.scenes[0].id;
  if(next==='plans'&&tab==='parts'&&selectedPart){state={...state,part:selectedPart};history.replaceState(state,'',navigationUrl(state));}
  $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=manifest.parts.some(p=>p.downloads.dxf==='exports/cnc/'+state.part)?state.part:null;
  if(next==='parts'&&selectedPart){openPlanPart(selectedPart,false,true);}
@@ -504,6 +507,15 @@ export async function startViewer(selectedProject) {
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
  manifest=await json(new URL('manifest.json?v='+project.revision,projectBase));
+ if(manifest.reference?.measurements){
+  const button=document.createElement('button');
+  button.dataset.tab='measurements';
+  button.textContent='Frame measurements';
+  button.onclick=()=>navigateTab('measurements');
+  $('scene-tabs').after(button);
+  const {mountMeasurements}=await import('./measurements.js?v=measure-185');
+  mountMeasurements($('measurements'),manifest.reference.measurements,project.id);
+ }
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();

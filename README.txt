@@ -44,6 +44,14 @@ bunk bed and bought-in runners are excluded from cutting. The bed dimensions
 are estimated. Check actual rail heights and post positions before cutting.
 The Joinery view shows 168 screws in total.
 
+In Frame measurements, enter the dimensions of the existing bed in
+millimetres. Follow each drawing, facing the drawers with the ladder on
+your right. Fill blanks with estimates marks any values from the model.
+Preview & save CSV shows the frame and saves all entries to your device.
+Use Import CSV to restore them. Drafts stay in the current browser.
+The preview assumes matching bunk platforms and evenly spaced slats and
+rungs. Measurements do not change the drawers or published cutting plans.
+
 The left drawer uses the Supported parts. Its bottom rests on four cleats
 flush with the lower edges of the walls. Fit the bottom B up and screw
 down from inside. The right drawer uses the Suspended parts. Fit its bottom
