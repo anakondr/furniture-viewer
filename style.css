@@ -138,3 +138,91 @@ nav button:hover{color:#153831}
  .project-stats{gap:6px;font-size:12px}
  .project-stats span+span:before{margin-right:6px}
 }
+
+/* Project purchasing list */
+#materials{min-width:0;flex:1;overflow:auto}
+.materials-content{max-width:1440px;margin:auto;height:100%;display:flex;flex-direction:column;padding:22px 30px 16px}
+.materials-heading,.materials-overview,#materials-counts{display:flex;align-items:center}
+.materials-heading{justify-content:space-between;gap:10px;margin-bottom:16px}
+.materials-heading h2{font-size:23px;letter-spacing:-.55px;margin:0}
+#materials button{font-size:13px;font-weight:500}
+#materials-download{color:white;background:#23664f;border-color:#23664f}
+#materials-download:hover{background:#154734}
+.materials-overview{background:white;border:1px solid #d1ded7;border-radius:9px;overflow:hidden;flex-shrink:0}
+#materials-totals,#materials-counts>div{display:grid;gap:3px;padding:0 26px}
+#materials-totals{background:#e2efe8;align-self:stretch;padding:15px 28px;min-width:200px}
+#materials-counts>div+div{border-left:1px solid #e1e6e2}
+#materials-counts{flex:auto;max-width:750px}
+#materials-counts>div{flex:auto}
+.materials-overview span{font-size:12px;color:#4c675e;font-weight:500}
+.materials-overview strong{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+#materials-total{font-size:27px;color:#155840;line-height:1.15}
+#materials-missing{margin:0 18px 0 auto;color:#8a4d10;background:#fff6e4;border-color:#ecd2a5}
+#materials-missing:hover,#materials-missing[aria-pressed=true]{background:#ffebc3}
+#materials-help{margin:10px 0 14px;color:#50675e}
+#materials-scroll{border:1px solid #d5dfd8;border-radius:8px;overflow:auto;min-height:0}
+#materials table{width:100%;border-collapse:separate;border-spacing:0;margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+#materials :is(td,th){border:none;padding:11px 16px;vertical-align:middle;line-height:1.35}
+#materials thead th{background:#294c42;color:white;position:sticky;top:0;font-weight:550;font-size:12px;z-index:1}
+#materials tr>:last-child{text-align:right;white-space:nowrap;font-weight:600}
+#materials tr>:first-child{width:36%}
+#materials tr>:nth-child(2),#materials tr>:nth-child(3){white-space:nowrap}
+#materials tr>:nth-child(4){width:164px}
+#materials tr>:nth-child(5){width:16%}
+#materials tbody tr+tr>*{border-bottom:1px solid #e7ebe8}
+#materials tbody tr:last-child>*{border-bottom:0}
+#materials .material-group>*{background:#e7eee9;font-weight:650;padding-block:8px}
+#materials .material-group td{font-size:12px;color:#385a4d}
+#materials tbody th{font-weight:400}
+#materials tbody strong{font-weight:620}
+#materials small{font-size:12px;display:block;color:#60736c;margin-top:3px}
+#materials a{color:#236651;text-underline-offset:3px;text-decoration-color:#94b6a8}
+#materials a:hover{text-decoration-color:currentColor}
+#materials tr[data-material]:hover>*{background:#f8fbf9}
+.material-estimate{display:inline-block;font-size:11px;margin-left:8px;border-radius:4px;padding:1px 5px;background:#eff0ec;color:#54665d}
+.material-editor{display:flex;align-items:center;width:112px;border:1px solid #c8d5cf;border-radius:5px;background:white;padding:6px 9px;gap:4px;color:#657a70}
+.material-editor input{min-width:0;width:100%;color:#203d36;font-variant-numeric:tabular-nums;border:none;padding:0;outline:none;text-align:right;background:transparent}
+#materials .unpriced td small,.unpriced input::placeholder{color:#925817}
+.unpriced .material-editor{border-color:#dbba83;background:#fffbf2}
+.material-editor:focus-within{outline:2px solid #218561;outline-offset:1px}
+@media(max-width:1080px){
+ #materials-counts>div{padding:0 14px}
+ #materials-totals{padding:12px 18px;min-width:150px}
+ #materials :is(td,th){padding:9px 10px}
+ .materials-content{padding:16px}
+ #materials tr>:nth-child(4){width:132px}
+ #materials tr>:first-child{width:31%}
+}
+@media(max-width:850px){
+ .materials-content{height:auto;display:block;padding:14px 12px}
+ .materials-heading{flex-wrap:wrap;margin-bottom:12px}
+ .materials-heading h2{font-size:20px}
+ #materials button{font-size:12px;padding:7px 9px}
+ .materials-overview{flex-wrap:wrap}
+ #materials-totals{flex:1;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;min-width:100%;padding:10px 14px}
+ #materials-total{font-size:22px}
+ #materials-counts{flex:1 0 100%;justify-content:space-around;padding:11px 0;align-items:stretch}
+ #materials-counts>div{padding:0 6px;text-align:center;flex:1}
+ #materials-counts span{font-size:11px;line-height:1.2}
+ #materials-counts strong{font-size:17px;align-self:end}
+ #materials-missing{margin:0 12px 11px;flex:1}
+ #materials thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #materials-scroll{overflow:visible}
+ #materials table,#materials tbody:not([hidden]){display:block}
+ #materials tbody tr:not([hidden]){display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:14px;gap:11px 6px;border-bottom:1px solid #dde5de}
+ #materials tbody tr.material-group{display:flex;justify-content:space-between;background:#e7eee9;padding-block:9px}
+ #materials tbody tr>:is(td,th):nth-child(n){padding:0;border:0;width:auto;white-space:normal}
+ #materials tbody tr[data-material]>th{grid-column:1/-1}
+ #materials tr[data-material]>td:nth-child(2){grid-area:2/1/3/2;white-space:nowrap}
+ #materials tr[data-material]>td:nth-child(3){grid-area:2/2/3/4;text-align:right}
+ #materials tr[data-material]>td:nth-child(4){grid-area:3/1/4/3;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+ #materials tr[data-material]>td:nth-child(5){grid-area:4/1/5/4;font-size:12px}
+ #materials tr[data-material]>td:nth-child(6){grid-area:3/3/4/4}
+ #materials tr[data-material]>td:nth-child(2)::before{content:'Required '}
+ #materials tr[data-material]>td:nth-child(3)::before{content:'Buy '}
+ #materials tr[data-material]>td:nth-child(4)::before{content:'Unit price';display:inline-block;margin-right:8px}
+ #materials tr[data-material]>td::before{color:#677971;font-size:12px}
+ #materials td small{display:inline;margin:0}
+ #materials td a+small:not(:empty){margin-left:9px}
+ .material-editor{display:inline-flex;width:105px}
+}

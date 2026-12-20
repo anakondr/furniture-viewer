@@ -4,6 +4,23 @@ Open https://anakondr.github.io/furniture-viewer/ and choose a project.
 Close project returns to the library. The projects have independent cutting
 plans, parts, downloads and saved views.
 
+Open Materials beside Cutting plans for a project shopping list. Required
+shows what goes into the build. Buy includes whole sheets, uncut planks,
+packs and rolls. Click a price to edit it in GBP. Use zero for stock you
+already have or clear the field to mark it unpriced. Click the missing price
+count to filter the list. Reset prices restores the published values. Edits
+stay in this browser for this project. Download CSV saves the full list
+with your prices. A priced subtotal excludes lines still awaiting quotes.
+
+Retail examples and project prices are indicative. Check VAT, hardware
+compatibility, quantities for consumables and any delivery costs before
+ordering. Runner mounting screws use the recommended hole positions even
+when the corresponding pilot holes are disabled. The estimate includes
+four screws per MOVENTO locking pair and eight per shelf lock set. Verify
+the clips and latch fixings on the custom top bearings. The optional
+one-handed release shaft is excluded. Finish areas use the
+rectangular face blanks. Allow separately for edges, waste and application.
+
 Choose Joinery in an assembly or a 3D part preview to see screws through pale
 panels. Use the coloured size buttons to show or hide each screw type.
 All sizes start on. Each button gives diameter × length in millimetres.

@@ -3,6 +3,7 @@ import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {ScrewOverlay} from './joinery.js?v=toggles-174';
+import {renderMaterials} from './materials.js?v=materials-175';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -276,11 +277,17 @@ function withClampReference(sourceRows){
 }
 async function switchSource(next){const request=++sourceRequest;status(`Loading ${next.toUpperCase()} assembly…`);try{const nextRows=withClampReference(await data(manifest.sources[next]));const built=await Promise.all(nextRows.filter(r=>!r.group).map(async r=>[r.id,await mesh(r.mesh,r.ghost,r.fullColourGhost,isReference(r.id))]));if(request!==sourceRequest){for(const [,o] of built)o.traverse(x=>x.material?.dispose());return;}const firstLoad=objects.size===0;clear(assembly);objects=new Map(built);rows=nextRows;if(firstLoad)collapsed=new Set(visibilityRows(rows).filter(r=>r.group).map(r=>r.id));visibility=visibilityPreferences.restore(rows);for(const row of rows){if(!row.group){const o=objects.get(row.id);o.matrixAutoUpdate=false;assembly.add(o);}}source=next;motion();style();tree();$('python').setAttribute('aria-pressed',String(next==='python'));$('dxf').setAttribute('aria-pressed',String(next==='dxf'));$('stp').setAttribute('aria-pressed',String(next==='stp'));if(isAssemblyTab(tab)){if(firstLoad)restorePreviewCamera();sceneStatus();}}catch(e){if(request===sourceRequest){if(!objects.size)sourceRequest=0;fail(e);}}}
 function tree(){const root=$('tree');root.replaceChildren();const displayRows=visibilityRows(rows.filter(r=>inAssembly(r.id)));for(const row of displayRows){if([...collapsed].some(id=>row.displayParent===id||(!row.displayParent&&row.id.startsWith(id+'/'))))continue;const div=document.createElement('div');div.className='tree-row';div.style.paddingLeft=`${row.depth*12}px`;const toggle=document.createElement('button');toggle.textContent=row.group?(collapsed.has(row.id)?'▸':'▾'):'';toggle.disabled=!row.group;toggle.setAttribute('aria-label',`${collapsed.has(row.id)?'Expand':'Collapse'} ${row.name}`);toggle.onclick=()=>{collapsed.has(row.id)?collapsed.delete(row.id):collapsed.add(row.id);tree();};div.append(toggle);const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';const descendants=row.members||(row.group?displayRows.filter(r=>!r.group&&!r.displayParent&&r.id.startsWith(row.id+'/')):[row]);check.checked=descendants.every(r=>visibility.get(r.id));check.indeterminate=!check.checked&&descendants.some(r=>visibility.get(r.id));check.onchange=()=>{for(const d of descendants)visibility.set(d.id,check.checked);visibilityPreferences.save(rows,visibility);style();tree();};label.append(check,document.createTextNode(row.name));div.append(label);root.append(div);}}
+function revealActiveTab(){
+ const active=document.querySelector('nav [aria-pressed=true]');
+ if(active)active.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+new ResizeObserver(revealActiveTab).observe(document.querySelector('nav'));
 function showTab(next){
  const previous=tab;if(objects.size&&isAssemblyTab(previous)&&next!==previous)savePreviewCamera();tab=next;if(tab==='files')viewMode='isometric';
  const preview=isAssemblyTab(tab);if(preview)previewAssembly=tab;
  $('excluded-notice').hidden=!preview||!sceneGroups(tab).some(g=>g.included===false);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+ revealActiveTab();
  $('assembly-panel').hidden=!preview;
  $('viewport').classList.toggle('show-scene',preview);
  $('positions').hidden=tab!=='assembly'||!manifest.labels.length;
@@ -289,7 +296,7 @@ function showTab(next){
  $('viewport').hidden=!preview&&tab!=='files';$('source-control').hidden=!preview;$('projection-control').hidden=!preview;
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
  $('screw-control').hidden=true;
- $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('parts').hidden=tab!=='parts';
+ $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('materials').hidden=tab!=='materials';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
  if(preview){
@@ -298,6 +305,7 @@ function showTab(next){
  }else if(tab==='files')status(selectedFile?.name||'Choose an exported file to preview.');
  else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+
   (project.planks?' · '+project.planks+(project.planks===1?' plank':' planks'):'')+' · Millimetres');
+ else if(tab==='materials')status(project.name+' · UK retail estimates · '+new Date(manifest.materials.checked+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
  else if(tab==='parts')status(project.name+' · '+project.pieces+' pieces · Millimetres');
  else status(project.name+' · DXF reconstruction compared with Python');
  if(preview||tab==='files'){resize();if(preview&&objects.size&&previous!==tab)restorePreviewCamera();else if(fileGroup.visible)fit();}
@@ -305,7 +313,7 @@ function showTab(next){
 }
 function table(rows){const t=document.createElement('table');rows.forEach((row,i)=>{const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell);}t.append(tr);});return t;}
 let selectedPart=null;
-const navigationScrollIds=['plans','parts-table-wrap','files-panel','comparison'];
+const navigationScrollIds=['plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison'];
 function navigationState(){return {tab,part:selectedPart,file:selectedFile?.url,partsFilter:$('parts-filter').value,fileFilter:$('filter').value,scroll:Object.fromEntries(navigationScrollIds.map(id=>[id,[$(id).scrollLeft,$(id).scrollTop]]))};}
 function navigationUrl(state){const hash=new URLSearchParams({tab:state.tab});if(state.part)hash.set('part',state.part);if(state.file&&state.tab==='files')hash.set('file',state.file);return location.pathname+location.search+'#'+hash;}
 function rememberNavigation(){const state=navigationState();history.replaceState(state,'',navigationUrl(state));}
@@ -314,7 +322,7 @@ function navigationFromUrl(){const hash=new URLSearchParams(location.hash.slice(
 function navigateTab(next){if(!manifest||next===tab)return;++fileRequest;pushNavigation({...navigationState(),tab:next});showTab(next);syncPartSelection();}
 async function restoreNavigation(state){
  if(!manifest)return;++fileRequest;
- state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','parts','files','comparison'].includes(state.tab)?state.tab:project.scenes[0].id;
+ state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','materials','parts','files','comparison'].includes(state.tab)?state.tab:project.scenes[0].id;
  if(next==='plans'&&tab==='parts'&&selectedPart){state={...state,part:selectedPart};history.replaceState(state,'',navigationUrl(state));}
  $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=manifest.parts.some(p=>p.downloads.dxf==='exports/cnc/'+state.part)?state.part:null;
  if(next==='parts'&&selectedPart){openPlanPart(selectedPart,false,true);}
@@ -465,7 +473,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=toggles-174',projectBase));
+ manifest=await json(new URL('manifest.json?v=materials-175',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
@@ -486,6 +494,7 @@ export async function startViewer(selectedProject) {
   if(manifest.reference)note.append(document.createElement('br'),manifest.reference.note);
  }
  manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
+ renderMaterials($('materials'),manifest.materials,project.id);
  partsList();
  files();
  // Loading cutting lists and the report must not block the selected view.
