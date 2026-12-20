@@ -57,7 +57,6 @@ nav button:hover{color:#153831}
 .project-stats span+span:before{content:'·';margin-right:11px;color:#67897b}
 .open-project{border-top:1px solid #e3e8e4;padding-top:15px;justify-content:space-between;font-weight:620;color:#23614d}
 .project-card:hover .open-project{color:#102e24}
-#project-note{margin:0 0 14px;color:#37594d;line-height:1.5;font-size:13px}
 @media(max-width:1160px){
  header{flex-wrap:wrap;gap:9px;padding:10px 16px}
  nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}

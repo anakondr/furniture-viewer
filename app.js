@@ -516,13 +516,6 @@ export async function startViewer(selectedProject) {
  const chosen=new URLSearchParams(location.search).get('appearance');
  if(appearances.includes(chosen)&&!$('appearance-'+chosen).hidden)setAppearance(chosen);
  $('build-info').textContent=project.name+' · Published '+new Date(manifest.built).toLocaleString()+' · design '+manifest.modelSha256.slice(0,12);
- if(manifest.description){
-  $('project-note').hidden=false;
-  const note=$('project-note');
-  note.textContent=manifest.description;
-  note.append(document.createElement('br'),manifest.reference?'Width × depth × height':'Depth × width × height');
-  if(manifest.reference)note.append(document.createElement('br'),manifest.reference.note);
- }
  manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
  renderMaterials($('materials'),manifest.materials,project.id);
  partsList();
