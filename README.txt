@@ -39,10 +39,10 @@ Under-bed Drawers contains two 958 × 800 × 236 mm drawers with 903 mm wide
 bodies. The position sliders show 750 mm travel on two pairs of Eurofit
 DS53075 side runners. The manufacturing list includes ten 15 mm plywood
 drawer panels, sixteen 34 × 34 mm cleats, four 970 × 256 × 18 mm plywood
-supports and four 900 × 69 × 18 mm whitewood backing planks. The existing
+supports and three 900 × 44 × 44 mm pine backing planks. The existing
 bunk bed and bought-in runners are excluded from cutting. The bed dimensions
 are estimated. Check actual rail heights and post positions before cutting.
-The Joinery view shows 172 screws in total.
+The Joinery view shows 168 screws in total.
 
 The left drawer uses the Supported parts. Its bottom rests on four cleats
 flush with the lower edges of the walls. Fit the bottom B up and screw
@@ -93,10 +93,16 @@ Each fixed runner screws through its plywood support into a backing plank.
 The slides are 100 mm above the floor rail, set back 13 mm from the support
 front. The supports start 18 mm behind the bed front. Face A of each support
 faces the drawer. Countersink only the four post holes on each support.
-Click a runner backing plank for the W1/W2 end-drilling diagram. W2 faces
-the front. Download screws.csv for quantities and post-drilling.csv for the
-16 holes through the existing posts. Always measure from the left edge of
-each post as viewed from the front of the bed, including at the rear.
+Use the same square pine section as the bed posts. Cut two outer backing
+planks and one shared centre plank. Keep W2 at the front. Face A on each
+outer plank faces the plywood. Drill the shared plank from both A and B.
+Mark five Ø2.5 mm runner pilots on each required face, 22 mm from the long
+edge and 22, 214, 374, 534 and 630 mm from W2. Drill 15.5 mm deep, leaving
+13 mm between the opposing pilots. Click a plank for its W1/W2 diagram.
+Download screws.csv for quantities and post-drilling.csv for the 12
+through-holes in the posts. Each pair is centred 22 mm from the post edge,
+at 133 and 155 mm above the floor. The 16 support-to-post screw positions
+are shown on the plywood support drawings.
 
 The bed dimensions are estimates and the screw selection is provisional.
 Verify the measured span, posts, existing bolts, slide hole pattern and

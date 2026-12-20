@@ -503,7 +503,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=seated-182',projectBase));
+ manifest=await json(new URL('manifest.json?v='+project.revision,projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
