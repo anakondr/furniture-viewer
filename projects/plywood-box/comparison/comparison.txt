@@ -1,4 +1,4 @@
-DXF reconstruction: 11/17 unique parts match.
+DXF reconstruction: 11/19 unique parts match.
 DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.
 14 sheet parts, 20 plank parts, 12 non-DXF instances.
 Boolean-difference tolerance: 0.00001 mm³ in each direction.
@@ -9,15 +9,21 @@ Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_A.dxf
 Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf
   Extra material: 245.436926 mm³; missing material: 0.000000 mm³.
   Omitted edge holes: 2; matches after those drills: True.
+Whitewood_plank_34x34/Drawer_Supported_Bottom_Cleat.dxf
+  Extra material: 613.592315 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 5; matches after those drills: True.
+Whitewood_plank_34x34/Drawer_Supported_Bottom_End_Cleat.dxf
+  Extra material: 613.592315 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 5; matches after those drills: True.
+Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf
+  Extra material: 245.436926 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 2; matches after those drills: True.
 Whitewood_plank_34x34/Drawer_Bottom_Cleat.dxf
   Extra material: 613.592315 mm³; missing material: 0.000000 mm³.
   Omitted edge holes: 5; matches after those drills: True.
 Whitewood_plank_34x34/Drawer_Bottom_End_Cleat.dxf
   Extra material: 613.592315 mm³; missing material: 0.000000 mm³.
   Omitted edge holes: 5; matches after those drills: True.
-Whitewood_plank_34x34/Drawer_Corner_Cleat.dxf
-  Extra material: 245.436926 mm³; missing material: 0.000000 mm³.
-  Omitted edge holes: 2; matches after those drills: True.
 Whitewood_plank_69x18/Runner_Backing_Plank.dxf
   Extra material: 706.858347 mm³; missing material: 0.000000 mm³.
   Omitted edge holes: 4; matches after those drills: True.
