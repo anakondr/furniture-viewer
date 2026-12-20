@@ -46,7 +46,7 @@ function prepare(screws, sizes) {
     if (!sizes.has(id)) {
       const colour = new THREE.Color(sizeColours[id] ||
         `hsl(${(diameter*137 + length*71) % 360}, 90%, 43%)`);
-      sizes.set(id,{diameter,length,colour,count:0,previous:-1});
+      sizes.set(id,{diameter,length,colour,enabled:true,count:0,previous:-1});
     }
     const matrix = new THREE.Matrix4().compose(
       new THREE.Vector3(...head),
@@ -58,12 +58,29 @@ function prepare(screws, sizes) {
 }
 
 export class ScrewOverlay {
-  constructor({assembly,parts},legend) {
-    this.legend = legend;
+  constructor({assembly,parts},controls) {
+    this.controls = controls;
     const sizes = new Map();
     this.owners = Object.entries(assembly).map(([id,list])=>[id,prepare(list,sizes)]);
     this.files = new Map(Object.entries(parts).map(([name,list])=>[name,prepare(list,sizes)]));
     this.sizes = [...sizes.values()].sort((a,b)=>a.diameter-b.diameter || a.length-b.length);
+    for (const size of this.sizes) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'screw-size';
+      button.style.setProperty('--screw-colour','#'+size.colour.getHexString());
+      button.textContent = `${size.diameter} × ${size.length} mm`;
+      button.title = `Show or hide ${button.textContent} screws`;
+      button.setAttribute('aria-pressed','true');
+      button.onclick = () => {
+        size.enabled = !size.enabled;
+        button.setAttribute('aria-pressed',String(size.enabled));
+      };
+      size.quantity = document.createElement('span');
+      button.append(size.quantity);
+      size.button = button;
+      controls.append(button);
+    }
     const capacity = Math.max(1, this.owners.reduce((n,[,list])=>n+list.length,0),
                               ...Array.from(this.files.values(),list=>list.length));
     this.height = {value:1};
@@ -78,29 +95,29 @@ export class ScrewOverlay {
     this.scene.add(this.mesh,key,new THREE.HemisphereLight(0xffffff,0xffdac5,1.6));
   }
 
-  updateKey(count) {
-    if (this.legend.hidden) this.legend.hidden = false;
-    if (this.legend.childElementCount && this.sizes.every(s=>s.count===s.previous)) return;
-    const total = document.createElement('strong');
-    total.textContent = count ? count+' screw'+(count===1?'':'s') : 'No screws on visible parts';
-    this.legend.replaceChildren(total);
-    const labels = document.createElement('span');
-    labels.className = 'screw-sizes';
+  updateControls() {
+    let available = 0;
     for (const size of this.sizes) {
+      available += size.count;
+      if (size.count === size.previous) continue;
       size.previous = size.count;
-      if (!size.count) continue;
-      const item = document.createElement('span');
-      item.className = 'screw-size';
-      item.style.setProperty('--screw-colour','#'+size.colour.getHexString());
-      item.textContent = `${size.diameter} × ${size.length} mm (${size.count})`;
-      labels.append(item);
+      size.button.hidden = !size.count;
+      size.quantity.textContent = ` (${size.count})`;
     }
-    if (count) this.legend.append(labels);
+    this.controls.toggleAttribute('hidden',available === 0);
+    if (this.shown !== this.mesh.count || this.available !== available) {
+      this.shown = this.mesh.count;
+      this.available = available;
+      this.controls.setAttribute('aria-label',`Screw sizes, ${this.shown} of ${available} shown`);
+    }
   }
 
-  place(index,{matrix,size},parent) {
-    this.mesh.setMatrixAt(index,parent ? this.world.multiplyMatrices(parent,matrix) : matrix);
+  place({matrix,size},parent) {
+    // Keep a switched-off size available so it can be turned back on.
     size.count++;
+    if (!size.enabled) return;
+    const index = this.mesh.count++;
+    this.mesh.setMatrixAt(index,parent ? this.world.multiplyMatrices(parent,matrix) : matrix);
     // Sliding a drawer only changes transforms. Hiding a part can also
     // move a different screw size into an existing instance slot.
     if (this.slots[index] !== size) {
@@ -111,24 +128,23 @@ export class ScrewOverlay {
   }
 
   draw(renderer,camera,objects,file) {
-    let count = 0;
+    this.mesh.count = 0;
     this.coloursChanged = false;
     for (const size of this.sizes) size.count = 0;
     if (file) {
       const part = file.replace(/^cnc\//,'').replace(/\.(stp|step|stl)$/i,'.dxf');
-      for (const screw of this.files.get(part) || []) this.place(count++,screw);
+      for (const screw of this.files.get(part) || []) this.place(screw);
     } else {
       for (const [id,list] of this.owners) {
         const owner = objects.get(id);
         if (!owner?.visible) continue;
-        for (const screw of list) this.place(count++,screw,owner.matrixWorld);
+        for (const screw of list) this.place(screw,owner.matrixWorld);
       }
     }
-    this.updateKey(count);
-    if (!count) return;
+    this.updateControls();
+    if (!this.mesh.count) return;
     if (this.coloursChanged) this.mesh.instanceColor.needsUpdate = true;
     this.height.value = renderer.domElement.height / renderer.getPixelRatio();
-    this.mesh.count = count;
     this.mesh.instanceMatrix.needsUpdate = true;
     // A separate depth buffer pass keeps buried fixings legible even at 100%
     // panel opacity. Screws still occlude one another and follow the camera.

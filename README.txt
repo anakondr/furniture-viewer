@@ -5,10 +5,12 @@ Close project returns to the library. The projects have independent cutting
 plans, parts, downloads and saved views.
 
 Choose Joinery in an assembly or a 3D part preview to see screws through pale
-panels. Each diameter and length has its own colour. The key gives the size
-in millimetres and the visible count in parentheses. Hiding a panel hides
-its screws. The count includes fixings on the far side. Zoom in to see the
-heads and tips. Screw sizes are illustrative, especially at a distance.
+panels. Use the coloured size buttons to show or hide each screw type.
+All sizes start on. Each button gives diameter × length in millimetres.
+Counts in parentheses include all screws of that size on visible parts,
+even when the size is switched off. Hiding a panel hides its screws.
+Zoom in to see the heads and tips. Screw sizes are illustrative, especially
+at a distance.
 Only modelled screw positions appear. The overlay leaves downloads unchanged.
 
 Long Table contains Table, Clamps and Safe storage. All three scenes

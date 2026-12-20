@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {ScrewOverlay} from './joinery.js?v=colours-173';
+import {ScrewOverlay} from './joinery.js?v=toggles-174';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
 const fail = error => {console.error(error); status(error.message); $('status').classList.add('error');};
@@ -288,7 +288,7 @@ function showTab(next){
  $('files-panel').hidden=tab!=='files';
  $('viewport').hidden=!preview&&tab!=='files';$('source-control').hidden=!preview;$('projection-control').hidden=!preview;
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
- $('joinery-key').hidden=true;
+ $('screw-control').hidden=true;
  $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
@@ -443,8 +443,8 @@ function setAppearance(mode){
  walnutEnabled.value=Number(mode==='wood'||mode==='finish');
  finishEnabled.value=Number(mode==='finish');
  joineryEnabled.value=Number(mode==='joinery');
- if(joineryEnabled.value&&!screws)screws=new ScrewOverlay(manifest.joinery,$('joinery-key'));
- $('joinery-key').hidden=true;
+ if(joineryEnabled.value&&!screws)screws=new ScrewOverlay(manifest.joinery,$('screw-control'));
+ $('screw-control').hidden=true;
  for(const name of appearances)$('appearance-'+name).setAttribute('aria-pressed',String(name===mode));
  style();
 }
@@ -465,7 +465,7 @@ export async function startViewer(selectedProject) {
  // The original project retains its pre-library preferences.
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
- manifest=await json(new URL('manifest.json?v=colours-173',projectBase));
+ manifest=await json(new URL('manifest.json?v=toggles-174',projectBase));
  // A saved close-up of the upright box cannot frame the installed scene.
  cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
