@@ -521,7 +521,7 @@ export async function startViewer(selectedProject) {
   button.textContent='Frame measurements';
   button.onclick=()=>navigateTab('measurements');
   $('scene-tabs').after(button);
-  const {mountMeasurements}=await import('./measurements.js?v=measure-186');
+  const {mountMeasurements}=await import('./measurements.js?v=frame-190');
   mountMeasurements($('measurements'),manifest.reference,project.id);
  }
  // A saved close-up of the upright box cannot frame the installed scene.

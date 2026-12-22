@@ -3,7 +3,7 @@
   <rdf:RDF>
    <ns2:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-    <dc:date>2026-12-22T00:24:01.325054</dc:date>
+    <dc:date>2026-12-22T11:09:29.295350</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <ns2:Agent>
@@ -25,28 +25,28 @@
     <path d="M 53.650781 271.219414  L 386.208438 271.219414  L 386.208438 104.940586  L 53.650781 104.940586  z " style="fill: #ffffff" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_3">
-    <path d="M 53.650781 271.219414  L 386.208437 271.219414  L 386.208437 104.940586  L 53.650781 104.940586  L 53.650781 271.219414  z " clip-path="url(#cutting-layout-1-p54c8258b16)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 53.650781 271.219414  L 386.208437 271.219414  L 386.208437 104.940586  L 53.650781 104.940586  L 53.650781 271.219414  z " clip-path="url(#cutting-layout-1-p7bf73dfb8a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_4">
-    <path d="M 55.013722 269.856473  L 173.725902 269.856473  L 173.725902 165.182588  L 55.013722 165.182588  z " clip-path="url(#cutting-layout-1-p54c8258b16)" style="fill: #1f77b4; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 55.013722 269.856473  L 173.862196 269.856473  L 173.862196 165.182588  L 55.013722 165.182588  z " clip-path="url(#cutting-layout-1-p7bf73dfb8a)" style="fill: #1f77b4; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_5">
-    <path d="M 175.088843 269.856473  L 293.801023 269.856473  L 293.801023 165.182588  L 175.088843 165.182588  z " clip-path="url(#cutting-layout-1-p54c8258b16)" style="fill: #1f77b4; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 175.225138 269.856473  L 294.073611 269.856473  L 294.073611 165.182588  L 175.225138 165.182588  z " clip-path="url(#cutting-layout-1-p7bf73dfb8a)" style="fill: #1f77b4; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_6">
-    <path d="M 55.013722 163.819646  L 185.583491 163.819646  L 185.583491 131.654234  L 55.013722 131.654234  z " clip-path="url(#cutting-layout-1-p54c8258b16)" style="fill: #aec7e8; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 55.013722 163.819646  L 185.719785 163.819646  L 185.719785 134.380116  L 55.013722 134.380116  z " clip-path="url(#cutting-layout-1-p7bf73dfb8a)" style="fill: #aec7e8; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_7">
-    <path d="M 186.946432 163.819646  L 317.5162 163.819646  L 317.5162 131.654234  L 186.946432 131.654234  z " clip-path="url(#cutting-layout-1-p54c8258b16)" style="fill: #aec7e8; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 187.082726 163.819646  L 317.788789 163.819646  L 317.788789 134.380116  L 187.082726 134.380116  z " clip-path="url(#cutting-layout-1-p7bf73dfb8a)" style="fill: #aec7e8; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-matplotlib.axis_1">
     <g id="cutting-layout-1-xtick_1">
      <g id="cutting-layout-1-line2d_1">
       <defs>
-       <path id="cutting-layout-1-meb84c145fe" d="M 0 0  L 0 3.5  " style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <path id="cutting-layout-1-m3937900ad9" d="M 0 0  L 0 3.5  " style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </defs>
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="53.650781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="53.650781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_1">
@@ -62,7 +62,7 @@
     <g id="cutting-layout-1-xtick_2">
      <g id="cutting-layout-1-line2d_2">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="121.797842" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="121.797842" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_2">
@@ -80,7 +80,7 @@
     <g id="cutting-layout-1-xtick_3">
      <g id="cutting-layout-1-line2d_3">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="189.944903" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="189.944903" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_3">
@@ -99,7 +99,7 @@
     <g id="cutting-layout-1-xtick_4">
      <g id="cutting-layout-1-line2d_4">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="258.091963" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="258.091963" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_4">
@@ -115,7 +115,7 @@
     <g id="cutting-layout-1-xtick_5">
      <g id="cutting-layout-1-line2d_5">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="326.239024" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="326.239024" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_5">
@@ -164,10 +164,10 @@
     <g id="cutting-layout-1-ytick_1">
      <g id="cutting-layout-1-line2d_6">
       <defs>
-       <path id="cutting-layout-1-m646a0a70a9" d="M 0 0  L -3.5 0  " style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <path id="cutting-layout-1-m3e3b49eb72" d="M 0 0  L -3.5 0  " style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </defs>
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_7">
@@ -180,7 +180,7 @@
     <g id="cutting-layout-1-ytick_2">
      <g id="cutting-layout-1-line2d_7">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="243.96059" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="243.96059" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_8">
@@ -195,7 +195,7 @@
     <g id="cutting-layout-1-ytick_3">
      <g id="cutting-layout-1-line2d_8">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="216.701765" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="216.701765" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_9">
@@ -213,7 +213,7 @@
     <g id="cutting-layout-1-ytick_4">
      <g id="cutting-layout-1-line2d_9">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="189.442941" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="189.442941" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_10">
@@ -231,7 +231,7 @@
     <g id="cutting-layout-1-ytick_5">
      <g id="cutting-layout-1-line2d_10">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="162.184117" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="162.184117" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_11">
@@ -249,7 +249,7 @@
     <g id="cutting-layout-1-ytick_6">
      <g id="cutting-layout-1-line2d_11">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="134.925293" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="134.925293" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_12">
@@ -265,7 +265,7 @@
     <g id="cutting-layout-1-ytick_7">
      <g id="cutting-layout-1-line2d_12">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="53.650781" y="107.666468" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="53.650781" y="107.666468" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_13">
@@ -312,9 +312,9 @@
     <path d="M 53.650781 104.940586  L 386.208437 104.940586  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-text_15">
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(85.094012 214.90578) scale(0.0768 -0.0768)">
+     <g transform="translate(85.162159 214.90578) scale(0.0768 -0.0768)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-27" d="M 1259 4147  L 1259 519  L 2022 519  Q 2988 519 3436 956  Q 3884 1394 3884 2338  Q 3884 3275 3436 3711  Q 2988 4147 2022 4147  L 1259 4147  z M 628 4666  L 1925 4666  Q 3281 4666 3915 4102  Q 4550 3538 4550 2338  Q 4550 1131 3912 565  Q 3275 0 1925 0  L 628 0  L 628 4666  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
        <path id="cutting-layout-1-DejaVuSans-55" d="M 2631 2963  Q 2534 3019 2420 3045  Q 2306 3072 2169 3072  Q 1681 3072 1420 2755  Q 1159 2438 1159 1844  L 1159 0  L 581 0  L 581 3500  L 1159 3500  L 1159 2956  Q 1341 3275 1631 3429  Q 1922 3584 2338 3584  Q 2397 3584 2469 3576  Q 2541 3569 2628 3553  L 2631 2963  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
@@ -338,16 +338,16 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-50" transform="translate(664.984375 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(96.492812 224.12328) scale(0.0768 -0.0768)">
+     <g transform="translate(96.560959 224.12328) scale(0.0768 -0.0768)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-1a" d="M 525 4666  L 3525 4666  L 3525 4397  L 1831 0  L 1172 0  L 2766 4134  L 525 4134  L 525 4666  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
        <path id="cutting-layout-1-DejaVuSans-99" d="M 4488 3438  L 3059 2003  L 4488 575  L 4116 197  L 2681 1631  L 1247 197  L 878 575  L 2303 2003  L 878 3438  L 1247 3816  L 2681 2381  L 4116 3816  L 4488 3438  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
       </defs>
       <use xlink:href="#cutting-layout-1-DejaVuSans-1b" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
@@ -356,9 +356,9 @@
     </g>
    </g>
    <g id="cutting-layout-1-text_16">
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(205.169133 214.90578) scale(0.0768 -0.0768)">
+     <g transform="translate(205.373574 214.90578) scale(0.0768 -0.0768)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-27" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-55" transform="translate(77 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-44" transform="translate(118.109375 0)" vector-effect="non-scaling-stroke" />
@@ -374,12 +374,12 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-50" transform="translate(664.984375 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(216.567933 224.12328) scale(0.0768 -0.0768)">
+     <g transform="translate(216.772374 224.12328) scale(0.0768 -0.0768)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1b" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
@@ -388,9 +388,9 @@
     </g>
    </g>
    <g id="cutting-layout-1-text_17">
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(90.282982 146.035475) scale(0.05 -0.05)">
+     <g transform="translate(90.351129 147.398416) scale(0.05 -0.05)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-36" d="M 3425 4513  L 3425 3897  Q 3066 4069 2747 4153  Q 2428 4238 2131 4238  Q 1616 4238 1336 4038  Q 1056 3838 1056 3469  Q 1056 3159 1242 3001  Q 1428 2844 1947 2747  L 2328 2669  Q 3034 2534 3370 2195  Q 3706 1856 3706 1288  Q 3706 609 3251 259  Q 2797 -91 1919 -91  Q 1588 -91 1214 -16  Q 841 59 441 206  L 441 856  Q 825 641 1194 531  Q 1563 422 1919 422  Q 2459 422 2753 634  Q 3047 847 3047 1241  Q 3047 1584 2836 1778  Q 2625 1972 2144 2069  L 1759 2144  Q 1053 2284 737 2584  Q 422 2884 422 3419  Q 422 4038 858 4394  Q 1294 4750 2059 4750  Q 2388 4750 2728 4690  Q 3069 4631 3425 4513  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
        <path id="cutting-layout-1-DejaVuSans-58" d="M 544 1381  L 544 3500  L 1119 3500  L 1119 1403  Q 1119 906 1312 657  Q 1506 409 1894 409  Q 2359 409 2629 706  Q 2900 1003 2900 1516  L 2900 3500  L 3475 3500  L 3475 0  L 2900 0  L 2900 538  Q 2691 219 2414 64  Q 2138 -91 1772 -91  Q 1169 -91 856 284  Q 544 659 544 1381  z M 1991 3584  L 1991 3584  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
@@ -421,27 +421,26 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-57" transform="translate(1161.421875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(108.659935 152.036452) scale(0.05 -0.05)">
+     <g transform="translate(108.728082 153.399393) scale(0.05 -0.05)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-1c" d="M 703 97  L 703 672  Q 941 559 1184 500  Q 1428 441 1663 441  Q 2288 441 2617 861  Q 2947 1281 2994 2138  Q 2813 1869 2534 1725  Q 2256 1581 1919 1581  Q 1219 1581 811 2004  Q 403 2428 403 3163  Q 403 3881 828 4315  Q 1253 4750 1959 4750  Q 2769 4750 3195 4129  Q 3622 3509 3622 2328  Q 3622 1225 3098 567  Q 2575 -91 1691 -91  Q 1453 -91 1209 -44  Q 966 3 703 97  z M 1959 2075  Q 2384 2075 2632 2365  Q 2881 2656 2881 3163  Q 2881 3666 2632 3958  Q 2384 4250 1959 4250  Q 1534 4250 1286 3958  Q 1038 3666 1038 3163  Q 1038 2656 1286 2365  Q 1534 2075 1959 2075  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
-       <path id="cutting-layout-1-DejaVuSans-16" d="M 2597 2516  Q 3050 2419 3304 2112  Q 3559 1806 3559 1356  Q 3559 666 3084 287  Q 2609 -91 1734 -91  Q 1441 -91 1130 -33  Q 819 25 488 141  L 488 750  Q 750 597 1062 519  Q 1375 441 1716 441  Q 2309 441 2620 675  Q 2931 909 2931 1356  Q 2931 1769 2642 2001  Q 2353 2234 1838 2234  L 1294 2234  L 1294 2753  L 1863 2753  Q 2328 2753 2575 2939  Q 2822 3125 2822 3475  Q 2822 3834 2567 4026  Q 2313 4219 1838 4219  Q 1578 4219 1281 4162  Q 984 4106 628 3988  L 628 4550  Q 988 4650 1302 4700  Q 1616 4750 1894 4750  Q 2613 4750 3031 4423  Q 3450 4097 3450 3541  Q 3450 3153 3228 2886  Q 3006 2619 2597 2516  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
       </defs>
       <use xlink:href="#cutting-layout-1-DejaVuSans-1c" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-18" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-1b" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-1c" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
    </g>
    <g id="cutting-layout-1-text_18">
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(222.215691 146.035475) scale(0.05 -0.05)">
+     <g transform="translate(222.420132 147.398416) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-27" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-55" transform="translate(77 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-44" transform="translate(118.109375 0)" vector-effect="non-scaling-stroke" />
@@ -466,15 +465,15 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-57" transform="translate(1161.421875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p54c8258b16)">
+    <g clip-path="url(#cutting-layout-1-p7bf73dfb8a)">
      
-     <g transform="translate(240.592644 152.036452) scale(0.05 -0.05)">
+     <g transform="translate(240.797085 153.399393) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1c" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-18" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-1b" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-1c" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
@@ -497,8 +496,8 @@
      <use xlink:href="#cutting-layout-1-DejaVuSans-3" transform="translate(384.53125 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-af6" transform="translate(416.3125 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-3" transform="translate(516.3125 0)" vector-effect="non-scaling-stroke" />
-     <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(548.09375 0)" vector-effect="non-scaling-stroke" />
-     <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(611.71875 0)" vector-effect="non-scaling-stroke" />
+     <use xlink:href="#cutting-layout-1-DejaVuSans-18" transform="translate(548.09375 0)" vector-effect="non-scaling-stroke" />
+     <use xlink:href="#cutting-layout-1-DejaVuSans-1c" transform="translate(611.71875 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-8" transform="translate(675.34375 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-3" transform="translate(770.359375 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-58" transform="translate(802.140625 0)" vector-effect="non-scaling-stroke" />
@@ -513,31 +512,31 @@
     <path d="M 444.250781 271.219414  L 776.808438 271.219414  L 776.808438 104.940586  L 444.250781 104.940586  z " style="fill: #ffffff" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_13">
-    <path d="M 444.250781 271.219414  L 776.808438 271.219414  L 776.808438 104.940586  L 444.250781 104.940586  L 444.250781 271.219414  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 444.250781 271.219414  L 776.808438 271.219414  L 776.808438 104.940586  L 444.250781 104.940586  L 444.250781 271.219414  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_14">
-    <path d="M 445.613722 269.856473  L 568.687314 269.856473  L 568.687314 237.69106  L 445.613722 237.69106  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: #ff7f0e; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 445.613722 269.856473  L 568.823608 269.856473  L 568.823608 240.416943  L 445.613722 240.416943  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: #ff7f0e; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_15">
-    <path d="M 570.050255 269.856473  L 693.123847 269.856473  L 693.123847 237.69106  L 570.050255 237.69106  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: #ff7f0e; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 570.186549 269.856473  L 693.396435 269.856473  L 693.396435 240.416943  L 570.186549 240.416943  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: #ff7f0e; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_16">
-    <path d="M 445.613722 236.328119  L 550.560196 236.328119  L 550.560196 204.162706  L 445.613722 204.162706  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: #ffbb78; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 445.613722 239.054001  L 550.560196 239.054001  L 550.560196 209.614471  L 445.613722 209.614471  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: #ffbb78; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_17">
-    <path d="M 445.613722 202.799765  L 550.560196 202.799765  L 550.560196 170.634352  L 445.613722 170.634352  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: #ffbb78; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 445.613722 208.25153  L 550.560196 208.25153  L 550.560196 178.812  L 445.613722 178.812  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: #ffbb78; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_18">
-    <path d="M 445.613722 169.271411  L 550.560196 169.271411  L 550.560196 137.105999  L 445.613722 137.105999  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: #2ca02c; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 445.613722 177.449059  L 550.560196 177.449059  L 550.560196 148.009528  L 445.613722 148.009528  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: #2ca02c; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-patch_19">
-    <path d="M 551.923137 236.328119  L 656.869611 236.328119  L 656.869611 204.162706  L 551.923137 204.162706  z " clip-path="url(#cutting-layout-1-p37413eaffd)" style="fill: #2ca02c; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
+    <path d="M 445.613722 146.646587  L 550.560196 146.646587  L 550.560196 117.207057  L 445.613722 117.207057  z " clip-path="url(#cutting-layout-1-pb715f837af)" style="fill: #2ca02c; opacity: 0.55; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-matplotlib.axis_3">
     <g id="cutting-layout-1-xtick_6">
      <g id="cutting-layout-1-line2d_13">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="444.250781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="444.250781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_20">
@@ -550,7 +549,7 @@
     <g id="cutting-layout-1-xtick_7">
      <g id="cutting-layout-1-line2d_14">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="512.397842" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="512.397842" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_21">
@@ -565,7 +564,7 @@
     <g id="cutting-layout-1-xtick_8">
      <g id="cutting-layout-1-line2d_15">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="580.544903" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="580.544903" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_22">
@@ -581,7 +580,7 @@
     <g id="cutting-layout-1-xtick_9">
      <g id="cutting-layout-1-line2d_16">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="648.691963" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="648.691963" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_23">
@@ -597,7 +596,7 @@
     <g id="cutting-layout-1-xtick_10">
      <g id="cutting-layout-1-line2d_17">
       <g>
-       <use xlink:href="#cutting-layout-1-meb84c145fe" x="716.839024" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3937900ad9" x="716.839024" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_24">
@@ -631,7 +630,7 @@
     <g id="cutting-layout-1-ytick_8">
      <g id="cutting-layout-1-line2d_18">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="271.219414" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_26">
@@ -644,7 +643,7 @@
     <g id="cutting-layout-1-ytick_9">
      <g id="cutting-layout-1-line2d_19">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="243.96059" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="243.96059" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_27">
@@ -659,7 +658,7 @@
     <g id="cutting-layout-1-ytick_10">
      <g id="cutting-layout-1-line2d_20">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="216.701765" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="216.701765" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_28">
@@ -674,7 +673,7 @@
     <g id="cutting-layout-1-ytick_11">
      <g id="cutting-layout-1-line2d_21">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="189.442941" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="189.442941" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_29">
@@ -689,7 +688,7 @@
     <g id="cutting-layout-1-ytick_12">
      <g id="cutting-layout-1-line2d_22">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="162.184117" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="162.184117" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_30">
@@ -704,7 +703,7 @@
     <g id="cutting-layout-1-ytick_13">
      <g id="cutting-layout-1-line2d_23">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="134.925293" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="134.925293" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_31">
@@ -720,7 +719,7 @@
     <g id="cutting-layout-1-ytick_14">
      <g id="cutting-layout-1-line2d_24">
       <g>
-       <use xlink:href="#cutting-layout-1-m646a0a70a9" x="444.250781" y="107.666468" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
+       <use xlink:href="#cutting-layout-1-m3e3b49eb72" x="444.250781" y="107.666468" style="stroke: #000000; stroke-width: 0.8" vector-effect="non-scaling-stroke" />
       </g>
      </g>
      <g id="cutting-layout-1-text_32">
@@ -762,9 +761,9 @@
     <path d="M 444.250781 104.940586  L 776.808438 104.940586  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" vector-effect="non-scaling-stroke" />
    </g>
    <g id="cutting-layout-1-text_34">
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(477.388018 252.072302) scale(0.05 -0.05)">
+     <g transform="translate(477.456165 253.435243) scale(0.05 -0.05)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-46" d="M 3122 3366  L 3122 2828  Q 2878 2963 2633 3030  Q 2388 3097 2138 3097  Q 1578 3097 1268 2742  Q 959 2388 959 1747  Q 959 1106 1268 751  Q 1578 397 2138 397  Q 2388 397 2633 464  Q 2878 531 3122 666  L 3122 134  Q 2881 22 2623 -34  Q 2366 -91 2075 -91  Q 1284 -91 818 406  Q 353 903 353 1747  Q 353 2603 823 3093  Q 1294 3584 2113 3584  Q 2378 3584 2631 3529  Q 2884 3475 3122 3366  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
        <path id="cutting-layout-1-DejaVuSans-4e" d="M 581 4863  L 1159 4863  L 1159 1991  L 2875 3500  L 3609 3500  L 1753 1863  L 3688 0  L 2938 0  L 1159 1709  L 1159 0  L 581 0  L 581 4863  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
@@ -792,23 +791,23 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-4e" transform="translate(1132.59375 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(495.511846 258.073278) scale(0.05 -0.05)">
+     <g transform="translate(495.579993 259.436219) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1c" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-17" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
    </g>
    <g id="cutting-layout-1-text_35">
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(601.824551 252.072302) scale(0.05 -0.05)">
+     <g transform="translate(602.028992 253.435243) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-27" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-55" transform="translate(77 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-44" transform="translate(118.109375 0)" vector-effect="non-scaling-stroke" />
@@ -832,23 +831,23 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-4e" transform="translate(1132.59375 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(619.948379 258.073278) scale(0.05 -0.05)">
+     <g transform="translate(620.15282 259.436219) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1c" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-17" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
    </g>
    <g id="cutting-layout-1-text_36">
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(463.488522 218.543948) scale(0.05 -0.05)">
+     <g transform="translate(463.488522 222.632771) scale(0.05 -0.05)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-49" d="M 2375 4863  L 2375 4384  L 1825 4384  Q 1516 4384 1395 4259  Q 1275 4134 1275 3809  L 1275 3500  L 2222 3500  L 2222 3053  L 1275 3053  L 1275 0  L 697 0  L 697 3053  L 147 3053  L 147 3500  L 697 3500  L 697 3744  Q 697 4328 969 4595  Q 1241 4863 1831 4863  L 2375 4863  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
       </defs>
@@ -880,23 +879,23 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-57" transform="translate(1344.734375 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(486.448287 224.544924) scale(0.05 -0.05)">
+     <g transform="translate(486.448287 228.633748) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
    </g>
    <g id="cutting-layout-1-text_37">
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(463.488522 185.015594) scale(0.05 -0.05)">
+     <g transform="translate(463.488522 191.8303) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-27" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-55" transform="translate(77 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-44" transform="translate(118.109375 0)" vector-effect="non-scaling-stroke" />
@@ -925,23 +924,23 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-57" transform="translate(1344.734375 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(486.448287 191.016571) scale(0.05 -0.05)">
+     <g transform="translate(486.448287 197.831277) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
    </g>
    <g id="cutting-layout-1-text_38">
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(461.609225 151.48724) scale(0.05 -0.05)">
+     <g transform="translate(461.609225 161.027829) scale(0.05 -0.05)">
       <defs>
        <path id="cutting-layout-1-DejaVuSans-35" d="M 2841 2188  Q 3044 2119 3236 1894  Q 3428 1669 3622 1275  L 4263 0  L 3584 0  L 2988 1197  Q 2756 1666 2539 1819  Q 2322 1972 1947 1972  L 1259 1972  L 1259 0  L 628 0  L 628 4666  L 2053 4666  Q 2853 4666 3247 4331  Q 3641 3997 3641 3322  Q 3641 2881 3436 2590  Q 3231 2300 2841 2188  z M 1259 4147  L 1259 2491  L 2053 2491  Q 2509 2491 2742 2702  Q 2975 2913 2975 3322  Q 2975 3731 2742 3939  Q 2509 4147 2053 4147  L 1259 4147  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
       </defs>
@@ -974,23 +973,23 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-57" transform="translate(1419.90625 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(486.448287 157.488217) scale(0.05 -0.05)">
+     <g transform="translate(486.448287 167.028805) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
    </g>
    <g id="cutting-layout-1-text_39">
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(567.91864 218.543948) scale(0.05 -0.05)">
+     <g transform="translate(461.609225 130.225357) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-27" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-55" transform="translate(77 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-44" transform="translate(118.109375 0)" vector-effect="non-scaling-stroke" />
@@ -1020,15 +1019,15 @@
       <use xlink:href="#cutting-layout-1-DejaVuSans-57" transform="translate(1419.90625 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
-    <g clip-path="url(#cutting-layout-1-p37413eaffd)">
+    <g clip-path="url(#cutting-layout-1-pb715f837af)">
      
-     <g transform="translate(592.757702 224.544924) scale(0.05 -0.05)">
+     <g transform="translate(486.448287 136.226334) scale(0.05 -0.05)">
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-1a" transform="translate(63.625 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-13" transform="translate(127.25 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-99" transform="translate(190.875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-15" transform="translate(274.671875 0)" vector-effect="non-scaling-stroke" />
-      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
+      <use xlink:href="#cutting-layout-1-DejaVuSans-14" transform="translate(338.296875 0)" vector-effect="non-scaling-stroke" />
       <use xlink:href="#cutting-layout-1-DejaVuSans-19" transform="translate(401.921875 0)" vector-effect="non-scaling-stroke" />
      </g>
     </g>
@@ -1036,6 +1035,9 @@
    <g id="cutting-layout-1-text_40">
     
     <g transform="translate(547.972109 98.940586) scale(0.12 -0.12)">
+     <defs>
+      <path id="cutting-layout-1-DejaVuSans-16" d="M 2597 2516  Q 3050 2419 3304 2112  Q 3559 1806 3559 1356  Q 3559 666 3084 287  Q 2609 -91 1734 -91  Q 1441 -91 1130 -33  Q 819 25 488 141  L 488 750  Q 750 597 1062 519  Q 1375 441 1716 441  Q 2309 441 2620 675  Q 2931 909 2931 1356  Q 2931 1769 2642 2001  Q 2353 2234 1838 2234  L 1294 2234  L 1294 2753  L 1863 2753  Q 2328 2753 2575 2939  Q 2822 3125 2822 3475  Q 2822 3834 2567 4026  Q 2313 4219 1838 4219  Q 1578 4219 1281 4162  Q 984 4106 628 3988  L 628 4550  Q 988 4650 1302 4700  Q 1616 4750 1894 4750  Q 2613 4750 3031 4423  Q 3450 4097 3450 3541  Q 3450 3153 3228 2886  Q 3006 2619 2597 2516  z " transform="scale(0.015625)" vector-effect="non-scaling-stroke" />
+     </defs>
      <use xlink:href="#cutting-layout-1-DejaVuSans-36" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-4b" transform="translate(63.484375 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-48" transform="translate(126.859375 0)" vector-effect="non-scaling-stroke" />
@@ -1047,7 +1049,7 @@
      <use xlink:href="#cutting-layout-1-DejaVuSans-af6" transform="translate(416.3125 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-3" transform="translate(516.3125 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-16" transform="translate(548.09375 0)" vector-effect="non-scaling-stroke" />
-     <use xlink:href="#cutting-layout-1-DejaVuSans-1c" transform="translate(611.71875 0)" vector-effect="non-scaling-stroke" />
+     <use xlink:href="#cutting-layout-1-DejaVuSans-18" transform="translate(611.71875 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-8" transform="translate(675.34375 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-3" transform="translate(770.359375 0)" vector-effect="non-scaling-stroke" />
      <use xlink:href="#cutting-layout-1-DejaVuSans-58" transform="translate(802.140625 0)" vector-effect="non-scaling-stroke" />
@@ -1103,10 +1105,10 @@
   </g>
  </g>
  <defs>
-  <clipPath id="cutting-layout-1-p54c8258b16">
+  <clipPath id="cutting-layout-1-p7bf73dfb8a">
    <rect x="53.650781" y="104.940586" width="332.557656" height="166.278828" vector-effect="non-scaling-stroke" />
   </clipPath>
-  <clipPath id="cutting-layout-1-p37413eaffd">
+  <clipPath id="cutting-layout-1-pb715f837af">
    <rect x="444.250781" y="104.940586" width="332.557656" height="166.278828" vector-effect="non-scaling-stroke" />
   </clipPath>
  </defs>

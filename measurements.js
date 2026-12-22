@@ -86,7 +86,7 @@ function template() {
       <div class="measure-actions">
         <button type="button" id="measure-import"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13v4h14v-4M10 13V2m-5 5 5-5 5 5"/></svg>Import CSV</button>
         <input type="file" accept=".csv,text/csv" id="measure-file" hidden>
-        <button type="button" id="measure-fill">Fill blanks with estimates</button>
+        <button type="button" id="measure-fill">Fill blanks with defaults</button>
         <button type="button" id="measure-edit" hidden>Edit measurements</button>
         <button type="button" id="measure-download" class="measure-primary" hidden>Download CSV</button>
       </div>
@@ -147,7 +147,8 @@ export function mountMeasurements(root, reference, projectId) {
     $('.measure-progress strong').textContent=complete+' of '+dimensions.length+
       ' complete'+(estimates.size?' · '+estimates.size+' estimated':'');
     $('progress').value=complete;
-    $('#measure-fill').disabled=filled;
+    $('#measure-fill').textContent=filled?'Restore defaults':'Fill blanks with defaults';
+    $('#measure-fill').disabled=filled && !estimates.size && dimensions.every(({key})=>Number(raw[key])===defaults[key]);
     $('#measure-clear').disabled=!Object.values(raw).some(Boolean);
   }
   function clearError() {
@@ -169,7 +170,7 @@ export function mountMeasurements(root, reference, projectId) {
     $('#measure-lead').textContent=show
       ? (estimates.size ? `${estimates.size} of ${dimensions.length} values are model estimates. Check them before cutting.`
                        : 'Drawn to your measurements. Select any value to edit it.')
-      : 'Measure from the drawer side. Your entries stay in this browser.';
+      : 'Defaults match the measured bed. Measure from the drawer side. Edits stay in this browser.';
     clearError();
     root.scrollTop=0;
   }
@@ -245,11 +246,13 @@ export function mountMeasurements(root, reference, projectId) {
   };
   $('#measure-download').onclick=()=>download(values(),estimates);
   $('#measure-fill').onclick=()=>{
+    const restore=dimensions.every(({key})=>input(key).value!=='');
+    if (restore && !confirm('Replace the current entries with the measured frame defaults?')) return;
     clearError();
     for (const {key} of dimensions) {
-      if (input(key).value || input(key).validity.badInput) continue;
+      if (!restore && (input(key).value || input(key).validity.badInput)) continue;
       input(key).value=defaults[key];
-      estimates.add(key);
+      estimates.delete(key);
     }
     update();
     save();
@@ -277,6 +280,9 @@ export function mountMeasurements(root, reference, projectId) {
     } catch (e) { showError('Could not import CSV. '+e.message); }
   };
   mode(false);
+  // Start with the published survey. A saved draft, even a deliberately
+  // cleared form, takes precedence over these defaults.
+  populate(defaults,new Set());
   try {
     const stored=JSON.parse(localStorage.getItem(storageKey)||'null');
     if (stored?.raw && Array.isArray(stored.estimates)) {
