@@ -120,8 +120,8 @@ function fit(group=tab==='files'?fileGroup:assembly){
  if(group===assembly){for(const [id,obj] of objects)if(inAssembly(id)&&obj.visible)box.expandByObject(obj);}else box.setFromObject(group);
  if(box.isEmpty())return;selectCamera();
  const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),radius=size.length()/2;
- const reference=group===assembly && manifest.reference;
- const perspective=reference ? reference.view : [1,.65,1];
+ const assemblyView=group===assembly && (manifest.view || manifest.reference?.view);
+ const perspective=assemblyView || [1,.65,1];
  const direction=new THREE.Vector3(...({isometric:perspective,front:[0,0,1],side:[1,0,0],top:[0,1,0]}[viewMode])).normalize();
  camera.up.set(...(viewMode==='top'?[0,0,-1]:[0,1,0]));
  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize(),up=new THREE.Vector3().crossVectors(direction,right);
@@ -136,7 +136,7 @@ function fit(group=tab==='files'?fileGroup:assembly){
   frameDistance=Math.max(frameDistance,corner.dot(direction)+Math.max(dx*1.14/aspect,dy*1.3)/tangent);
  }
  viewHeight=Math.max(height,width/aspect,1)*1.18;camera.zoom=1;
- const distance=!camera.isPerspectiveCamera?Math.max(radius*3,100):reference?frameDistance:
+ const distance=!camera.isPerspectiveCamera?Math.max(radius*3,100):assemblyView?frameDistance:
   radius/Math.sin(THREE.MathUtils.degToRad(camera.fov/2))/Math.min(1,aspect)*1.12;
  controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance);
  camera.near=Math.max(.01,radius/1000);camera.far=Math.max(10000,distance*20);resize();configureControls();
@@ -508,6 +508,13 @@ export async function startViewer(selectedProject) {
  const key=projectBase.pathname;
  visibilityPreferences=new VisibilityPreferences('furniture-visibility-v1:'+key);
  manifest=await json(new URL('manifest.json?v='+project.revision,projectBase));
+ if(manifest.designNote){
+  const note=$('design-note');
+  const size=document.createElement('strong');
+  size.textContent=manifest.description;
+  note.append(size,document.createTextNode(manifest.designNote));
+  note.hidden=false;
+ }
  if(manifest.reference?.measurements){
   const button=document.createElement('button');
   button.dataset.tab='measurements';

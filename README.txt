@@ -35,6 +35,16 @@ Long Table contains Table, Clamps and Safe storage. All three scenes
 contribute to the same plans according to their build settings. Existing
 links with a tab but no project still open Long Table.
 
+Wardrobe covers the new wall of a walk-in wardrobe. The existing opposite
+side is excluded. The example is 2400 mm wide, 600 mm deep and 2200 mm high.
+From left to right the three 800 mm bays provide long hanging, double
+hanging and shelves. The top shelf line runs across all three bays.
+The panels use 18 mm plywood with 9 mm backs. Use the DXFs together with
+the edge drilling diagrams. The rail centres are at 1762 mm and the extra
+rail in the middle bay is at 925 mm. Check the room, installation clearance,
+wall restraints and rail fittings before cutting. Mark socket and wall
+fixings to match the selected hardware.
+
 Under-bed Drawers contains two 958 × 800 × 236 mm drawers with 903 mm wide
 bodies. The position sliders show 750 mm travel on two pairs of Eurofit
 DS53075 side runners. The manufacturing list includes ten 15 mm plywood

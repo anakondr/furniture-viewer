@@ -1,0 +1,29 @@
+DXF reconstruction: 1/9 unique parts match.
+DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.
+26 sheet parts, 9 non-DXF instances.
+Boolean-difference tolerance: 0.00001 mm³ in each direction.
+
+plywood_18/Wardrobe_Hanging_Side_Left.dxf
+  Extra material: 593.761012 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 9; matches after those drills: True.
+plywood_18/Wardrobe_Hanging_Side_Right.dxf
+  Extra material: 593.761012 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 9; matches after those drills: True.
+plywood_18/Wardrobe_Plinth.dxf
+  Extra material: 2375.044046 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 4; matches after those drills: True.
+plywood_18/Wardrobe_Bottom.dxf
+  Extra material: 3760.486406 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 9; matches after those drills: True.
+plywood_18/Wardrobe_Top.dxf
+  Extra material: 3760.486406 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 9; matches after those drills: True.
+plywood_18/Wardrobe_Shelf.dxf
+  Extra material: 3562.566069 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 6; matches after those drills: True.
+plywood_18/Wardrobe_Shelving_Side_Left.dxf
+  Extra material: 593.761012 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 9; matches after those drills: True.
+plywood_18/Wardrobe_Shelving_Side_Right.dxf
+  Extra material: 593.761012 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 9; matches after those drills: True.
