@@ -4,7 +4,7 @@
     {
       "file": "plywood_18/Wardrobe_Hanging_Side_Left.dxf",
       "name": "Wardrobe Hanging Side Left",
-      "sha256": "b67ca846a02c57f8611ecfe3df0d64fa5897665afaf0659a925e0bd32d0d0ca8",
+      "sha256": "7a564eac79d4aef40aade6f694bc51ec0c451244109a83f6a3a3f084eb363337",
       "extra_mm3": 593.7610115284725,
       "missing_mm3": 0.0,
       "python_volume_mm3": 23399585.04458871,
@@ -16,7 +16,7 @@
     {
       "file": "plywood_18/Wardrobe_Hanging_Side_Right.dxf",
       "name": "Wardrobe Hanging Side Right",
-      "sha256": "6606f0760de3e70c2df2e8a2b9766a14b70b68d6b340b05505d7991e45d1a3ce",
+      "sha256": "568f52f87d7e2d9e0a7649e0d2ddc9f784cb7bb7a232e357a025f9e4b733cb9b",
       "extra_mm3": 593.7610115284725,
       "missing_mm3": 0.0,
       "python_volume_mm3": 23399585.044588707,
@@ -28,7 +28,7 @@
     {
       "file": "plywood_9/Wardrobe_Back.dxf",
       "name": "Wardrobe Back",
-      "sha256": "34622bca1a8db1291309c48a50f29a4a17edf8dbc2ad76c91fc4dcb20bdbe426",
+      "sha256": "0bf08893b8a4cf3d4a4c8f4761b113c82b6dc08de241226d89dec242352006a9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 15838473.18597038,
@@ -39,7 +39,7 @@
     {
       "file": "plywood_18/Wardrobe_Plinth.dxf",
       "name": "Wardrobe Plinth",
-      "sha256": "38f553e9a8674ff2e6f0759bece0f4cb4d017b7bd41636a3334b9ca75b303d60",
+      "sha256": "20209c70c1071a6fa049e97fa19d5d4489ebe0b94d4435dd010bf040831a11e9",
       "extra_mm3": 2375.04404611388,
       "missing_mm3": 0.0,
       "python_volume_mm3": 960264.9559538859,
@@ -51,7 +51,7 @@
     {
       "file": "plywood_18/Wardrobe_Bottom.dxf",
       "name": "Wardrobe Bottom",
-      "sha256": "a05eb53f1bba7471b923a83364022a40792f97b0fe62547ae91ceb19f5cd2252",
+      "sha256": "524eb7279096d16b48a1eec650e8e6995bfed24b40e2d8ad01847ccaaabe6d4e",
       "extra_mm3": 3760.4864063469918,
       "missing_mm3": 0.0,
       "python_volume_mm3": 8123671.513593653,
@@ -63,7 +63,7 @@
     {
       "file": "plywood_18/Wardrobe_Top.dxf",
       "name": "Wardrobe Top",
-      "sha256": "a2666f4f9d2e04e9fd2a20ab28e55c9601e5165f6bfbdb45a498e8a54419c997",
+      "sha256": "760b21619f8ec153ee8177a909c789823f2ab9c4fa86015c8c0d298f594f2341",
       "extra_mm3": 3760.4864063469918,
       "missing_mm3": 0.0,
       "python_volume_mm3": 8123671.513593653,
@@ -75,7 +75,7 @@
     {
       "file": "plywood_18/Wardrobe_Shelf.dxf",
       "name": "Wardrobe Shelf",
-      "sha256": "0f2e7cbc912f5602b6328e550610cd6d1f4e823ba08b4b0104f6f8c4db4091a7",
+      "sha256": "4760d148914d9876815b43cb19b6410ace7d2e49cde5550906dc2a16a65ea067",
       "extra_mm3": 3562.5660691708313,
       "missing_mm3": 0.0,
       "python_volume_mm3": 8123869.43393083,
@@ -87,11 +87,11 @@
     {
       "file": "plywood_18/Wardrobe_Shelving_Side_Left.dxf",
       "name": "Wardrobe Shelving Side Left",
-      "sha256": "ac2e9d156a202575163ac15955dd7c9c6ff43db83f98c754eaf03917161a2406",
+      "sha256": "f6ce6197fbb8cf7839c0dccdf009e7fd6417785699a0fce7cfc4cffaaa0351d9",
       "extra_mm3": 593.7610115284725,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 23394919.779498175,
-      "dxf_volume_mm3": 23395513.540509645,
+      "python_volume_mm3": 23395633.90277825,
+      "dxf_volume_mm3": 23396227.663789783,
       "omitted_edge_holes": 9,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
@@ -99,18 +99,98 @@
     {
       "file": "plywood_18/Wardrobe_Shelving_Side_Right.dxf",
       "name": "Wardrobe Shelving Side Right",
-      "sha256": "c52db05246d5d760417ac88b68dc39a8e0bf39e3019e46f01ecfdc74c8c76a08",
+      "sha256": "7facf8f1d55a3b0795c7516a183843c2baa2718778c2e0875ba93ee4403c0125",
       "extra_mm3": 593.7610115284725,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 23394919.77949813,
-      "dxf_volume_mm3": 23395513.540509645,
+      "python_volume_mm3": 23395633.90277825,
+      "dxf_volume_mm3": 23396227.663789786,
       "omitted_edge_holes": 9,
+      "matches": false,
+      "matches_after_omitted_edge_drilling": true
+    },
+    {
+      "file": "plywood_18/Wardrobe_Adjustable_Shelf.dxf",
+      "name": "Wardrobe Adjustable Shelf",
+      "sha256": "145d3a29b59758bedba826897228853074091c4b6baa34ea578c307598f7d0cf",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 7968996.0,
+      "dxf_volume_mm3": 7968996.0,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Wardrobe_Linen_Tray_Side_Left.dxf",
+      "name": "Wardrobe Linen Tray Side Left",
+      "sha256": "e6f2b096c6174d969a85dae4382287b5b126c2c833fce63c7b77c04ac81063e2",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 738786.0089418583,
+      "dxf_volume_mm3": 738786.0089418585,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Wardrobe_Linen_Tray_Side_Right.dxf",
+      "name": "Wardrobe Linen Tray Side Right",
+      "sha256": "d815d7a96c92ea5184a1f4224b186c1a01fcf6bd4a19b8633598b9f841a2c2e2",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 738786.0089418583,
+      "dxf_volume_mm3": 738786.0089418585,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Wardrobe_Linen_Tray_Back.dxf",
+      "name": "Wardrobe Linen Tray Back",
+      "sha256": "bf296f699e9317830f48229d2b90943d045b6220081b8584fb1791a11a74977b",
+      "extra_mm3": 2601.2387171723485,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 953570.7746051814,
+      "dxf_volume_mm3": 956172.0133223538,
+      "omitted_edge_holes": 4,
+      "matches": false,
+      "matches_after_omitted_edge_drilling": true
+    },
+    {
+      "file": "plywood_15/Wardrobe_Linen_Tray_Front.dxf",
+      "name": "Wardrobe Linen Tray Front",
+      "sha256": "3dd9e9ab335b2d0780ffaafbe7ba08258fac7de3757a98b593ff400bd26feaaa",
+      "extra_mm3": 2601.238717172346,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 618406.2612828278,
+      "dxf_volume_mm3": 621007.5000000001,
+      "omitted_edge_holes": 4,
+      "matches": false,
+      "matches_after_omitted_edge_drilling": true
+    },
+    {
+      "file": "plywood_15/Wardrobe_Linen_Tray_Floor.dxf",
+      "name": "Wardrobe Linen Tray Floor",
+      "sha256": "99f4f2aad247fdea239a7cfb59423c2af2546607a46f9959f03d946e506373ff",
+      "extra_mm3": 0.0,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 5599883.061990118,
+      "dxf_volume_mm3": 5599883.061990118,
+      "omitted_edge_holes": 0,
+      "matches": true
+    },
+    {
+      "file": "plywood_15/Wardrobe_Linen_Tray_Removable_Divider.dxf",
+      "name": "Wardrobe Linen Tray Removable Divider",
+      "sha256": "2ed9bd5f481e3bb7be56fd3dbbb36270b35efd528d7c4cfcf3d568af9f0d8239",
+      "extra_mm3": 1300.6193585861758,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 493999.38064141397,
+      "dxf_volume_mm3": 495300.00000000006,
+      "omitted_edge_holes": 2,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "fb79329dc98cef0b1e39300192efd7b653f8e669dfcbea1de0a3181eec90efb5",
+  "model_sha256": "2d0adffd4118ca89952a8bbb22f31ec5fa18c2a1e8aacde3912a749b2e98425c",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
@@ -1014,25 +1094,25 @@
     },
     {
       "id": "/2/6",
-      "name": "Wardrobe Shelf",
+      "name": "Wardrobe Adjustable Shelf",
       "matrix": [
         [
           -1.0,
           0.0,
           0.0,
-          2382.0
+          2381.0
         ],
         [
           0.0,
           0.0,
           1.0,
-          1852.0
+          1346.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          9.0
+          14.0
         ],
         [
           0.0,
@@ -1041,29 +1121,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Wardrobe_Shelf.dxf"
+      "dxf": "plywood_18/Wardrobe_Adjustable_Shelf.dxf"
     },
     {
       "id": "/2/7",
-      "name": "Wardrobe Shelf",
+      "name": "Wardrobe Shelf Pin",
       "matrix": [
         [
-          -1.0,
-          0.0,
-          0.0,
-          2382.0
-        ],
-        [
           0.0,
           0.0,
           1.0,
-          367.0
+          1618.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1341.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          9.0
+          43.5
         ],
         [
           0.0,
@@ -1072,29 +1152,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Wardrobe_Shelf.dxf"
+      "source": "Python: not exported to DXF"
     },
     {
       "id": "/2/8",
-      "name": "Wardrobe Shelf",
+      "name": "Wardrobe Shelf Pin",
       "matrix": [
         [
-          -1.0,
-          0.0,
-          0.0,
-          2382.0
-        ],
-        [
           0.0,
           0.0,
           1.0,
-          664.0
+          2374.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1341.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          9.0
+          43.5
         ],
         [
           0.0,
@@ -1103,29 +1183,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Wardrobe_Shelf.dxf"
+      "source": "Python: not exported to DXF"
     },
     {
       "id": "/2/9",
-      "name": "Wardrobe Shelf",
+      "name": "Wardrobe Shelf Pin",
       "matrix": [
         [
-          -1.0,
-          0.0,
-          0.0,
-          2382.0
-        ],
-        [
           0.0,
           0.0,
           1.0,
-          961.0
+          1618.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1341.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          9.0
+          560.5
         ],
         [
           0.0,
@@ -1134,29 +1214,29 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Wardrobe_Shelf.dxf"
+      "source": "Python: not exported to DXF"
     },
     {
       "id": "/2/10",
-      "name": "Wardrobe Shelf",
+      "name": "Wardrobe Shelf Pin",
       "matrix": [
         [
-          -1.0,
-          0.0,
-          0.0,
-          2382.0
-        ],
-        [
           0.0,
           0.0,
           1.0,
-          1258.0
+          2374.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1341.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          9.0
+          560.5
         ],
         [
           0.0,
@@ -1165,11 +1245,352 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Wardrobe_Shelf.dxf"
+      "source": "Python: not exported to DXF"
     },
     {
       "id": "/2/11",
-      "name": "Wardrobe Shelf",
+      "name": "Wardrobe Adjustable Shelf",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2381.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1714.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          14.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_18/Wardrobe_Adjustable_Shelf.dxf"
+    },
+    {
+      "id": "/2/12",
+      "name": "Wardrobe Shelf Pin",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1618.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1709.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          43.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/13",
+      "name": "Wardrobe Shelf Pin",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          2374.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1709.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          43.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/14",
+      "name": "Wardrobe Shelf Pin",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1618.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1709.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          560.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/15",
+      "name": "Wardrobe Shelf Pin",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          2374.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1709.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          560.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/16/0",
+      "name": "Wardrobe Linen Tray Side Left",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1624.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          602.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          590.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Side_Left.dxf"
+    },
+    {
+      "id": "/2/16/1",
+      "name": "Wardrobe Linen Tray Side Right",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2376.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          602.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Side_Right.dxf"
+    },
+    {
+      "id": "/2/16/2",
+      "name": "Wardrobe Linen Tray Back",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1639.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          602.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Back.dxf"
+    },
+    {
+      "id": "/2/16/3",
+      "name": "Wardrobe Linen Tray Front",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2361.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          602.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          590.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Front.dxf"
+    },
+    {
+      "id": "/2/16/4",
+      "name": "Wardrobe Linen Tray Floor",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2366.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          616.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Floor.dxf"
+    },
+    {
+      "id": "/2/16/5",
+      "name": "Wardrobe Linen Tray Removable Divider",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1992.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          631.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          574.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Removable_Divider.dxf"
+    },
+    {
+      "id": "/2/16/6/0/0",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Top Slide",
       "matrix": [
         [
           -1.0,
@@ -1179,15 +1600,15 @@
         ],
         [
           0.0,
-          0.0,
           1.0,
-          1555.0
+          0.0,
+          588.0
         ],
         [
           0.0,
-          1.0,
           0.0,
-          9.0
+          1.0,
+          40.0
         ],
         [
           0.0,
@@ -1196,9 +1617,908 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Wardrobe_Shelf.dxf"
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/16/6/0/1",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Bottom Slide",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2382.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          588.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/16/6/0/2",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Intermediate Rail",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2361.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          602.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/16/7/0/0",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Top Slide",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1618.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          588.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/16/7/0/1",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Bottom Slide",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1618.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          588.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/16/7/0/2",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Intermediate Rail",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1639.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          602.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/17/0",
+      "name": "Wardrobe Linen Tray Side Left",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1624.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          855.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          590.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Side_Left.dxf"
+    },
+    {
+      "id": "/2/17/1",
+      "name": "Wardrobe Linen Tray Side Right",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2376.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          855.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Side_Right.dxf"
+    },
+    {
+      "id": "/2/17/2",
+      "name": "Wardrobe Linen Tray Back",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1639.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          855.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Back.dxf"
+    },
+    {
+      "id": "/2/17/3",
+      "name": "Wardrobe Linen Tray Front",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2361.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          855.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          590.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Front.dxf"
+    },
+    {
+      "id": "/2/17/4",
+      "name": "Wardrobe Linen Tray Floor",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2366.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          869.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Floor.dxf"
+    },
+    {
+      "id": "/2/17/5",
+      "name": "Wardrobe Linen Tray Removable Divider",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1992.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          884.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          574.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Removable_Divider.dxf"
+    },
+    {
+      "id": "/2/17/6/0/0",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Top Slide",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2382.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          841.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/17/6/0/1",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Bottom Slide",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2382.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          841.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/17/6/0/2",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Intermediate Rail",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2361.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          855.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/17/7/0/0",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Top Slide",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1618.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          841.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/17/7/0/1",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Bottom Slide",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1618.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          841.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/17/7/0/2",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Intermediate Rail",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1639.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          855.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/18/0",
+      "name": "Wardrobe Linen Tray Side Left",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1624.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1107.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          590.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Side_Left.dxf"
+    },
+    {
+      "id": "/2/18/1",
+      "name": "Wardrobe Linen Tray Side Right",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2376.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1107.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Side_Right.dxf"
+    },
+    {
+      "id": "/2/18/2",
+      "name": "Wardrobe Linen Tray Back",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1639.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1107.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Back.dxf"
+    },
+    {
+      "id": "/2/18/3",
+      "name": "Wardrobe Linen Tray Front",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2361.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1107.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          590.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Front.dxf"
+    },
+    {
+      "id": "/2/18/4",
+      "name": "Wardrobe Linen Tray Floor",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2366.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1121.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Floor.dxf"
+    },
+    {
+      "id": "/2/18/5",
+      "name": "Wardrobe Linen Tray Removable Divider",
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1992.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1136.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          574.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dxf": "plywood_15/Wardrobe_Linen_Tray_Removable_Divider.dxf"
+    },
+    {
+      "id": "/2/18/6/0/0",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Top Slide",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2382.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1093.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/18/6/0/1",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Bottom Slide",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2382.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1093.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/18/6/0/2",
+      "name": "Wardrobe Linen Tray Movento Left Runner Movento Runner Intermediate Rail",
+      "matrix": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2361.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1107.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/18/7/0/0",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Top Slide",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1618.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1093.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/18/7/0/1",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Bottom Slide",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1618.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1093.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
+    },
+    {
+      "id": "/2/18/7/0/2",
+      "name": "Wardrobe Linen Tray Movento Right Runner Movento Runner Intermediate Rail",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1639.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1107.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "Python: not exported to DXF"
     }
   ],
-  "matching_parts": 1,
-  "total_parts": 9
+  "matching_parts": 5,
+  "total_parts": 16
 }

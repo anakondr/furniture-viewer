@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461397.2139814813
+2461397.3224189817
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461397.2139814813
+2461397.3224189817
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-61
+3D
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{39624968-776B-4C8E-AE0B-6EBF9DF4D562}
+{8307C753-A2D0-4C03-83B0-FF0F72069C79}
   9
 $VERSIONGUID
   2
-{1B544EFB-4A57-4830-AFB0-6F75C882DDA6}
+{750D9CF1-3AAB-43F1-8F5D-EFFC85010935}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1549,7 +1549,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-7
+6
   0
 LAYER
   5
@@ -1635,6 +1635,30 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
+A_SIDE_GROOVE_5.5
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+33
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
 EDGE_BANDING
  70
 0
@@ -1651,7 +1675,7 @@ Continuous
   0
 LAYER
   5
-32
+36
 330
 1
 100
@@ -1666,58 +1690,6 @@ GRAIN_DIRECTION
 3
   6
 Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-56
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-SHEET_BOUNDARY
- 70
-0
- 62
-8
-  6
-Continuous
-290
-0
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-57
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-PART_LABELS
- 70
-0
- 62
-3
-  6
-Continuous
-290
-0
 370
 -3
 390
@@ -1825,7 +1797,7 @@ ACAD
   0
 APPID
   5
-5E
+3A
 330
 3
 100
@@ -1839,7 +1811,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-5F
+3B
 330
 3
 100
@@ -2149,7 +2121,7 @@ ENTITIES
   0
 LWPOLYLINE
   5
-33
+30
 330
 17
 100
@@ -2159,25 +2131,97 @@ OUTSIDE_THROUGH
 100
 AcDbPolyline
  90
-4
+8
  70
 1
  10
-10.0
+75.0
  20
-10.0
+14.0
  10
-774.0
+75.0
  20
-10.0
+0.0
  10
-774.0
+647.0
  20
-601.0
+0.0
  10
-10.0
+647.0
  20
-601.0
+14.0
+ 10
+722.0
+ 20
+14.0
+ 10
+722.0
+ 20
+63.0
+ 10
+0.0
+ 20
+63.0
+ 10
+0.0
+ 20
+14.0
+  0
+LWPOLYLINE
+  5
+32
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_GROOVE_5.5
+100
+AcDbPolyline
+ 90
+8
+ 70
+1
+ 10
+-0.009999999999999787
+ 20
+14.0
+ 10
+722.01
+ 20
+14.0
+ 42
+0.4142135623730951
+ 10
+724.01
+ 20
+16.0
+ 10
+724.01
+ 20
+19.5
+ 42
+0.4142135623730951
+ 10
+722.01
+ 20
+21.5
+ 10
+-0.009999999999999787
+ 20
+21.5
+ 42
+0.4142135623730951
+ 10
+-2.01
+ 20
+19.5
+ 10
+-2.01
+ 20
+16.0
+ 42
+0.4142135623730951
   0
 LINE
   5
@@ -2191,15 +2235,15 @@ EDGE_BANDING
 100
 AcDbLine
  10
-10.0
+75.0
  20
-601.0
+0.0
  30
 0.0
  11
-774.0
+647.0
  21
-601.0
+0.0
  31
 0.0
   0
@@ -2211,43 +2255,19 @@ LINE
 100
 AcDbEntity
   8
-GRAIN_DIRECTION
+EDGE_BANDING
 100
 AcDbLine
  10
-239.2
+0.0
  20
-305.5
+63.0
  30
 0.0
  11
-544.8
+722.0
  21
-305.5
- 31
-0.0
-  0
-LINE
-  5
-36
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-529.8
- 20
-298.0
- 30
-0.0
- 11
-544.8
- 21
-305.5
+63.0
  31
 0.0
   0
@@ -2263,77 +2283,21 @@ GRAIN_DIRECTION
 100
 AcDbLine
  10
-529.8
+216.6
  20
-313.0
+31.5
  30
 0.0
  11
-544.8
+505.4
  21
-305.5
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-3C
-330
-17
-100
-AcDbEntity
-  8
-OUTSIDE_THROUGH
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-10.0
- 20
-611.0
- 10
-774.0
- 20
-611.0
- 10
-774.0
- 20
-1202.0
- 10
-10.0
- 20
-1202.0
-  0
-LINE
-  5
-3D
-330
-17
-100
-AcDbEntity
-  8
-EDGE_BANDING
-100
-AcDbLine
- 10
-10.0
- 20
-1202.0
- 30
-0.0
- 11
-774.0
- 21
-1202.0
+31.5
  31
 0.0
   0
 LINE
   5
-3E
+38
 330
 17
 100
@@ -2343,21 +2307,21 @@ GRAIN_DIRECTION
 100
 AcDbLine
  10
-239.2
+495.95
  20
-906.5
+26.775
  30
 0.0
  11
-544.8
+505.4
  21
-906.5
+31.5
  31
 0.0
   0
 LINE
   5
-3F
+39
 330
 17
 100
@@ -2367,505 +2331,17 @@ GRAIN_DIRECTION
 100
 AcDbLine
  10
-529.8
+495.95
  20
-899.0
+36.225
  30
 0.0
  11
-544.8
+505.4
  21
-906.5
+31.5
  31
 0.0
-  0
-LINE
-  5
-40
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-529.8
- 20
-914.0
- 30
-0.0
- 11
-544.8
- 21
-906.5
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-44
-330
-17
-100
-AcDbEntity
-  8
-OUTSIDE_THROUGH
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-784.0
- 20
-10.0
- 10
-1548.0
- 20
-10.0
- 10
-1548.0
- 20
-80.0
- 10
-784.0
- 20
-80.0
-  0
-LINE
-  5
-45
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1013.2
- 20
-45.0
- 30
-0.0
- 11
-1318.8
- 21
-45.0
- 31
-0.0
-  0
-LINE
-  5
-46
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1308.3
- 20
-39.75
- 30
-0.0
- 11
-1318.8
- 21
-45.0
- 31
-0.0
-  0
-LINE
-  5
-47
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1308.3
- 20
-50.25
- 30
-0.0
- 11
-1318.8
- 21
-45.0
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-4B
-330
-17
-100
-AcDbEntity
-  8
-OUTSIDE_THROUGH
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-1558.0
- 20
-10.0
- 10
-2322.0
- 20
-10.0
- 10
-2322.0
- 20
-80.0
- 10
-1558.0
- 20
-80.0
-  0
-LINE
-  5
-4C
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1787.2
- 20
-45.0
- 30
-0.0
- 11
-2092.8
- 21
-45.0
- 31
-0.0
-  0
-LINE
-  5
-4D
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-2082.3
- 20
-39.75
- 30
-0.0
- 11
-2092.8
- 21
-45.0
- 31
-0.0
-  0
-LINE
-  5
-4E
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-2082.3
- 20
-50.25
- 30
-0.0
- 11
-2092.8
- 21
-45.0
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-52
-330
-17
-100
-AcDbEntity
-  8
-OUTSIDE_THROUGH
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-784.0
- 20
-90.0
- 10
-1548.0
- 20
-90.0
- 10
-1548.0
- 20
-160.0
- 10
-784.0
- 20
-160.0
-  0
-LINE
-  5
-53
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1013.2
- 20
-125.0
- 30
-0.0
- 11
-1318.8
- 21
-125.0
- 31
-0.0
-  0
-LINE
-  5
-54
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1308.3
- 20
-119.75
- 30
-0.0
- 11
-1318.8
- 21
-125.0
- 31
-0.0
-  0
-LINE
-  5
-55
-330
-17
-100
-AcDbEntity
-  8
-GRAIN_DIRECTION
-100
-AcDbLine
- 10
-1308.3
- 20
-130.25
- 30
-0.0
- 11
-1318.8
- 21
-125.0
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-58
-330
-17
-100
-AcDbEntity
-  8
-SHEET_BOUNDARY
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-0.0
- 20
-0.0
- 10
-2440.0
- 20
-0.0
- 10
-2440.0
- 20
-1220.0
- 10
-0.0
- 20
-1220.0
-  0
-TEXT
-  5
-59
-330
-17
-100
-AcDbEntity
-  8
-PART_LABELS
-100
-AcDbText
- 10
-14.0
- 20
-16.0
- 30
-0.0
- 40
-24.0
-  1
-1
-100
-AcDbText
-  0
-TEXT
-  5
-5A
-330
-17
-100
-AcDbEntity
-  8
-PART_LABELS
-100
-AcDbText
- 10
-14.0
- 20
-617.0
- 30
-0.0
- 40
-24.0
-  1
-2
-100
-AcDbText
-  0
-TEXT
-  5
-5B
-330
-17
-100
-AcDbEntity
-  8
-PART_LABELS
-100
-AcDbText
- 10
-788.0
- 20
-16.0
- 30
-0.0
- 40
-24.0
-  1
-3
-100
-AcDbText
-  0
-TEXT
-  5
-5C
-330
-17
-100
-AcDbEntity
-  8
-PART_LABELS
-100
-AcDbText
- 10
-1562.0
- 20
-16.0
- 30
-0.0
- 40
-24.0
-  1
-4
-100
-AcDbText
-  0
-TEXT
-  5
-5D
-330
-17
-100
-AcDbEntity
-  8
-PART_LABELS
-100
-AcDbText
- 10
-788.0
- 20
-96.0
- 30
-0.0
- 40
-24.0
-  1
-5
-100
-AcDbText
   0
 ENDSEC
   0
@@ -3857,7 +3333,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-60
+3C
   0
 DICTIONARYVAR
   5
@@ -3869,11 +3345,11 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-22T05:08:08.160245+00:00
+1.4.4 @ 2026-12-22T07:44:17.039003+00:00
   0
 DICTIONARYVAR
   5
-60
+3C
 330
 2D
 100
@@ -3881,7 +3357,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-22T05:08:08.163255+00:00
+1.4.4 @ 2026-12-22T07:44:17.070030+00:00
   0
 ENDSEC
   0

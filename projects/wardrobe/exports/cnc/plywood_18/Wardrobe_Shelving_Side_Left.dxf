@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461397.2139699073
+2461397.322395833
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461397.2139699073
+2461397.322395833
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-55
+68
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{775B570C-CFAA-4EA6-B83B-5571289645D6}
+{9D4DA6BB-A770-4238-ABE2-766B71BAA884}
   9
 $VERSIONGUID
   2
-{E5A9CC71-6693-47C7-83C1-9713E3708420}
+{0DE53CD3-65A9-4D58-B520-A07DA7CB6AD6}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1549,7 +1549,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-6
+8
   0
 LAYER
   5
@@ -1651,7 +1651,55 @@ Continuous
   0
 LAYER
   5
-4C
+3A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+A_SIDE_HOLES_10
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+4F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+A_SIDE_HOLES_13
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+5F
 330
 1
 100
@@ -1675,7 +1723,7 @@ Continuous
   0
 LAYER
   5
-4E
+61
 330
 1
 100
@@ -1797,7 +1845,7 @@ ACAD
   0
 APPID
   5
-52
+65
 330
 3
 100
@@ -1811,7 +1859,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-53
+66
 330
 3
 100
@@ -2223,7 +2271,7 @@ A_SIDE_HOLES_11
 100
 AcDbCircle
  10
-1861.0
+2191.0
  20
 60.0
  30
@@ -2243,7 +2291,7 @@ A_SIDE_HOLES_11
 100
 AcDbCircle
  10
-1861.0
+2191.0
  20
 295.5
  30
@@ -2263,7 +2311,7 @@ A_SIDE_HOLES_11
 100
 AcDbCircle
  10
-1861.0
+2191.0
  20
 531.0
  30
@@ -2283,9 +2331,9 @@ A_SIDE_HOLES_11
 100
 AcDbCircle
  10
-2191.0
+18.0
  20
-60.0
+537.0
  30
 0.0
  40
@@ -2303,29 +2351,9 @@ A_SIDE_HOLES_11
 100
 AcDbCircle
  10
-2191.0
+52.0
  20
-295.5
- 30
-0.0
- 40
-3.0
-  0
-CIRCLE
-  5
-3A
-330
-17
-100
-AcDbEntity
-  8
-A_SIDE_HOLES_11
-100
-AcDbCircle
- 10
-2191.0
- 20
-531.0
+537.0
  30
 0.0
  40
@@ -2339,17 +2367,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-376.0
+1279.5
  20
-60.0
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2359,17 +2387,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-376.0
+1279.5
  20
-295.5
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2379,17 +2407,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-376.0
+1311.5
  20
-531.0
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2399,17 +2427,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-673.0
+1311.5
  20
-60.0
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2419,17 +2447,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-673.0
+1343.5
  20
-295.5
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2439,17 +2467,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-673.0
+1343.5
  20
-531.0
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2459,17 +2487,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-970.0
+1375.5
  20
-60.0
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2479,17 +2507,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-970.0
+1375.5
  20
-295.5
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2499,17 +2527,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-970.0
+1407.5
  20
-531.0
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2519,17 +2547,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-1267.0
+1407.5
  20
-60.0
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2539,17 +2567,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-1267.0
+1647.5
  20
-295.5
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2559,17 +2587,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-1267.0
+1647.5
  20
-531.0
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2579,17 +2607,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-1564.0
+1679.5
  20
-60.0
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2599,17 +2627,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-1564.0
+1679.5
  20
-295.5
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2619,17 +2647,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-1564.0
+1711.5
  20
-531.0
+37.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2639,17 +2667,17 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-18.0
+1711.5
  20
-537.0
+554.0
  30
 0.0
  40
-3.0
+2.5
   0
 CIRCLE
   5
@@ -2659,21 +2687,381 @@ CIRCLE
 100
 AcDbEntity
   8
-A_SIDE_HOLES_11
+A_SIDE_HOLES_10
 100
 AcDbCircle
  10
-52.0
+1743.5
  20
-537.0
+37.0
  30
 0.0
  40
-3.0
+2.5
+  0
+CIRCLE
+  5
+4C
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_10
+100
+AcDbCircle
+ 10
+1743.5
+ 20
+554.0
+ 30
+0.0
+ 40
+2.5
+  0
+CIRCLE
+  5
+4D
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_10
+100
+AcDbCircle
+ 10
+1775.5
+ 20
+37.0
+ 30
+0.0
+ 40
+2.5
+  0
+CIRCLE
+  5
+4E
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_10
+100
+AcDbCircle
+ 10
+1775.5
+ 20
+554.0
+ 30
+0.0
+ 40
+2.5
+  0
+CIRCLE
+  5
+50
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+626.0
+ 20
+553.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+51
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+626.0
+ 20
+544.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+52
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+626.0
+ 20
+512.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+53
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+626.0
+ 20
+320.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+54
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+626.0
+ 20
+288.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+55
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+879.0
+ 20
+553.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+56
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+879.0
+ 20
+544.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+57
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+879.0
+ 20
+512.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+58
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+879.0
+ 20
+320.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+59
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+879.0
+ 20
+288.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+5A
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+1131.0
+ 20
+553.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+5B
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+1131.0
+ 20
+544.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+5C
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+1131.0
+ 20
+512.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+5D
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+1131.0
+ 20
+320.0
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+5E
+330
+17
+100
+AcDbEntity
+  8
+A_SIDE_HOLES_13
+100
+AcDbCircle
+ 10
+1131.0
+ 20
+288.0
+ 30
+0.0
+ 40
+1.25
   0
 LINE
   5
-4D
+60
 330
 17
 100
@@ -2697,7 +3085,7 @@ AcDbLine
   0
 LINE
   5
-4F
+62
 330
 17
 100
@@ -2721,7 +3109,7 @@ AcDbLine
   0
 LINE
   5
-50
+63
 330
 17
 100
@@ -2745,7 +3133,7 @@ AcDbLine
   0
 LINE
   5
-51
+64
 330
 17
 100
@@ -3757,7 +4145,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-54
+67
   0
 DICTIONARYVAR
   5
@@ -3769,11 +4157,11 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-22T05:08:07.182561+00:00
+1.4.4 @ 2026-12-22T07:44:15.742072+00:00
   0
 DICTIONARYVAR
   5
-54
+67
 330
 2D
 100
@@ -3781,7 +4169,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-22T05:08:07.183809+00:00
+1.4.4 @ 2026-12-22T07:44:15.743793+00:00
   0
 ENDSEC
   0

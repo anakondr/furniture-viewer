@@ -1,6 +1,6 @@
-DXF reconstruction: 1/9 unique parts match.
+DXF reconstruction: 5/16 unique parts match.
 DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.
-26 sheet parts, 9 non-DXF instances.
+40 sheet parts, 35 non-DXF instances.
 Boolean-difference tolerance: 0.00001 mm³ in each direction.
 
 plywood_18/Wardrobe_Hanging_Side_Left.dxf
@@ -27,3 +27,12 @@ plywood_18/Wardrobe_Shelving_Side_Left.dxf
 plywood_18/Wardrobe_Shelving_Side_Right.dxf
   Extra material: 593.761012 mm³; missing material: 0.000000 mm³.
   Omitted edge holes: 9; matches after those drills: True.
+plywood_15/Wardrobe_Linen_Tray_Back.dxf
+  Extra material: 2601.238717 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 4; matches after those drills: True.
+plywood_15/Wardrobe_Linen_Tray_Front.dxf
+  Extra material: 2601.238717 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 4; matches after those drills: True.
+plywood_15/Wardrobe_Linen_Tray_Removable_Divider.dxf
+  Extra material: 1300.619359 mm³; missing material: 0.000000 mm³.
+  Omitted edge holes: 2; matches after those drills: True.

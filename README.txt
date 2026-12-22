@@ -38,8 +38,16 @@ links with a tab but no project still open Long Table.
 Wardrobe covers the new wall of a walk-in wardrobe. The existing opposite
 side is excluded. The example is 2400 mm wide, 600 mm deep and 2200 mm high.
 From left to right the three 800 mm bays provide long hanging, double
-hanging and shelves. The top shelf line runs across all three bays.
-The panels use 18 mm plywood with 9 mm backs. Use the DXFs together with
+hanging and bed linen storage. The right bay has 500 mm clear at the base,
+three pull-out trays and adjustable shelves for blankets and duvets.
+Use the three position sliders to open each tray separately. The middle
+tray starts partly open. A full extension projects 540 mm into the aisle.
+Each tray is 722 × 510 mm inside. Glue the two locating pegs into the
+removable divider only. Leave its floor sockets dry. Move each upper shelf
+on four Ø5 mm pins in 32 mm steps, up to 64 mm above or below its default.
+The carcass uses 18 mm plywood, the trays 15 mm and the backs 9 mm.
+Fit the 550 mm MOVENTO pairs 10 mm back from the cabinet front. Check the
+locking devices against their template. Use the DXFs together with
 the edge drilling diagrams. The rail centres are at 1762 mm and the extra
 rail in the middle bay is at 925 mm. Check the room, installation clearance,
 wall restraints and rail fittings before cutting. Mark socket and wall
