@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // The same screw size keeps its colour across projects, hidden parts and files.
 const sizeColours = {
   '2.5x13':'#00899d', '3x13':'#7d3cea', '3x30':'#e43220',
-  '4x12':'#009961', '4x35':'#ff6500', '4x40':'#1065ee', '4x80':'#d30988',
+  '4x12':'#009961', '4x30':'#e66400', '4x35':'#ff6500', '4x40':'#1065ee', '4x80':'#d30988',
 };
 
 // The head sits at the local origin. The tip is one shank length along +Y.

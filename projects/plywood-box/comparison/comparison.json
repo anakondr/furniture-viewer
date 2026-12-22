@@ -4,7 +4,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Front.dxf",
       "name": "Drawer Supported Front",
-      "sha256": "1afbb8b8bbd0991984b67001a1c9dfc42205e659a1a05aa16f45902daad0fa5a",
+      "sha256": "b0a5a627619429a20c098ed989bb82a13adbc0bc44806f5a9ff3a62f04cadd12",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3047347.766673159,
@@ -15,18 +15,18 @@
     {
       "file": "plywood_15/Drawer_Supported_Back.dxf",
       "name": "Drawer Supported Back",
-      "sha256": "3886b4a8c1b1fc78ddeb8d333f2f6c23ae7c18009a7d038b04752354a632dbec",
+      "sha256": "a659fec95e5e26b09c56517907be4ebb3cb8bfae82d7ec52dced6021fa4a0fcd",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2927051.482462943,
-      "dxf_volume_mm3": 2927051.482462943,
+      "python_volume_mm3": 2946491.482462943,
+      "dxf_volume_mm3": 2946491.482462943,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Supported_Side_Left.dxf",
       "name": "Drawer Supported Side Left",
-      "sha256": "247e2c11596c7b6e3048b5200d258484b4d35ad4ef659d2eb2b2b18ab11108e9",
+      "sha256": "28b69edb709d636b47bc6bf2da636a9d76e85cea9e88156a186208890c9049c3",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1844736.8571995264,
@@ -37,7 +37,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Side_Right.dxf",
       "name": "Drawer Supported Side Right",
-      "sha256": "9b7c211819227d4290c91fe8950c7abb38f7ff9f1ae8371221110628456db24a",
+      "sha256": "2c8cb0ddbc03e6f336c81a148f41f8c346ccce86ef4a80e449eb1dbae8509cae",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1844736.8571995264,
@@ -48,18 +48,18 @@
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "4f0f48ae5b2f396c86968ed281cbcbf1205472dc29002cd30c034ab579f007b8",
+      "sha256": "ea4d83fb87412b599704654bf5253b25a618586b548ad6500a361a1a99a402be",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 7424668.7061573565,
-      "dxf_volume_mm3": 7424668.7061573565,
+      "python_volume_mm3": 7475788.7061573565,
+      "dxf_volume_mm3": 7475788.7061573565,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_A.dxf",
       "name": "Drawer Supported Corner Cleat A",
-      "sha256": "fb37e92b291fbd41b25a084f34ff9c562ecfa4bf0944b60f68389406ee6c27b3",
+      "sha256": "317701b42254c7eea325f085bc5c49f20201e7a173ca238b09d44e930c30e3b5",
       "extra_mm3": 245.43692606170242,
       "missing_mm3": 0.0,
       "python_volume_mm3": 185625.1261478766,
@@ -71,7 +71,7 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf",
       "name": "Drawer Supported Corner Cleat B",
-      "sha256": "9140b13a3a169b369c8324c15068b608e88f373dc501ef49f7bd5d6f94243b45",
+      "sha256": "531368a36dfbaa6a7640b016431130b7f5071990042460e0462d9a0839a89891",
       "extra_mm3": 245.4369260617028,
       "missing_mm3": 0.0,
       "python_volume_mm3": 185625.12614787667,
@@ -83,7 +83,7 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Bottom_Cleat.dxf",
       "name": "Drawer Supported Bottom Cleat",
-      "sha256": "89d091d25fcce1e31fe8a62df89d3e7218290d3b92d6f5f71582eff47af89fd0",
+      "sha256": "4dfa1f1d061a7d40bf0321ccf2b1619940452fccafe220cb91ae4e14b6e1221f",
       "extra_mm3": 613.592315154255,
       "missing_mm3": 0.0,
       "python_volume_mm3": 657815.5338327221,
@@ -95,45 +95,45 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Bottom_End_Cleat.dxf",
       "name": "Drawer Supported Bottom End Cleat",
-      "sha256": "e4fa00f48b2e6da620d8b85743f43d8894e3a11490d868d499f7895c154199e8",
+      "sha256": "a14f26d3363cc8123caec6913b3276c81b52b4134ed304b2f180e4f160072d31",
       "extra_mm3": 613.5923151542578,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 930631.5338327221,
-      "dxf_volume_mm3": 931245.1261478764,
+      "python_volume_mm3": 937567.5338327221,
+      "dxf_volume_mm3": 938181.1261478765,
       "omitted_edge_holes": 5,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     },
     {
-      "file": "plywood_18/Runner_Support_Left.dxf",
+      "file": "plywood_15/Runner_Support_Left.dxf",
       "name": "Runner Support Left",
-      "sha256": "4d8ad62a3debefdfe1de3b051cb706da8146c1beb1efa155743a7ddfe0f561cb",
+      "sha256": "ad366f1de86089711c85a6b516e4076635a7d5ebfbd12052bad693db0f6f0acd",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 4101564.056586091,
-      "dxf_volume_mm3": 4101564.056586091,
+      "python_volume_mm3": 3417970.047155075,
+      "dxf_volume_mm3": 3417970.047155075,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
-      "file": "plywood_18/Runner_Support_Right.dxf",
+      "file": "plywood_15/Runner_Support_Right.dxf",
       "name": "Runner Support Right",
-      "sha256": "0abadb29a86152642433f4914b6b52fa3c3b2ca5ff1ec35d55441fb62ab19cc1",
+      "sha256": "9e2d6c4e173f580516e9d789fb505b92a647e61e385523dfb8b5f1394aedcbfc",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 4101564.056586091,
-      "dxf_volume_mm3": 4101564.056586091,
+      "python_volume_mm3": 3417970.047155075,
+      "dxf_volume_mm3": 3417970.047155075,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "Pine_plank_42x42/Runner_Backing_Plank_Outer.dxf",
       "name": "Runner Backing Plank Outer",
-      "sha256": "68240e5a4f94bda4534d6233feea2c41f4066accbe8dda5b5a60817a49e745ad",
+      "sha256": "b63bb1353cfa479f8d79299749af16279c583ad6cae4644fdc5982829ac3e271",
       "extra_mm3": 746.1282552275759,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1586625.6154035355,
-      "dxf_volume_mm3": 1587371.7436587624,
+      "python_volume_mm3": 1586655.0678346632,
+      "dxf_volume_mm3": 1587401.1960898896,
       "omitted_edge_holes": 4,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
@@ -141,18 +141,18 @@
     {
       "file": "Pine_plank_42x42/Runner_Backing_Plank_Centre.dxf",
       "name": "Runner Backing Plank Centre",
-      "sha256": "50c4c956c4d21d52ad0b66d98f83850a7a4211b2bd91498d54913cbeca565b86",
+      "sha256": "7a7df65570fa0cc9eb0df1a4fab6983aed44e53e2f7d501220d8cf3b47fd50c5",
       "extra_mm3": 746.1282552275759,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1586397.359062297,
-      "dxf_volume_mm3": 1587143.487317524,
+      "python_volume_mm3": 1586456.2639245524,
+      "dxf_volume_mm3": 1587202.3921797792,
       "omitted_edge_holes": 4,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "eb5642f783ec87f32b6ef0b3518cf66a75ab017dcfe8d699dcf09e4e405b4639",
+  "model_sha256": "5192e6135b8d65d338043dd8e2006da03f24205cf8e47423cc4f953a6e7a9711",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
@@ -194,7 +194,7 @@
           -1.0,
           0.0,
           0.0,
-          983.5
+          986.5
         ],
         [
           0.0,
@@ -225,7 +225,7 @@
           0.0,
           0.0,
           1.0,
-          79.5
+          76.5
         ],
         [
           0.0,
@@ -256,7 +256,7 @@
           0.0,
           0.0,
           -1.0,
-          983.5
+          986.5
         ],
         [
           0.0,
@@ -287,7 +287,7 @@
           1.0,
           0.0,
           0.0,
-          95.5
+          92.5
         ],
         [
           0.0,
@@ -318,7 +318,7 @@
           0.0,
           0.0,
           1.0,
-          94.5
+          91.5
         ],
         [
           1.0,
@@ -350,7 +350,7 @@
           0.0,
           0.0,
           1.0,
-          94.5
+          91.5
         ],
         [
           -1.0,
@@ -382,7 +382,7 @@
           0.0,
           0.0,
           -1.0,
-          968.5
+          971.5
         ],
         [
           -1.0,
@@ -414,7 +414,7 @@
           0.0,
           0.0,
           -1.0,
-          968.5
+          971.5
         ],
         [
           1.0,
@@ -446,7 +446,7 @@
           0.0,
           0.0,
           1.0,
-          94.5
+          91.5
         ],
         [
           0.0,
@@ -478,7 +478,7 @@
           0.0,
           0.0,
           -1.0,
-          968.5
+          971.5
         ],
         [
           0.0,
@@ -510,7 +510,7 @@
           1.0,
           0.0,
           0.0,
-          128.5
+          125.5
         ],
         [
           0.0,
@@ -542,7 +542,7 @@
           -1.0,
           0.0,
           0.0,
-          934.5
+          937.5
         ],
         [
           0.0,
@@ -605,7 +605,7 @@
           -1.0,
           0.0,
           0.0,
-          2004.5
+          2007.5
         ],
         [
           0.0,
@@ -636,7 +636,7 @@
           0.0,
           0.0,
           1.0,
-          1100.5
+          1097.5
         ],
         [
           0.0,
@@ -667,7 +667,7 @@
           0.0,
           0.0,
           -1.0,
-          2004.5
+          2007.5
         ],
         [
           0.0,
@@ -698,7 +698,7 @@
           1.0,
           0.0,
           0.0,
-          1116.5
+          1113.5
         ],
         [
           0.0,
@@ -729,7 +729,7 @@
           0.0,
           0.0,
           1.0,
-          1115.5
+          1112.5
         ],
         [
           1.0,
@@ -761,7 +761,7 @@
           0.0,
           0.0,
           1.0,
-          1115.5
+          1112.5
         ],
         [
           -1.0,
@@ -793,7 +793,7 @@
           0.0,
           0.0,
           -1.0,
-          1989.5
+          1992.5
         ],
         [
           -1.0,
@@ -825,7 +825,7 @@
           0.0,
           0.0,
           -1.0,
-          1989.5
+          1992.5
         ],
         [
           1.0,
@@ -857,7 +857,7 @@
           0.0,
           0.0,
           1.0,
-          1115.5
+          1112.5
         ],
         [
           0.0,
@@ -889,7 +889,7 @@
           0.0,
           0.0,
           -1.0,
-          1989.5
+          1992.5
         ],
         [
           0.0,
@@ -921,7 +921,7 @@
           1.0,
           0.0,
           0.0,
-          1149.5
+          1146.5
         ],
         [
           0.0,
@@ -953,7 +953,7 @@
           -1.0,
           0.0,
           0.0,
-          1955.5
+          1958.5
         ],
         [
           0.0,
@@ -1006,7 +1006,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support_Left.dxf"
+      "dxf": "plywood_15/Runner_Support_Left.dxf"
     },
     {
       "id": "/3/1",
@@ -1037,7 +1037,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support_Right.dxf"
+      "dxf": "plywood_15/Runner_Support_Right.dxf"
     },
     {
       "id": "/3/2",
@@ -1068,7 +1068,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support_Left.dxf"
+      "dxf": "plywood_15/Runner_Support_Left.dxf"
     },
     {
       "id": "/3/3",
@@ -1099,7 +1099,7 @@
           1.0
         ]
       ],
-      "dxf": "plywood_18/Runner_Support_Right.dxf"
+      "dxf": "plywood_15/Runner_Support_Right.dxf"
     },
     {
       "id": "/4/0/0/0",
@@ -1109,7 +1109,7 @@
           1.0,
           0.0,
           0.0,
-          60.0
+          57.0
         ],
         [
           0.0,
@@ -1140,7 +1140,7 @@
           1.0,
           0.0,
           0.0,
-          60.0
+          57.0
         ],
         [
           0.0,
@@ -1171,7 +1171,7 @@
           1.0,
           0.0,
           0.0,
-          60.0
+          57.0
         ],
         [
           0.0,
@@ -1202,7 +1202,7 @@
           -1.0,
           0.0,
           0.0,
-          1003.0
+          1006.0
         ],
         [
           0.0,
@@ -1233,7 +1233,7 @@
           -1.0,
           0.0,
           0.0,
-          1003.0
+          1006.0
         ],
         [
           0.0,
@@ -1264,7 +1264,7 @@
           -1.0,
           0.0,
           0.0,
-          1003.0
+          1006.0
         ],
         [
           0.0,
@@ -1295,7 +1295,7 @@
           1.0,
           0.0,
           0.0,
-          1081.0
+          1078.0
         ],
         [
           0.0,
@@ -1326,7 +1326,7 @@
           1.0,
           0.0,
           0.0,
-          1081.0
+          1078.0
         ],
         [
           0.0,
@@ -1357,7 +1357,7 @@
           1.0,
           0.0,
           0.0,
-          1081.0
+          1078.0
         ],
         [
           0.0,
@@ -1388,7 +1388,7 @@
           -1.0,
           0.0,
           0.0,
-          2024.0
+          2027.0
         ],
         [
           0.0,
@@ -1419,7 +1419,7 @@
           -1.0,
           0.0,
           0.0,
-          2024.0
+          2027.0
         ],
         [
           0.0,
@@ -1450,7 +1450,7 @@
           -1.0,
           0.0,
           0.0,
-          2024.0
+          2027.0
         ],
         [
           0.0,

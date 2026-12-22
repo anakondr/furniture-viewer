@@ -84,6 +84,7 @@ function template() {
       <div><h2 id="measure-title" tabindex="-1">Frame measurements</h2>
         <p id="measure-lead"></p></div>
       <div class="measure-actions">
+        <button type="button" id="measure-draft" hidden>Restore saved draft</button>
         <button type="button" id="measure-import"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13v4h14v-4M10 13V2m-5 5 5-5 5 5"/></svg>Import CSV</button>
         <input type="file" accept=".csv,text/csv" id="measure-file" hidden>
         <button type="button" id="measure-fill">Fill blanks with defaults</button>
@@ -132,11 +133,16 @@ export function mountMeasurements(root, reference, projectId) {
   const form=$('#measure-form'), error=$('#measure-error');
   const input=key=>form.elements.namedItem(key);
   const estimates=new Set();
+  const restoreDraft=$('#measure-draft');
   let preview;
   const values=()=>Object.fromEntries(dimensions.map(({key})=>[key,input(key).value]));
   function save() {
+    // Previewing the unchanged model must not discard a recoverable draft.
+    if (!restoreDraft.hidden && !estimates.size &&
+        dimensions.every(({key})=>input(key).value===input(key).defaultValue)) return;
     try {
       localStorage.setItem(storageKey,JSON.stringify({raw:values(),estimates:[...estimates],preview:form.hidden}));
+      restoreDraft.hidden=true;
     } catch { $('#measure-storage').hidden=false; }
   }
   function update() {
@@ -170,7 +176,7 @@ export function mountMeasurements(root, reference, projectId) {
     $('#measure-lead').textContent=show
       ? (estimates.size ? `${estimates.size} of ${dimensions.length} values are model estimates. Check them before cutting.`
                        : 'Drawn to your measurements. Select any value to edit it.')
-      : 'Defaults match the measured bed. Measure from the drawer side. Edits stay in this browser.';
+      : 'Start with the current design. Measure from the drawer side. Edits stay in this browser.';
     clearError();
     root.scrollTop=0;
   }
@@ -280,14 +286,21 @@ export function mountMeasurements(root, reference, projectId) {
     } catch (e) { showError('Could not import CSV. '+e.message); }
   };
   mode(false);
-  // Start with the published survey. A saved draft, even a deliberately
-  // cleared form, takes precedence over these defaults.
-  populate(defaults,new Set());
+  // The current design is the initial value, even after an older survey
+  // or a cleared form was saved on this device.
+  for (const {key} of dimensions) input(key).defaultValue=defaults[key];
   try {
     const stored=JSON.parse(localStorage.getItem(storageKey)||'null');
-    if (stored?.raw && Array.isArray(stored.estimates)) {
-      populate(stored.raw,new Set(stored.estimates));
-      if (stored.preview && !issue(values())) result();
+    if (stored?.raw && Array.isArray(stored.estimates) &&
+        dimensions.some(field=>valid(field,stored.raw[field.key])) &&
+        (stored.estimates.length || dimensions.some(({key})=>String(defaults[key])!==stored.raw[key]))) {
+      restoreDraft.hidden=false;
+      restoreDraft.onclick=()=>{
+        mode(false);
+        populate(stored.raw,new Set(stored.estimates));
+        restoreDraft.hidden=true;
+        if (stored.preview && !issue(values())) result();
+      };
     }
   } catch { $('#measure-storage').hidden=false; }
   update();

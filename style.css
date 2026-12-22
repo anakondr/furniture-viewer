@@ -231,3 +231,32 @@ nav button:hover{color:#153831}
  #materials td a+small:not(:empty){margin-left:9px}
  .material-editor{display:inline-flex;width:105px}
 }
+
+/* Sheet lists share the original CSV downloads with Cutting plans. */
+#file-list h2{font-size:14px;margin:18px 0 8px}
+#file-list h2:first-child{margin-top:0}
+.cut-list-file{display:flex;align-items:stretch;gap:5px;margin-bottom:6px}
+#file-list .cut-list-file button{margin:0;min-width:0;font-size:13px;font-weight:600;padding:9px 10px}
+.cut-list-file small{display:block;color:#526c63;font-size:12px;font-weight:400;margin-top:3px}
+.cut-list-file a{display:flex;align-items:center;padding:0 10px;border:1px solid #b6c7c2;border-radius:5px;color:#17644e;font-size:12px;font-weight:600;text-decoration:none}
+.cut-list-file a:hover{background:#e6eee9}
+.cut-list-preview{height:100%;display:flex;flex-direction:column;gap:5px}
+.cut-list-preview h2{font-size:20px;letter-spacing:-.35px;margin:0}
+.cut-list-preview p{margin:0 0 9px;font-size:13px}
+.cut-list-scroll{min-height:0;overflow:auto;border-bottom:1px solid #d9dfda}
+.cut-list-scroll table{border-collapse:separate;border-spacing:0;width:100%;margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+.cut-list-scroll td,.cut-list-scroll th{padding:10px 12px;border:0;border-bottom:1px solid #d9dfda}
+.cut-list-scroll th{position:sticky;top:0;font-weight:600;background:#e7eee9;white-space:nowrap}
+.cut-list-scroll tr:last-child td{border-bottom:0}
+.cut-list-scroll tr:nth-child(odd) td{background:#f8faf8}
+.cut-list-scroll tr:hover td{background:#eef5f0}
+.cut-list-scroll :is(th,td):nth-child(n+2):nth-child(-n+4){text-align:right}
+.cut-list-scroll td:first-child{min-width:165px}
+@media(max-width:700px){
+ #document:has(.cut-list-preview){padding:12px}
+ #files-panel:has(.cut-list-file) label{margin:0 0 6px}
+ #files-panel:has(.cut-list-file) #file-count{margin:4px 0}
+ .cut-list-preview h2{font-size:17px}
+ .cut-list-scroll td,.cut-list-scroll th{font-size:12px;padding:8px}
+ .cut-list-scroll td:first-child{min-width:135px}
+}

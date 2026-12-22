@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {ScrewOverlay} from './joinery.js?v=toggles-174';
+import {ScrewOverlay} from './joinery.js?v=supports-192';
 import {renderMaterials} from './materials.js?v=support-178';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent=message; $('status').classList.remove('error'); };
@@ -323,7 +323,14 @@ function navigationUrl(state){const hash=new URLSearchParams({tab:state.tab});if
 function rememberNavigation(){const state=navigationState();history.replaceState(state,'',navigationUrl(state));}
 function pushNavigation(state){rememberNavigation();history.pushState(state,'',navigationUrl(state));}
 function navigationFromUrl(){const hash=new URLSearchParams(location.hash.slice(1));return {tab:hash.get('tab')||'assembly',part:hash.get('part'),file:hash.get('file')};}
-function navigateTab(next){if(!manifest||next===tab)return;++fileRequest;pushNavigation({...navigationState(),tab:next});showTab(next);syncPartSelection();}
+function navigateTab(next){
+ if(!manifest||next===tab)return;
+ if(next==='files'&&!selectedFile&&cuttingLists.size){
+  openFile(cuttingLists.keys().next().value);
+  return;
+ }
+ ++fileRequest;pushNavigation({...navigationState(),tab:next});showTab(next);syncPartSelection();
+}
 async function restoreNavigation(state){
  if(!manifest)return;++fileRequest;
  state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','materials','parts','files','comparison'].includes(state.tab)
@@ -331,7 +338,11 @@ async function restoreNavigation(state){
  if(next==='plans'&&tab==='parts'&&selectedPart){state={...state,part:selectedPart};history.replaceState(state,'',navigationUrl(state));}
  $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=manifest.parts.some(p=>p.downloads.dxf==='exports/cnc/'+state.part)?state.part:null;
  if(next==='parts'&&selectedPart){openPlanPart(selectedPart,false,true);}
- else if(next==='files'&&state.file){const file=manifest.files.find(f=>f.url===state.file);if(file)await openFile(file,false);else showTab('files');}
+ else if(next==='files'){
+  const file=manifest.files.find(f=>f.url===state.file) || (!state.file&&cuttingLists.keys().next().value);
+  if(file)await openFile(file,false);
+  else{selectedFile=null;files();showTab('files');}
+ }
  else{partsList();files();showTab(next);}
  syncPartSelection();
  if(state.scroll)requestAnimationFrame(()=>{for(const [id,pos] of Object.entries(state.scroll)){if(navigationScrollIds.includes(id))$(id).scrollTo(pos[0],pos[1]);}});
@@ -459,8 +470,94 @@ function partsList(){
  if(!parts.length){const cell=body.insertRow().insertCell();cell.colSpan=10+diameters.length;cell.textContent='No parts match your search.';}
  $('parts-table-wrap').replaceChildren(table);syncPartSelection();
 }
-function files(){const filter=$('filter').value.toLowerCase();const list=manifest.files.filter(f=>f.name.toLowerCase().includes(filter));$('file-count').textContent=`${list.length} exported files`;$('file-list').replaceChildren();for(const f of list){const button=document.createElement('button');button.textContent=f.name;button.classList.toggle('selected',selectedFile===f);button.onclick=()=>openFile(f);$('file-list').append(button);}}
-async function openFile(f,recordHistory=true){if(recordHistory)pushNavigation({...navigationState(),tab:'files',file:f.url});const request=++fileRequest;status(`Loading ${f.name}…`);try{const payload=await data(f.preview);let object;if(['stp','step','stl'].includes(f.kind))object=await mesh(f.preview);if(request!==fileRequest){object?.traverse(o=>o.material?.dispose());return;}selectedFile=f;clear(fileGroup);if(object){fileGroup.add(object);fileOpacity();}else if(f.kind==='dxf')setupDxf(payload);else $('document').replaceChildren(table(payload));$('download').href=assetUrl(f.url);$('download').download=f.name.split('/').pop();$('file-alpha').parentElement.hidden=!object;files();showTab('files');status(f.name);}catch(e){fail(e);}}
+const cuttingLists=new Map();
+function indexCuttingLists(){
+ for(const [material,url] of Object.entries(project.sheetCuttingLists||{})){
+  const file=manifest.files.find(f=>f.url===url&&f.kind==='csv');
+  if(!file)continue;
+  const sheets=manifest.sheetLayouts.filter(s=>s.material===material);
+  const stock=manifest.materials.items.find(item=>item.id.startsWith('sheet:'+material+':'));
+  const label=stock?.name||material;
+  const pieces=sheets.reduce((n,s)=>n+s.placements.length,0);
+  const summary=`${pieces} ${pieces===1?'piece':'pieces'} · ${sheets.length} ${sheets.length===1?'sheet':'sheets'}`;
+  cuttingLists.set(file,{material,label,summary});
+ }
+}
+function files(){
+ const filter=$('filter').value.trim().toLowerCase();
+ const visible=manifest.files.filter(f=>{
+  const info=cuttingLists.get(f);
+  return (info?'Sheet cutting list '+info.label+' '+info.material+' '+f.name:f.name).toLowerCase().includes(filter);
+ });
+ $('file-count').textContent=`${visible.length} exported ${visible.length===1?'file':'files'}`;
+ const list=$('file-list');
+ list.replaceChildren();
+ const lists=visible.filter(f=>cuttingLists.has(f)),other=visible.filter(f=>!cuttingLists.has(f));
+ function heading(text){
+  const h=document.createElement('h2');h.textContent=text;list.append(h);
+ }
+ function fileButton(f){
+  const button=document.createElement('button');
+  button.textContent=f.name;
+  button.classList.toggle('selected',selectedFile===f);
+  if(selectedFile===f)button.setAttribute('aria-current','true');
+  button.onclick=()=>openFile(f);
+  return button;
+ }
+ if(lists.length)heading('Sheet cutting lists');
+ for(const f of lists){
+  const {label,summary}=cuttingLists.get(f);
+  const row=document.createElement('div');row.className='cut-list-file';
+  const button=fileButton(f),meta=document.createElement('small');
+  button.textContent=label;
+  meta.textContent=summary;button.append(meta);button.title=f.name;
+  button.setAttribute('aria-label','Preview cutting list for '+label);
+  const link=document.createElement('a');
+  link.href=assetUrl(f.url);link.download=f.name;link.textContent='CSV';
+  link.title='Download '+f.name;link.setAttribute('aria-label','Download '+f.name);
+  row.append(button,link);list.append(row);
+ }
+ if(other.length&&lists.length)heading('Other exports');
+ for(const f of other)list.append(fileButton(f));
+}
+function cuttingListPreview(info,rows){
+ const wrap=document.createElement('section');
+ wrap.className='cut-list-preview';
+ const title=document.createElement('h2'),summary=document.createElement('p');
+ title.textContent=info.label;
+ summary.textContent='Cutting list · '+info.summary;
+ const values=rows.slice(1).map(([length,width,qty,name,banding,finish,rotate])=>{
+  const edges=banding.split(',').map((v,i)=>v&&['L1','L2','W1','W2'][i]+' '+v).filter(Boolean);
+  return [name,length,width,qty,edges.join(', ')||'—',finish||'—',rotate==='Y'?'Yes':'No'];
+ });
+ const grid=table([['Part','Length (mm)','Width (mm)','Qty','Banding','Finish','Can rotate'],...values]);
+ grid.setAttribute('aria-label','Cutting list for '+info.label);
+ const scroll=document.createElement('div');scroll.className='cut-list-scroll';scroll.append(grid);
+ wrap.append(title,summary,scroll);
+ return wrap;
+}
+async function openFile(f,recordHistory=true){
+ if(recordHistory)pushNavigation({...navigationState(),tab:'files',file:f.url});
+ const request=++fileRequest;status(`Loading ${f.name}…`);
+ try{
+  const payload=await data(f.preview);
+  let object;
+  if(['stp','step','stl'].includes(f.kind))object=await mesh(f.preview);
+  if(request!==fileRequest){object?.traverse(o=>o.material?.dispose());return;}
+  selectedFile=f;clear(fileGroup);
+  const info=cuttingLists.get(f);
+  if(object){fileGroup.add(object);fileOpacity();}
+  else if(f.kind==='dxf')setupDxf(payload);
+  else{
+   $('document').replaceChildren(info?cuttingListPreview(info,payload):table(payload));
+   $('document').scrollTo(0,0);
+  }
+  $('download').href=assetUrl(f.url);$('download').download=f.name.split('/').pop();
+  $('download').textContent=info?'Download CSV':'Download original';
+  $('file-alpha').parentElement.hidden=!object;
+  files();showTab('files');status(f.name);
+ }catch(e){fail(e);}
+}
 function fileOpacity(){fileGroup.traverse(o=>{if(o.material){opacity(o.material,+$('file-alpha').value);}});}
 // DXF layers share one viewBox; wheel zoom preserves the world point under the pointer.
 let dxf=null, svg=null, full=null, view=null, drag=null;
@@ -521,7 +618,7 @@ export async function startViewer(selectedProject) {
   button.textContent='Frame measurements';
   button.onclick=()=>navigateTab('measurements');
   $('scene-tabs').after(button);
-  const {mountMeasurements}=await import('./measurements.js?v=frame-190');
+  const {mountMeasurements}=await import('./measurements.js?v=supports-192');
   mountMeasurements($('measurements'),manifest.reference,project.id);
  }
  // A saved close-up of the upright box cannot frame the installed scene.
@@ -538,6 +635,7 @@ export async function startViewer(selectedProject) {
  $('build-info').textContent=project.name+' · Published '+new Date(manifest.built).toLocaleString()+' · design '+manifest.modelSha256.slice(0,12);
  manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
  renderMaterials($('materials'),manifest.materials,project.id);
+ indexCuttingLists();
  partsList();
  files();
  // Loading cutting lists and the report must not block the selected view.

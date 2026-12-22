@@ -53,10 +53,10 @@ rail in the middle bay is at 925 mm. Check the room, installation clearance,
 wall restraints and rail fittings before cutting. Mark socket and wall
 fixings to match the selected hardware.
 
-Under-bed Drawers contains two 959 × 600 × 216 mm drawers with 904 mm wide
+Under-bed Drawers contains two 959 × 600 × 216 mm drawers with 910 mm wide
 bodies. The position sliders show 550 mm travel on two pairs of Eurofit
 DS53055 side runners. The manufacturing list includes ten 15 mm plywood
-drawer panels, sixteen 34 × 34 mm cleats, four 966 × 236 × 18 mm plywood
+drawer panels, sixteen 34 × 34 mm cleats, four 966 × 236 × 15 mm plywood
 supports and three 900 × 42 × 42 mm pine backing planks. The existing
 bunk bed and bought-in runners are excluded from cutting. The two measured
 979 mm openings flank a 42 mm post aligned with the rear centre post.
@@ -66,8 +66,9 @@ The Joinery view shows 156 screws in total.
 
 In Frame measurements, record the nine dimensions needed for drawer fit
 and runner mounting. Follow the drawings from the drawer side, in millimetres.
-A fresh form starts with the measured bed dimensions. Fill blanks with
-defaults preserves your other entries. Restore defaults resets all nine
+The form opens with the current model measurements. Select Restore saved
+draft to resume previous entries. Fill blanks with defaults preserves
+your other entries. Restore defaults resets all nine
 fields in a completed draft after confirmation.
 Preview & save CSV shows the lower frame and saves the nine entries to
 your device. Import CSV also accepts files from the earlier full-bed form.
@@ -86,14 +87,14 @@ Mark four A and four B uprights before drilling.
 All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
 See each DXF for B and the separate edge diagram for L1.
 
-Run the 570 mm side cleats from back to front. Butt the 806 mm front
+Run the 570 mm side cleats from back to front. Butt the 812 mm front
 and rear cleats between them to support all four corners. Drill the
 horizontal fixing row 17 mm above the lower edges of the walls.
 B faces the wall and L1 faces up towards the bottom panel.
 Measure the following centres in mm from either end.
   570 mm    B   120, 230, 340, 450          L1   65, 175, 285, 395, 505
-  806 mm    B   133, 313, 493, 673
-            L1  43, 223, 403, 583, 763
+  812 mm    B   136, 316, 496, 676
+            L1  46, 226, 406, 586, 766
 
 On each upright, B meets the side and L1 meets the front or back.
 Stand all four uprights in each drawer directly on its bottom panel.
@@ -121,8 +122,9 @@ the 42 mm timber in Materials to complete the estimate. Cut two outer backing
 planks and one shared centre plank. Keep W2 at the front. Face A on each
 outer plank faces the plywood. Drill the shared plank from both A and B.
 Mark three Ø2.5 mm runner pilots on each required face, 21 mm from the long
-edge and 24, 280 and 440 mm from W2. Drill 15.5 mm deep, leaving
-11 mm between the opposing pilots. Click a plank for its W1/W2 diagram.
+edge and 24, 280 and 440 mm from W2. Drill 13.5 mm deep for the 4 × 30 mm
+pan-head screws, leaving 15 mm between opposing pilots. Click a plank
+for its W1/W2 diagram.
 Download screws.csv for quantities and post-drilling.csv for the 12
 through-holes in the posts. Each pair is centred 21 mm from the post edge,
 at 131.5 and 152.5 mm above the floor. The 16 support-to-post screw positions
@@ -138,6 +140,9 @@ This repository contains the interactive viewer and generated design assets.
 The Python CAD source and development history are maintained separately.
 No server is required: controls, geometry switching and previews run in the browser.
 Downloads are the original generated STEP, STL, DXF and cutting-list files.
+In Exported files, select a material under Sheet cutting lists to preview
+all its parts across all sheets. Select CSV beside the material to download
+the list.
 Comparison findings describe differences in the DXF reconstruction, including
 edge drilling that is not represented in the DXF machining layers.
 
