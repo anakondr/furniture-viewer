@@ -52,42 +52,33 @@ your device. Import CSV also accepts files from the earlier full-bed form.
 Drafts stay in the current browser. Measurements do not change the drawers
 or published cutting plans.
 
-The left drawer uses the Supported parts. Its bottom rests on four cleats
-flush with the lower edges of the walls. Fit the bottom B up and screw
-down from inside. The right drawer uses the Suspended parts. Fit its bottom
-flush with the lower edges of the walls, with the four cleats on top.
-Fit B down and screw up from below. The inside heights are 187 mm left and
-221 mm right. Both clear the floor rail by 10 mm in the unloaded model.
+Build both drawers with the Supported parts. Each bottom rests on four
+cleats flush with the lower edges of the walls. Fit face B up and screw
+down from inside. Each drawer has 187 mm of clear height above the bottom
+and clears the floor rail by 10 mm in the unloaded model.
 
 No router is required. Cut the finger pulls with a drill and jigsaw.
-From four 2400 mm lengths of 34 × 34 mm whitewood, cut four uprights at
-181 mm, four at 215 mm and two of each horizontal length listed below.
-Mark two A and two B uprights of each length before drilling.
+From four 2400 mm lengths of 34 × 34 mm whitewood, cut eight uprights at
+181 mm and four of each horizontal length listed below.
+Mark four A and four B uprights before drilling.
 All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
 See each DXF for B and the separate edge diagram for L1.
 
-On the left, the 770 mm side cleats run from back to front. Butt the
-805 mm front and rear cleats between them to support all four corners.
-On the right, centre each 700 mm side cleat and 803 mm front and rear
-cleat between the uprights with 1 mm clearance at both ends.
-Set their lower edges 15 mm above the lower edges of the walls.
-Drill the horizontal fixing row 32 mm above the lower edges of the walls.
-B faces the wall and L1 faces the bottom panel.
+Run the 770 mm side cleats from back to front. Butt the 805 mm front
+and rear cleats between them to support all four corners. Drill the
+horizontal fixing row 17 mm above the lower edges of the walls.
+B faces the wall and L1 faces up towards the bottom panel.
 Measure the following centres in mm from either end.
   770 mm    B   145, 305, 465, 625          L1   65, 225, 385, 545, 705
   805 mm    B   132.5, 312.5, 492.5, 672.5
             L1  42.5, 222.5, 402.5, 582.5, 762.5
-  700 mm    B   110, 270, 430, 590          L1   30, 190, 350, 510, 670
-  803 mm    B   131.5, 311.5, 491.5, 671.5
-            L1  41.5, 221.5, 401.5, 581.5, 761.5
 
 On each upright, B meets the side and L1 meets the front or back.
 Stand all four uprights in each drawer directly on its bottom panel.
 Put the A pieces at front right and rear left with W2 down. Put the B
 pieces at front left and rear right with W1 down. From the installed
 lower end, measure the following centres in mm.
-  Left     181 mm    B   81, 156    L1   30, 126
-  Right    215 mm    B   30, 190    L1   60, 160
+  Both drawers    181 mm    B   81, 156    L1   30, 126
 
 Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
 on A of the front and back and B of the sides and bottom. Leave runner

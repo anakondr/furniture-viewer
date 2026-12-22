@@ -355,6 +355,7 @@ function openPlanPart(path,recordHistory=true,preserveFilter=false){
 }
 function plankPlan(plan){
  const card=document.createElement('article');card.className='plank-plan';
+ const cuts=plan.boards.flatMap(board=>board.cuts);
  const toolbar=document.createElement('div');toolbar.className='plan-toolbar';
  const title=document.createElement('strong'),description=document.createElement('span');
  title.textContent=plan.material.replace(/(\d)x(\d)/,'$1 × $2')+' mm';
@@ -386,8 +387,8 @@ function plankPlan(plan){
    node.title=name+' · '+length+' mm';
    if(compact){
     node.setAttribute('aria-label',node.title);
-    // Equal-length pieces can have different drilling patterns.
-    if(board.cuts.some(c=>c.length===length&&c.name!==name)&&node.tagName==='BUTTON'){
+    // Equal-length pieces can have different drilling patterns across boards.
+    if(node.tagName==='BUTTON'&&cuts.some(c=>c.length===length&&c.name!==name)){
      const hand=document.createElement('span');hand.textContent=name.split(' ').at(-1);node.append(hand);
     }
    }

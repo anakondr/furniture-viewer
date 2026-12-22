@@ -164,7 +164,7 @@
           "label": 3
         },
         {
-          "part": "plywood_15/Drawer_Suspended_Front.dxf",
+          "part": "plywood_15/Drawer_Supported_Front.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -259,7 +259,7 @@
           "label": 1
         },
         {
-          "part": "plywood_15/Drawer_Suspended_Back.dxf",
+          "part": "plywood_15/Drawer_Supported_Back.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -349,7 +349,7 @@
           "label": 3
         },
         {
-          "part": "plywood_15/Drawer_Supported_Side_Right.dxf",
+          "part": "plywood_15/Drawer_Supported_Side_Left.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -396,7 +396,7 @@
           "label": 4
         },
         {
-          "part": "plywood_15/Drawer_Suspended_Side_Left.dxf",
+          "part": "plywood_15/Drawer_Supported_Side_Right.dxf",
           "rotated": false,
           "matrix": [
             1.0,
@@ -443,7 +443,7 @@
           "label": 5
         },
         {
-          "part": "plywood_15/Drawer_Suspended_Side_Right.dxf",
+          "part": "plywood_15/Drawer_Supported_Side_Right.dxf",
           "rotated": false,
           "matrix": [
             1.0,

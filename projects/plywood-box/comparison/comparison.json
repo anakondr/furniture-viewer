@@ -4,7 +4,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Front.dxf",
       "name": "Drawer Supported Front",
-      "sha256": "3d44a39ee16a3698d443041e920d7860d2581a125a6c3192891e1c5b2fd894e5",
+      "sha256": "c6dc3a61ae71ccaa3bbcc49d3d6c0f3f367f308f65b7b0cfc4d1828fed73331b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3331507.766673158,
@@ -15,7 +15,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Back.dxf",
       "name": "Drawer Supported Back",
-      "sha256": "af78f7629c7e7c018ffceb5c23e52fefdc7e449ab6bbdc56b2598a9b6a883062",
+      "sha256": "25b978b34f8d82c83baaa6548a180e0e669ce84939cacb0ef34eb0c94b08ae5e",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3194711.4824629426,
@@ -26,7 +26,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Side_Left.dxf",
       "name": "Drawer Supported Side Left",
-      "sha256": "e0be7d0e1cea40bb76f6c4c73828e2e222d8bb7083315725f5bd3dfe174ba272",
+      "sha256": "08fe004ee67b55f26db682fdaa3861e0248da9ce806ee3cd149871a25227d7e4",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2723685.3154450497,
@@ -37,7 +37,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Side_Right.dxf",
       "name": "Drawer Supported Side Right",
-      "sha256": "377d460fb6bde97aabffd434c4a8c1abd492bccb1253c096599199965a381835",
+      "sha256": "9e1c63037ef9fecde1ea963d2a1d137b7e8adfe31944c2861e759e1fa081559f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 2723685.3154450497,
@@ -48,7 +48,7 @@
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "7cb4fb03e23ecdd06f5f7b3b5fc15f855d8fcd94d0fa143169a0752b1ba51e27",
+      "sha256": "6a7fc383b8cd7b73284e15d1c38d010341ffa345115116867de337b90f754f62",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 10029148.706157357,
@@ -59,7 +59,7 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_A.dxf",
       "name": "Drawer Supported Corner Cleat A",
-      "sha256": "2258432d2e156c7f003e237e16fc3145d1dfcc8df629732e7817c4bc3d368629",
+      "sha256": "361ef634d92a518c1ae4b3ad610e340ea21deeb7ae6dee253c86933c89cd1505",
       "extra_mm3": 245.4369260617025,
       "missing_mm3": 0.0,
       "python_volume_mm3": 208745.12614787658,
@@ -71,7 +71,7 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf",
       "name": "Drawer Supported Corner Cleat B",
-      "sha256": "7b0a512a01826b5aa9ae4e91cf6dc6886d699ec6801edfef1cde723e3050ab2e",
+      "sha256": "e87e453bcd7bccec2641bd2a0dfc253ecfb8f31fe3cb3c7a935b5587a4728ebb",
       "extra_mm3": 245.436926061703,
       "missing_mm3": 0.0,
       "python_volume_mm3": 208745.1261478766,
@@ -83,7 +83,7 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Bottom_Cleat.dxf",
       "name": "Drawer Supported Bottom Cleat",
-      "sha256": "b579142791652659b0a4ccab64d46844cbb22b43374b6b82f734b2216a59598b",
+      "sha256": "d5fbcaef9e7391f85d691f00368c037f2f8a21d00fd1789b18ea8791ba93cdf4",
       "extra_mm3": 613.5923151542565,
       "missing_mm3": 0.0,
       "python_volume_mm3": 889015.5338327222,
@@ -95,7 +95,7 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Bottom_End_Cleat.dxf",
       "name": "Drawer Supported Bottom End Cleat",
-      "sha256": "d106600195ab1544f62a0805c16795be56e378cdfd585e360f288908d9a14c9e",
+      "sha256": "42571c1761c215abb107a6192997bf25128f7eef89c2d86810311ed450ae1845",
       "extra_mm3": 613.5923151542578,
       "missing_mm3": 0.0,
       "python_volume_mm3": 929475.5338327222,
@@ -105,101 +105,9 @@
       "matches_after_omitted_edge_drilling": true
     },
     {
-      "file": "plywood_15/Drawer_Suspended_Front.dxf",
-      "name": "Drawer Suspended Front",
-      "sha256": "b605b5a5e713efb5a9530446af1c3c7dcb26db44d6cd330856329959c7634d7e",
-      "extra_mm3": 0.0,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 3331507.766673158,
-      "dxf_volume_mm3": 3331507.7666731584,
-      "omitted_edge_holes": 0,
-      "matches": true
-    },
-    {
-      "file": "plywood_15/Drawer_Suspended_Back.dxf",
-      "name": "Drawer Suspended Back",
-      "sha256": "3271859ed11a877474347cff34cbb5e1c00226b54745442dcaf0bd03f6f7e72d",
-      "extra_mm3": 0.0,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 3194711.4824629426,
-      "dxf_volume_mm3": 3194711.4824629426,
-      "omitted_edge_holes": 0,
-      "matches": true
-    },
-    {
-      "file": "plywood_15/Drawer_Suspended_Side_Left.dxf",
-      "name": "Drawer Suspended Side Left",
-      "sha256": "d200586ae742ba5d97d8e2be331f55eeb28d1908855b84ac5ff6e1ad7e4c44e6",
-      "extra_mm3": 0.0,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 2723685.3154450497,
-      "dxf_volume_mm3": 2723685.3154450497,
-      "omitted_edge_holes": 0,
-      "matches": true
-    },
-    {
-      "file": "plywood_15/Drawer_Suspended_Side_Right.dxf",
-      "name": "Drawer Suspended Side Right",
-      "sha256": "22b71135efadde5337ab9afdb9119e200a5932febeac2afd3a209d56900d78d1",
-      "extra_mm3": 0.0,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 2723685.3154450497,
-      "dxf_volume_mm3": 2723685.3154450497,
-      "omitted_edge_holes": 0,
-      "matches": true
-    },
-    {
-      "file": "Whitewood_plank_34x34/Drawer_Suspended_Corner_Cleat_A.dxf",
-      "name": "Drawer Suspended Corner Cleat A",
-      "sha256": "a2da745b1f534b40b6fadd79679bb78ceb0b24c3ac36b96ec74632413e99f143",
-      "extra_mm3": 245.43692606170282,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 248049.1261478766,
-      "dxf_volume_mm3": 248294.56307393833,
-      "omitted_edge_holes": 2,
-      "matches": false,
-      "matches_after_omitted_edge_drilling": true
-    },
-    {
-      "file": "Whitewood_plank_34x34/Drawer_Suspended_Corner_Cleat_B.dxf",
-      "name": "Drawer Suspended Corner Cleat B",
-      "sha256": "693f047229e5117a79139ed00fa2c40b646e8299e90f6b00de37fb25b792acd2",
-      "extra_mm3": 245.43692606170282,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 248049.1261478766,
-      "dxf_volume_mm3": 248294.56307393833,
-      "omitted_edge_holes": 2,
-      "matches": false,
-      "matches_after_omitted_edge_drilling": true
-    },
-    {
-      "file": "Whitewood_plank_34x34/Drawer_Bottom_Cleat.dxf",
-      "name": "Drawer Bottom Cleat",
-      "sha256": "0315af5f478420daf8ff9fc6472879537f820d3a6fbc5050de70bea9a78b6bcc",
-      "extra_mm3": 613.5923151542553,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 808095.5338327221,
-      "dxf_volume_mm3": 808709.1261478765,
-      "omitted_edge_holes": 5,
-      "matches": false,
-      "matches_after_omitted_edge_drilling": true
-    },
-    {
-      "file": "Whitewood_plank_34x34/Drawer_Bottom_End_Cleat.dxf",
-      "name": "Drawer Bottom End Cleat",
-      "sha256": "7fc7d334c24f235eed6b0c5a0646c3012906a521484114f2d82bc50f85600fff",
-      "extra_mm3": 613.5923151542578,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 927163.5338327221,
-      "dxf_volume_mm3": 927777.1261478765,
-      "omitted_edge_holes": 5,
-      "matches": false,
-      "matches_after_omitted_edge_drilling": true
-    },
-    {
       "file": "plywood_18/Runner_Support_Left.dxf",
       "name": "Runner Support Left",
-      "sha256": "65133b0c8488f67847626077638a897c7ab41082fb0a57a541787ede2a36ecaa",
+      "sha256": "ed4eee752d66b05cf697dcea4350a26a625aaa2cc7ecfa3ce858e0e2467536bd",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4467183.501324979,
@@ -210,7 +118,7 @@
     {
       "file": "plywood_18/Runner_Support_Right.dxf",
       "name": "Runner Support Right",
-      "sha256": "7dad92a50d035d299e6a0293045f2a82723cde020aa92656846470c2a810bf0a",
+      "sha256": "ee36c77dd82f636eeb01c3c8cb9f21a91f87fbf612f04c7c8c583d731e73334a",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 4467183.501324979,
@@ -221,7 +129,7 @@
     {
       "file": "Pine_plank_44x44/Runner_Backing_Plank_Outer.dxf",
       "name": "Runner Backing Plank Outer",
-      "sha256": "6c793522fc1fc84cd52a82b902934055a5f5215f71b99aad18b487d800d98107",
+      "sha256": "3c00014d058883047a7c92790a5a5a07fc8ee423643f7cabeead8f06d72f7852",
       "extra_mm3": 706.8583470577036,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1741312.7144175456,
@@ -233,7 +141,7 @@
     {
       "file": "Pine_plank_44x44/Runner_Backing_Plank_Centre.dxf",
       "name": "Runner Backing Plank Centre",
-      "sha256": "2ebe094ff740e6780a694ec08233a9fa041121ecc675729ee90f0b0ddc637d44",
+      "sha256": "6928d4bf1699a367413daa3ac6a16e0566aaa0c554421a097aa7aa22301486fe",
       "extra_mm3": 706.8583470577036,
       "missing_mm3": 0.0,
       "python_volume_mm3": 1740932.2871821497,
@@ -244,7 +152,7 @@
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "91c8aec3be4d7728a08c30fe0bfed947bfdc0b0f76645fcb0af4e424ec174860",
+  "model_sha256": "3fc7be882473216fbc92babf04ba2a1bf28605266f432f0bc1ab94ed2a6a2e03",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
@@ -660,7 +568,7 @@
     },
     {
       "id": "/1/0",
-      "name": "Drawer Suspended Front",
+      "name": "Drawer Supported Front",
       "matrix": [
         [
           1.0,
@@ -687,11 +595,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Suspended_Front.dxf"
+      "dxf": "plywood_15/Drawer_Supported_Front.dxf"
     },
     {
       "id": "/1/1",
-      "name": "Drawer Suspended Back",
+      "name": "Drawer Supported Back",
       "matrix": [
         [
           -1.0,
@@ -718,11 +626,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Suspended_Back.dxf"
+      "dxf": "plywood_15/Drawer_Supported_Back.dxf"
     },
     {
       "id": "/1/2",
-      "name": "Drawer Suspended Side Left",
+      "name": "Drawer Supported Side Left",
       "matrix": [
         [
           0.0,
@@ -749,11 +657,11 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Suspended_Side_Left.dxf"
+      "dxf": "plywood_15/Drawer_Supported_Side_Left.dxf"
     },
     {
       "id": "/1/3",
-      "name": "Drawer Suspended Side Right",
+      "name": "Drawer Supported Side Right",
       "matrix": [
         [
           0.0,
@@ -780,23 +688,23 @@
           1.0
         ]
       ],
-      "dxf": "plywood_15/Drawer_Suspended_Side_Right.dxf"
+      "dxf": "plywood_15/Drawer_Supported_Side_Right.dxf"
     },
     {
       "id": "/1/4",
       "name": "Drawer Bottom",
       "matrix": [
         [
-          -1.0,
+          1.0,
           0.0,
           0.0,
-          1990.5
+          1119.5
         ],
         [
           0.0,
           0.0,
-          1.0,
-          54.0
+          -1.0,
+          103.0
         ],
         [
           0.0,
@@ -815,7 +723,7 @@
     },
     {
       "id": "/1/5",
-      "name": "Drawer Suspended Corner Cleat A",
+      "name": "Drawer Supported Corner Cleat A",
       "matrix": [
         [
           0.0,
@@ -827,7 +735,7 @@
           1.0,
           0.0,
           0.0,
-          69.0
+          103.0
         ],
         [
           0.0,
@@ -842,12 +750,12 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Suspended_Corner_Cleat_A.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_A.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/6",
-      "name": "Drawer Suspended Corner Cleat B",
+      "name": "Drawer Supported Corner Cleat B",
       "matrix": [
         [
           0.0,
@@ -874,12 +782,12 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Suspended_Corner_Cleat_B.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/7",
-      "name": "Drawer Suspended Corner Cleat B",
+      "name": "Drawer Supported Corner Cleat B",
       "matrix": [
         [
           0.0,
@@ -906,12 +814,12 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Suspended_Corner_Cleat_B.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/8",
-      "name": "Drawer Suspended Corner Cleat A",
+      "name": "Drawer Supported Corner Cleat A",
       "matrix": [
         [
           0.0,
@@ -923,7 +831,7 @@
           1.0,
           0.0,
           0.0,
-          69.0
+          103.0
         ],
         [
           0.0,
@@ -938,12 +846,12 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Suspended_Corner_Cleat_A.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_A.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/9",
-      "name": "Drawer Bottom Cleat",
+      "name": "Drawer Supported Bottom Cleat",
       "matrix": [
         [
           0.0,
@@ -953,15 +861,15 @@
         ],
         [
           0.0,
-          1.0,
-          0.0,
-          69.0
-        ],
-        [
           -1.0,
           0.0,
+          88.0
+        ],
+        [
+          1.0,
           0.0,
-          938.0
+          0.0,
+          203.0
         ],
         [
           0.0,
@@ -970,12 +878,12 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Bottom_Cleat.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Bottom_Cleat.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/10",
-      "name": "Drawer Bottom Cleat",
+      "name": "Drawer Supported Bottom Cleat",
       "matrix": [
         [
           0.0,
@@ -985,15 +893,15 @@
         ],
         [
           0.0,
-          1.0,
+          -1.0,
           0.0,
-          69.0
+          88.0
         ],
         [
-          1.0,
+          -1.0,
           0.0,
           0.0,
-          238.0
+          973.0
         ],
         [
           0.0,
@@ -1002,24 +910,24 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Bottom_Cleat.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Bottom_Cleat.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/11",
-      "name": "Drawer Bottom End Cleat",
+      "name": "Drawer Supported Bottom End Cleat",
       "matrix": [
         [
-          -1.0,
+          1.0,
           0.0,
           0.0,
-          1956.5
+          1152.5
         ],
         [
           0.0,
-          1.0,
+          -1.0,
           0.0,
-          69.0
+          88.0
         ],
         [
           0.0,
@@ -1034,24 +942,24 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Bottom_End_Cleat.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Bottom_End_Cleat.dxf",
       "stockType": "plank"
     },
     {
       "id": "/1/12",
-      "name": "Drawer Bottom End Cleat",
+      "name": "Drawer Supported Bottom End Cleat",
       "matrix": [
         [
-          1.0,
+          -1.0,
           0.0,
           0.0,
-          1153.5
+          1957.5
         ],
         [
           0.0,
-          1.0,
+          -1.0,
           0.0,
-          69.0
+          88.0
         ],
         [
           0.0,
@@ -1066,7 +974,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_34x34/Drawer_Bottom_End_Cleat.dxf",
+      "dxf": "Whitewood_plank_34x34/Drawer_Supported_Bottom_End_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -1662,6 +1570,6 @@
       "stockType": "plank"
     }
   ],
-  "matching_parts": 11,
-  "total_parts": 21
+  "matching_parts": 7,
+  "total_parts": 13
 }
