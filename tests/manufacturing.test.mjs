@@ -89,3 +89,14 @@ test('Two drawer sheets match the parts list, rotation permissions and stock ord
   }
   assert.deepEqual(actual.sort(),expected.sort());
 });
+
+test('Both drawer backs run across the grain with their 216 mm side along it',()=>{
+  const plan=read(drawers.path+'exports/cutting-plans.json')['plywood 15'];
+  const backs=plan.placements.filter(p=>p.Name==='Drawer Supported Back');
+  assert.equal(backs.length,2);
+  for(const p of backs){
+    assert.equal(p.rotated,true);
+    assert.equal(p.grainDirection,'short');
+    assert.equal(p.packed_L-plan.gap_width,216);
+  }
+});
