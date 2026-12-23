@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {checkMargins,sawCuts} from '../manufacturing.mjs';
+
+const read = path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
+const projects=read('projects.json');
+const drawers=projects.find(p=>p.id==='plywood-box');
+const {sheetLayouts,plankPlans}=read(drawers.path+'manifest.json');
+const kerf=drawers.parameters.sawWidth;
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+
+test('CNC clearance includes the tightest pair on each table sheet',()=>{
+  const project=projects.find(p=>p.id==='long-table');
+  const margin=project.parameters.minPartMargin;
+  assert.equal(margin,10);
+  for(const sheet of read('manifest.json').sheetLayouts){
+    checkMargins(sheet,margin);
+    assert.throws(()=>checkMargins(sheet,margin+0.1),/spacing/);
+  }
+});
+
+for(const sheet of sheetLayouts) test('Replay full kerf cuts for '+sheet.file,()=>{
+  const pieces=[[0,0,sheet.width,sheet.height]];
+  for(const {axis,center,from,to,keep,remainder} of sawCuts(sheet,kerf)){
+    const d=axis==='x'?0:1, cross=1-d;
+    const index=pieces.findIndex(p=>near(p[cross],from)&&near(p[cross+2],to)
+      && near(center-p[d],keep+kerf/2)&&near(p[d+2]-center,remainder+kerf/2));
+    assert.ok(index>=0 && keep>=0 && remainder>=0);
+    const [a]=pieces.splice(index,1), b=a.slice();
+    a[d+2]=center-kerf/2;
+    b[d]=center+kerf/2;
+    pieces.push(a,b);
+  }
+  for(const {envelope:[x,y,w,h]} of sheet.placements){
+    const i=pieces.findIndex(p=>[x,y,x+w,y+h].every((n,j)=>near(n,p[j])));
+    assert.ok(i>=0);
+    pieces.splice(i,1);
+  }
+});
+
+test('Plank cuts and offcuts account for every kerf',()=>{
+  for(const plan of plankPlans){
+    assert.equal(plan.kerf,kerf);
+    for(const board of plan.boards){
+      let end=0;
+      for(const cut of board.cuts){
+        assert.ok(near(cut.start,end));
+        end+=cut.length+kerf;
+      }
+      assert.ok(near(end+board.offcut,plan.stockLength));
+    }
+  }
+});
+
+test('Reject undersized gaps and non-guillotine layouts',()=>{
+  const run=boxes=>sawCuts({width:100,height:100,placements:boxes.map(envelope=>({envelope}))},3);
+  assert.throws(()=>run([[0,0,50,100],[52,0,48,100]]));
+  assert.throws(()=>run([[0,0,65,30],[70,0,30,65],[35,70,65,30],[0,35,30,65]]));
+});

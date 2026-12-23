@@ -1,3 +1,4 @@
+import {settings,checkMargins,sawCuts,drawCuts} from './manufacturing.mjs';
 import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
@@ -299,13 +300,14 @@ function showTab(next){
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
  $('screw-control').hidden=true;
  $('measurements').hidden=tab!=='measurements';
- $('comparison').hidden=tab!=='comparison';$('plans').hidden=tab!=='plans';$('materials').hidden=tab!=='materials';$('parts').hidden=tab!=='parts';
+ $('comparison').hidden=tab!=='comparison';$('settings').hidden=tab!=='settings';$('plans').hidden=tab!=='plans';$('materials').hidden=tab!=='materials';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
  if(preview){
   style();tree();sceneStatus();
   if(!objects.size&&!sourceRequest)switchSource('python');
  }else if(tab==='files')status(selectedFile?.name||'Choose an exported file to preview.');
+ else if(tab==='settings')status(project.name+' · Project settings · Read only');
  else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+
   (project.planks?' · '+project.planks+(project.planks===1?' plank':' planks'):'')+' · Millimetres');
  else if(tab==='measurements')status('Existing bed frame · Millimetres · Preview only. Cutting plans stay unchanged.');
@@ -317,7 +319,7 @@ function showTab(next){
 }
 function table(rows){const t=document.createElement('table');rows.forEach((row,i)=>{const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell);}t.append(tr);});return t;}
 let selectedPart=null;
-const navigationScrollIds=['plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison','measurements'];
+const navigationScrollIds=['settings','plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison','measurements'];
 function navigationState(){return {tab,part:selectedPart,file:selectedFile?.url,partsFilter:$('parts-filter').value,fileFilter:$('filter').value,scroll:Object.fromEntries(navigationScrollIds.map(id=>[id,[$(id).scrollLeft,$(id).scrollTop]]))};}
 function navigationUrl(state){const hash=new URLSearchParams({tab:state.tab});if(state.part)hash.set('part',state.part);if(state.file&&state.tab==='files')hash.set('file',state.file);return location.pathname+location.search+'#'+hash;}
 function rememberNavigation(){const state=navigationState();history.replaceState(state,'',navigationUrl(state));}
@@ -333,7 +335,7 @@ function navigateTab(next){
 }
 async function restoreNavigation(state){
  if(!manifest)return;++fileRequest;
- state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['plans','materials','parts','files','comparison'].includes(state.tab)
+ state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['settings','plans','materials','parts','files','comparison'].includes(state.tab)
    || (state.tab==='measurements'&&manifest.reference?.measurements) ? state.tab : project.scenes[0].id;
  if(next==='plans'&&tab==='parts'&&selectedPart){state={...state,part:selectedPart};history.replaceState(state,'',navigationUrl(state));}
  $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=manifest.parts.some(p=>p.downloads.dxf==='exports/cnc/'+state.part)?state.part:null;
@@ -414,13 +416,20 @@ function plankPlan(plan){
    button.className='plan-part-hit plank-cut';button.dataset.part=cut.part;
    button.onclick=()=>openPlanPart(cut.part);
    segment(button,cut.start,cut.length,cut.name);
+   if(project.parameters?.manufacturingType==='Saw cutting' && cut.start+cut.length<plan.stockLength){
+    const line=document.createElement('i');
+    line.className='plank-kerf';
+    line.style.left=(cut.start+cut.length)/plan.stockLength*100+'%';
+    line.style.width=plan.kerf/plan.stockLength*100+'%';
+    bar.append(line);
+   }
   }
   if(board.offcut)segment(document.createElement('div'),plan.stockLength-board.offcut,board.offcut,'Offcut');
   row.append(label,bar);card.append(row);
  }
  return card;
 }
-function cuttingPlan(url,index){
+function cuttingPlan(url,index,cuts){
  const card=document.createElement('article');card.className='cutting-plan';
  const toolbar=document.createElement('div');toolbar.className='plan-toolbar';
  const title=document.createElement('strong');title.textContent=`Cutting plan ${index+1}`;
@@ -431,7 +440,9 @@ function cuttingPlan(url,index){
  const tooltip=document.createElement('div');tooltip.className='plan-part-tooltip';tooltip.hidden=true;viewport.append(tooltip);
  let svg=null,planWidth=0,planHeight=0;card.append(toolbar,viewport);
  const layout=(manifest.sheetLayouts||[]).find(s=>'exports/'+s.file===sheetFile?.url);if(layout){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=`Parts on this sheet (${layout.placements.length})`;details.append(summary,table([['Label','Part','Rotated'],...layout.placements.map(p=>[p.label,p.part.split('/').pop().replace(/\.dxf$/,''),p.rotated?'Yes':'No'])]));card.append(details);}
- fetch(assetUrl(url)).then(r=>{if(!r.ok)throw Error('Cannot load cutting plan');return r.text();}).then(text=>{const doc=new DOMParser().parseFromString(text,'image/svg+xml');svg=doc.documentElement;if(svg.localName!=='svg')throw Error('Invalid cutting plan SVG');const box=svg.viewBox.baseVal;planWidth=box.width;planHeight=box.height;svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('role','group');svg.setAttribute('aria-label',`Cutting layout ${index+1}`);viewport.append(svg);syncPartSelection();fitPlan();}).catch(fail);
+ fetch(assetUrl(url)).then(r=>{if(!r.ok)throw Error('Cannot load cutting plan');return r.text();}).then(text=>{const doc=new DOMParser().parseFromString(text,'image/svg+xml');svg=doc.documentElement;if(svg.localName!=='svg')throw Error('Invalid cutting plan SVG');const box=svg.viewBox.baseVal;planWidth=box.width;planHeight=box.height;svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('role','group');svg.setAttribute('aria-label',`Cutting layout ${index+1}`);viewport.append(svg);
+ if(cuts)drawCuts(svg,viewport,layout,cuts,project.parameters.sawWidth);
+ syncPartSelection();fitPlan();}).catch(fail);
  let scale=1,x=0,y=0,base=0,lastWidth=0,lastHeight=0,drag=null;
  function draw(){if(svg&&base)svg.setAttribute('viewBox',`${-x/scale} ${-y/scale} ${viewport.clientWidth/scale} ${viewport.clientHeight/scale}`);percent.textContent=base?`${Math.round(scale/base*100)}%`:'';}
  function fitPlan(){if(!planWidth||!viewport.clientWidth)return;lastWidth=viewport.clientWidth;lastHeight=viewport.clientHeight;base=Math.min(lastWidth/planWidth,lastHeight/planHeight);scale=base;x=(lastWidth-planWidth*scale)/2;y=(lastHeight-planHeight*scale)/2;draw();}
@@ -634,6 +645,7 @@ export async function startViewer(selectedProject) {
  if(appearances.includes(chosen)&&!$('appearance-'+chosen).hidden)setAppearance(chosen);
  $('build-info').textContent=project.name+' · Published '+new Date(manifest.built).toLocaleString()+' · design '+manifest.modelSha256.slice(0,12);
  manifest.labels.forEach((name,i)=>{const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.01;input.value=values[i];out.value=`${Math.round(values[i]*100)}%`;input.setAttribute('aria-label',name);input.oninput=()=>{values[i]=+input.value;out.value=`${Math.round(values[i]*100)}%`;motion();};label.append(document.createTextNode(name),out,input);$('sliders').append(label);});
+ settings($('settings'),project);
  renderMaterials($('materials'),manifest.materials,project.id);
  indexCuttingLists();
  partsList();
@@ -648,8 +660,32 @@ export async function startViewer(selectedProject) {
   $('plans').append(details);
   data(f.preview).then(rows=>details.append(table(rows))).catch(fail);
  }
- for(const plan of manifest.plankPlans||[])$('plans').append(plankPlan(plan));
- manifest.plans.forEach((url,i)=>$('plans').append(cuttingPlan(url,i)));
+ const params=project.parameters;
+ const saw=params?.manufacturingType==='Saw cutting';
+ const notice=document.createElement('p');
+ notice.className='plan-check';
+ try{
+  const sequences=new Map();
+  if(saw || params?.manufacturingType==='CNC'){
+   for(const sheet of manifest.sheetLayouts){
+    if(saw)sequences.set('exports/'+sheet.file.replace('.dxf','.svg'),sawCuts(sheet,params.sawWidth));
+    else checkMargins(sheet,params.minPartMargin);
+   }
+   if(manifest.plans.some(url=>!manifest.sheetLayouts.some(s=>'exports/'+s.file.replace('.dxf','.svg')===url)))throw Error('Missing layout');
+   notice.textContent=saw?'Orange lines show full-length saw cuts · '+params.sawWidth+' mm kerf · Use Next to follow the cutting order on each sheet.':
+    'CNC · Minimum spacing of '+params.minPartMargin+' mm verified on all '+manifest.sheetLayouts.length+' sheets.';
+   $('plans').prepend(notice);
+  }
+  for(const plan of manifest.plankPlans||[]){
+   if(saw && plan.kerf!==params.sawWidth)throw Error('Plank kerf differs from saw width');
+   $('plans').append(plankPlan(plan));
+  }
+  manifest.plans.forEach((url,i)=>$('plans').append(cuttingPlan(url,i,sequences.get(url))));
+ }catch(error){
+  notice.textContent='Cutting plans unavailable · '+error.message;
+  notice.classList.add('error');
+  $('plans').replaceChildren(notice);
+ }
  fetch(assetUrl('comparison/comparison.txt')).then(res=>{
   if(!res.ok)throw Error('Cannot load comparison report');
   return res.text();
