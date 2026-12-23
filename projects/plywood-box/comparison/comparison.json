@@ -4,7 +4,7 @@
     {
       "file": "plywood_15/Drawer_Supported_Front.dxf",
       "name": "Drawer Supported Front",
-      "sha256": "b0a5a627619429a20c098ed989bb82a13adbc0bc44806f5a9ff3a62f04cadd12",
+      "sha256": "e7e9409143884c7b493e8eb7da3e78d51c7a33abf59b73ee0b01bef231b92c44",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3047347.766673159,
@@ -15,64 +15,52 @@
     {
       "file": "plywood_15/Drawer_Supported_Back.dxf",
       "name": "Drawer Supported Back",
-      "sha256": "a659fec95e5e26b09c56517907be4ebb3cb8bfae82d7ec52dced6021fa4a0fcd",
+      "sha256": "bb8c656f2b1137c1a705fe8e61acd757d93014bd7eb8849e9130a2d4ac51c908",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2946491.482462943,
-      "dxf_volume_mm3": 2946491.482462943,
+      "python_volume_mm3": 2990555.4824629435,
+      "dxf_volume_mm3": 2990555.4824629435,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Supported_Side_Left.dxf",
       "name": "Drawer Supported Side Left",
-      "sha256": "28b69edb709d636b47bc6bf2da636a9d76e85cea9e88156a186208890c9049c3",
+      "sha256": "8a48b62f05918c2f92db828fd1cbe024dc2e60016ce6cdf3c4aa9a4fac0b1b2c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1844736.8571995264,
-      "dxf_volume_mm3": 1844736.8571995264,
+      "python_volume_mm3": 1893336.8571995264,
+      "dxf_volume_mm3": 1893336.8571995264,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Supported_Side_Right.dxf",
       "name": "Drawer Supported Side Right",
-      "sha256": "2c8cb0ddbc03e6f336c81a148f41f8c346ccce86ef4a80e449eb1dbae8509cae",
+      "sha256": "8d72349f2e87e93a68a565ce380c4a38e20a2ffcad224ea48d0fbbbe6e2ee9b3",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1844736.8571995264,
-      "dxf_volume_mm3": 1844736.8571995264,
+      "python_volume_mm3": 1893336.8571995264,
+      "dxf_volume_mm3": 1893336.8571995264,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "ea4d83fb87412b599704654bf5253b25a618586b548ad6500a361a1a99a402be",
+      "sha256": "b38b810a18aadc58fda9add05b992495586aebd8c4a49fc538885ccff826966e",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 7475788.7061573565,
-      "dxf_volume_mm3": 7475788.7061573565,
+      "python_volume_mm3": 7792270.7061573565,
+      "dxf_volume_mm3": 7792270.7061573565,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_A.dxf",
       "name": "Drawer Supported Corner Cleat A",
-      "sha256": "317701b42254c7eea325f085bc5c49f20201e7a173ca238b09d44e930c30e3b5",
+      "sha256": "cd0b2ae60806e0201714c251a259bba95b0b56973403cbfa52ac16275515444a",
       "extra_mm3": 245.43692606170242,
-      "missing_mm3": 0.0,
-      "python_volume_mm3": 185625.1261478766,
-      "dxf_volume_mm3": 185870.56307393836,
-      "omitted_edge_holes": 2,
-      "matches": false,
-      "matches_after_omitted_edge_drilling": true
-    },
-    {
-      "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf",
-      "name": "Drawer Supported Corner Cleat B",
-      "sha256": "531368a36dfbaa6a7640b016431130b7f5071990042460e0462d9a0839a89891",
-      "extra_mm3": 245.4369260617028,
       "missing_mm3": 0.0,
       "python_volume_mm3": 185625.12614787667,
       "dxf_volume_mm3": 185870.56307393836,
@@ -81,13 +69,25 @@
       "matches_after_omitted_edge_drilling": true
     },
     {
+      "file": "Whitewood_plank_34x34/Drawer_Supported_Corner_Cleat_B.dxf",
+      "name": "Drawer Supported Corner Cleat B",
+      "sha256": "9aadcf65f6392f803fff3ab64780e8d9ba1a8a4539744297ba4f0bda7eef425c",
+      "extra_mm3": 245.4369260617028,
+      "missing_mm3": 0.0,
+      "python_volume_mm3": 185625.1261478766,
+      "dxf_volume_mm3": 185870.56307393836,
+      "omitted_edge_holes": 2,
+      "matches": false,
+      "matches_after_omitted_edge_drilling": true
+    },
+    {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Bottom_Cleat.dxf",
       "name": "Drawer Supported Bottom Cleat",
-      "sha256": "4dfa1f1d061a7d40bf0321ccf2b1619940452fccafe220cb91ae4e14b6e1221f",
-      "extra_mm3": 613.592315154255,
+      "sha256": "6f61ee62ede95364dd50f4ff998f844de79948dde787a3b89e78887a86a010cf",
+      "extra_mm3": 613.5923151542554,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 657815.5338327221,
-      "dxf_volume_mm3": 658429.1261478765,
+      "python_volume_mm3": 675155.5338327222,
+      "dxf_volume_mm3": 675769.1261478766,
       "omitted_edge_holes": 5,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
@@ -95,11 +95,11 @@
     {
       "file": "Whitewood_plank_34x34/Drawer_Supported_Bottom_End_Cleat.dxf",
       "name": "Drawer Supported Bottom End Cleat",
-      "sha256": "a14f26d3363cc8123caec6913b3276c81b52b4134ed304b2f180e4f160072d31",
-      "extra_mm3": 613.5923151542578,
+      "sha256": "1c05ca95fa1542ccbaa167e1bb1c9383db58b250b61dbdd6dca84ff02196feca",
+      "extra_mm3": 613.5923151542568,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 937567.5338327221,
-      "dxf_volume_mm3": 938181.1261478765,
+      "python_volume_mm3": 953289.133832722,
+      "dxf_volume_mm3": 953902.7261478766,
       "omitted_edge_holes": 5,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
@@ -107,7 +107,7 @@
     {
       "file": "plywood_15/Runner_Support_Left.dxf",
       "name": "Runner Support Left",
-      "sha256": "ad366f1de86089711c85a6b516e4076635a7d5ebfbd12052bad693db0f6f0acd",
+      "sha256": "0f18a42621d8ed0ad49169e40d56644371ebf86e7a29d1edab0c5b7bf5b2eee2",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3417970.047155075,
@@ -118,7 +118,7 @@
     {
       "file": "plywood_15/Runner_Support_Right.dxf",
       "name": "Runner Support Right",
-      "sha256": "9e2d6c4e173f580516e9d789fb505b92a647e61e385523dfb8b5f1394aedcbfc",
+      "sha256": "3a31999d769a576bc080703bb82fba92e9c5500e6c5b14a343c890f959a07b4d",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3417970.047155075,
@@ -129,11 +129,11 @@
     {
       "file": "Pine_plank_42x42/Runner_Backing_Plank_Outer.dxf",
       "name": "Runner Backing Plank Outer",
-      "sha256": "b63bb1353cfa479f8d79299749af16279c583ad6cae4644fdc5982829ac3e271",
+      "sha256": "085b374a944d93ae5d828160b76694167cdbc7aedc43156f89b92b4482788d04",
       "extra_mm3": 746.1282552275759,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1586655.0678346632,
-      "dxf_volume_mm3": 1587401.1960898896,
+      "python_volume_mm3": 1586650.6499699934,
+      "dxf_volume_mm3": 1587396.7782252207,
       "omitted_edge_holes": 4,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
@@ -141,18 +141,18 @@
     {
       "file": "Pine_plank_42x42/Runner_Backing_Plank_Centre.dxf",
       "name": "Runner Backing Plank Centre",
-      "sha256": "7a7df65570fa0cc9eb0df1a4fab6983aed44e53e2f7d501220d8cf3b47fd50c5",
+      "sha256": "7cd533f42b14e0cb233e122757aac29f391b4522ef04c2eb42be84540a0b86e5",
       "extra_mm3": 746.1282552275759,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1586456.2639245524,
-      "dxf_volume_mm3": 1587202.3921797792,
+      "python_volume_mm3": 1586447.4281952141,
+      "dxf_volume_mm3": 1587193.556450441,
       "omitted_edge_holes": 4,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "5192e6135b8d65d338043dd8e2006da03f24205cf8e47423cc4f953a6e7a9711",
+  "model_sha256": "5b8fad5cc6b52f396545f3f2f9c3f5fdd75b00d7cfe72d22022444ee441594a9",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {
@@ -194,7 +194,7 @@
           -1.0,
           0.0,
           0.0,
-          986.5
+          993.3
         ],
         [
           0.0,
@@ -206,7 +206,7 @@
           0.0,
           0.0,
           -1.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -225,7 +225,7 @@
           0.0,
           0.0,
           1.0,
-          76.5
+          69.69999999999999
         ],
         [
           0.0,
@@ -256,7 +256,7 @@
           0.0,
           0.0,
           -1.0,
-          986.5
+          993.3
         ],
         [
           0.0,
@@ -268,7 +268,7 @@
           1.0,
           0.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -287,7 +287,7 @@
           1.0,
           0.0,
           0.0,
-          92.5
+          85.69999999999999
         ],
         [
           0.0,
@@ -299,7 +299,7 @@
           0.0,
           1.0,
           0.0,
-          400.0
+          385.0
         ],
         [
           0.0,
@@ -318,7 +318,7 @@
           0.0,
           0.0,
           1.0,
-          91.5
+          84.69999999999999
         ],
         [
           1.0,
@@ -330,7 +330,7 @@
           0.0,
           1.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -350,7 +350,7 @@
           0.0,
           0.0,
           1.0,
-          91.5
+          84.69999999999999
         ],
         [
           -1.0,
@@ -382,7 +382,7 @@
           0.0,
           0.0,
           -1.0,
-          971.5
+          978.3
         ],
         [
           -1.0,
@@ -394,7 +394,7 @@
           0.0,
           1.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -414,7 +414,7 @@
           0.0,
           0.0,
           -1.0,
-          971.5
+          978.3
         ],
         [
           1.0,
@@ -446,7 +446,7 @@
           0.0,
           0.0,
           1.0,
-          91.5
+          84.69999999999999
         ],
         [
           0.0,
@@ -458,7 +458,7 @@
           1.0,
           0.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -478,7 +478,7 @@
           0.0,
           0.0,
           -1.0,
-          971.5
+          978.3
         ],
         [
           0.0,
@@ -510,7 +510,7 @@
           1.0,
           0.0,
           0.0,
-          125.5
+          118.69999999999999
         ],
         [
           0.0,
@@ -542,7 +542,7 @@
           -1.0,
           0.0,
           0.0,
-          937.5
+          944.3
         ],
         [
           0.0,
@@ -554,7 +554,7 @@
           0.0,
           0.0,
           1.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -605,7 +605,7 @@
           -1.0,
           0.0,
           0.0,
-          2007.5
+          2014.3
         ],
         [
           0.0,
@@ -617,7 +617,7 @@
           0.0,
           0.0,
           -1.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -636,7 +636,7 @@
           0.0,
           0.0,
           1.0,
-          1097.5
+          1090.7
         ],
         [
           0.0,
@@ -667,7 +667,7 @@
           0.0,
           0.0,
           -1.0,
-          2007.5
+          2014.3
         ],
         [
           0.0,
@@ -679,7 +679,7 @@
           1.0,
           0.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -698,7 +698,7 @@
           1.0,
           0.0,
           0.0,
-          1113.5
+          1106.7
         ],
         [
           0.0,
@@ -710,7 +710,7 @@
           0.0,
           1.0,
           0.0,
-          400.0
+          385.0
         ],
         [
           0.0,
@@ -729,7 +729,7 @@
           0.0,
           0.0,
           1.0,
-          1112.5
+          1105.7
         ],
         [
           1.0,
@@ -741,7 +741,7 @@
           0.0,
           1.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -761,7 +761,7 @@
           0.0,
           0.0,
           1.0,
-          1112.5
+          1105.7
         ],
         [
           -1.0,
@@ -793,7 +793,7 @@
           0.0,
           0.0,
           -1.0,
-          1992.5
+          1999.3
         ],
         [
           -1.0,
@@ -805,7 +805,7 @@
           0.0,
           1.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -825,7 +825,7 @@
           0.0,
           0.0,
           -1.0,
-          1992.5
+          1999.3
         ],
         [
           1.0,
@@ -857,7 +857,7 @@
           0.0,
           0.0,
           1.0,
-          1112.5
+          1105.7
         ],
         [
           0.0,
@@ -869,7 +869,7 @@
           1.0,
           0.0,
           0.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -889,7 +889,7 @@
           0.0,
           0.0,
           -1.0,
-          1992.5
+          1999.3
         ],
         [
           0.0,
@@ -921,7 +921,7 @@
           1.0,
           0.0,
           0.0,
-          1146.5
+          1139.7
         ],
         [
           0.0,
@@ -953,7 +953,7 @@
           -1.0,
           0.0,
           0.0,
-          1958.5
+          1965.3
         ],
         [
           0.0,
@@ -965,7 +965,7 @@
           0.0,
           0.0,
           1.0,
-          399.0
+          384.0
         ],
         [
           0.0,
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "/4/0/0/0",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Fixed Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Fixed Channel",
       "matrix": [
         [
           1.0,
@@ -1121,7 +1121,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "/4/0/0/1",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Intermediate Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Intermediate Channel",
       "matrix": [
         [
           1.0,
@@ -1152,7 +1152,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1165,7 +1165,7 @@
     },
     {
       "id": "/4/0/0/2",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Drawer Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Drawer Channel",
       "matrix": [
         [
           1.0,
@@ -1183,7 +1183,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1196,7 +1196,7 @@
     },
     {
       "id": "/4/0/1/0",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Fixed Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Fixed Channel",
       "matrix": [
         [
           -1.0,
@@ -1214,7 +1214,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1227,7 +1227,7 @@
     },
     {
       "id": "/4/0/1/1",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Intermediate Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Intermediate Channel",
       "matrix": [
         [
           -1.0,
@@ -1245,7 +1245,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1258,7 +1258,7 @@
     },
     {
       "id": "/4/0/1/2",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Drawer Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Drawer Channel",
       "matrix": [
         [
           -1.0,
@@ -1276,7 +1276,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1289,7 +1289,7 @@
     },
     {
       "id": "/4/1/0/0",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Fixed Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Fixed Channel",
       "matrix": [
         [
           1.0,
@@ -1307,7 +1307,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1320,7 +1320,7 @@
     },
     {
       "id": "/4/1/0/1",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Intermediate Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Intermediate Channel",
       "matrix": [
         [
           1.0,
@@ -1338,7 +1338,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1351,7 +1351,7 @@
     },
     {
       "id": "/4/1/0/2",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Drawer Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Drawer Channel",
       "matrix": [
         [
           1.0,
@@ -1369,7 +1369,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1382,7 +1382,7 @@
     },
     {
       "id": "/4/1/1/0",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Fixed Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Fixed Channel",
       "matrix": [
         [
           -1.0,
@@ -1400,7 +1400,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1413,7 +1413,7 @@
     },
     {
       "id": "/4/1/1/1",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Intermediate Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Intermediate Channel",
       "matrix": [
         [
           -1.0,
@@ -1431,7 +1431,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,
@@ -1444,7 +1444,7 @@
     },
     {
       "id": "/4/1/1/2",
-      "name": "Eurofit Ds 53055 Runner Pair Runner Drawer Channel",
+      "name": "Gtv Pk-pro-h 45-600 Runner Pair Runner Drawer Channel",
       "matrix": [
         [
           -1.0,
@@ -1462,7 +1462,7 @@
           0.0,
           0.0,
           1.0,
-          403.0
+          369.0
         ],
         [
           0.0,

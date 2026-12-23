@@ -53,9 +53,19 @@ rail in the middle bay is at 925 mm. Check the room, installation clearance,
 wall restraints and rail fittings before cutting. Mark socket and wall
 fixings to match the selected hardware.
 
-Under-bed Drawers contains two 959 × 600 × 216 mm drawers with 910 mm wide
-bodies. The position sliders show 550 mm travel on two pairs of Eurofit
-DS53055 side runners. The manufacturing list includes ten 15 mm plywood
+Under-bed Drawers uses two pairs of GTV PK-PRO-H45-600 full-extension
+runners with 600 mm travel. Review before cutting. GTV limits the drawer
+width to the nominal runner length. These bodies exceed it by 323.6 mm.
+Confirm the layout with GTV before relying on the slides for any load.
+The 50 kg rating is unverified here. See the product card on page 72.
+https://gtv.com.pl/en/produkt/PK-PRO-H45-600/
+
+Each drawer is 959 × 615 × 216 mm overall. The measured 979 mm bay loses
+two 15 mm supports and two 12.7 mm runner gaps, leaving 923.6 mm across
+the body. Check 12.7 ± 0.2 mm per side. Allow 10 mm on all four sides of
+the front. The 600 mm body includes a 15 mm back and 585 mm sides. The
+15 mm applied front adds to its depth. Each 891.6 × 583 mm bottom clears
+the walls by 1 mm on each edge. The list includes ten 15 mm plywood
 drawer panels, sixteen 34 × 34 mm cleats, four 966 × 236 × 15 mm plywood
 supports and three 900 × 42 × 42 mm pine backing planks. The existing
 bunk bed and bought-in runners are excluded from cutting. The two measured
@@ -87,21 +97,22 @@ Mark four A and four B uprights before drilling.
 All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
 See each DXF for B and the separate edge diagram for L1.
 
-Run the 570 mm side cleats from back to front. Butt the 812 mm front
+Run the 585 mm side cleats from back to front. Butt the 825.6 mm front
 and rear cleats between them to support all four corners. Drill the
 horizontal fixing row 17 mm above the lower edges of the walls.
 B faces the wall and L1 faces up towards the bottom panel.
 Measure the following centres in mm from either end.
-  570 mm    B   120, 230, 340, 450          L1   65, 175, 285, 395, 505
-  812 mm    B   136, 316, 496, 676
-            L1  46, 226, 406, 586, 766
+  585 mm    B   127.5, 237.5, 347.5, 457.5
+            L1  72.5, 182.5, 292.5, 402.5, 512.5
+  825.6 mm  B   127.8, 317.8, 507.8, 697.8
+            L1  32.8, 222.8, 412.8, 602.8, 792.8
 
 On each upright, B meets the side and L1 meets the front or back.
 Stand all four uprights in each drawer directly on its bottom panel.
 Put the A pieces at front right and rear left with W2 down. Put the B
 pieces at front left and rear right with W1 down. From the installed
 lower end, measure the following centres in mm.
-  Both drawers    161 mm    B   81, 136    L1   30, 106
+  Both drawers    161 mm    B   76, 136    L1   30, 106
 
 Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
 on A of the front and back and B of the sides and bottom. Leave runner
@@ -112,18 +123,21 @@ each cleat. Fit the uprights last, using two screws per adjoining wall.
 Keep heads flush, check for square, then fit the slides.
 
 Each fixed runner screws through its plywood support into a backing plank.
-The slides are 100 mm above the floor rail, set back 13 mm from the support
-front. The supports start 18 mm behind the bed front. Face A of each support
-faces the drawer. Countersink only the four post holes on each support.
-Measure runner holes from the front end of each part. On the drawer sides
-use 51, 211 and 467 mm. On the supports use 48, 304 and 464 mm.
-Use the same square pine section as the bed posts. Enter the price of
-the 42 mm timber in Materials to complete the estimate. Cut two outer backing
+The runner centreline is 100 mm above the floor rail. The fixed channel
+starts 2 mm behind the inner face of the closed drawer front. The supports
+start 18 mm behind the bed front. Face A of each support faces the drawer.
+Countersink only the four post holes on each support. See runner-fitting.csv
+for the proposed hole positions. Check the slides before drilling.
+Measure from the front end of each part. On the drawer sides use 62, 260
+and 548 mm, 90 mm above the lower edge. On the supports use 98, 258 and
+482 mm, 100 mm above the lower edge. Use the same square pine section as
+the bed posts. Enter prices for the 42 mm timber and the slide pairs in
+Materials to complete the estimate in GBP. Cut two outer backing
 planks and one shared centre plank. Keep W2 at the front. Face A on each
 outer plank faces the plywood. Drill the shared plank from both A and B.
 Mark three Ø2.5 mm runner pilots on each required face, 21 mm from the long
-edge and 24, 280 and 440 mm from W2. Drill 13.5 mm deep for the 4 × 30 mm
-pan-head screws, leaving 15 mm between opposing pilots. Click a plank
+edge and 74, 234 and 458 mm from W2. Drill 13.8 mm deep for the 4 × 30 mm
+pan-head screws, leaving 14.4 mm between opposing pilots. Click a plank
 for its W1/W2 diagram.
 Download screws.csv for quantities and post-drilling.csv for the 12
 through-holes in the posts. Each pair is centred 21 mm from the post edge,
