@@ -67,9 +67,11 @@ the body. Check 12.7 ± 0.2 mm per runner. The 969 × 226 mm front leaves
 The 216 mm high box clears each rail by 10 mm. Its 600 mm depth includes
 a 15 mm back and 585 mm sides. The 15 mm applied front adds to its depth.
 Each 891.6 × 583 mm bottom clears
-the walls by 1 mm on each edge. The list includes ten 15 mm plywood
-drawer panels, sixteen 30 × 30 mm cleats, four 966 × 236 × 15 mm plywood
-supports and three 900 × 42 × 42 mm pine backing planks. The existing
+the walls by 1 mm on each edge. Cut ten drawer panels and four 966 × 236 mm
+supports from three 1525 × 1525 × 15 mm plywood sheets. Keep the grain along
+each part's length and allow 10 mm between parts and at the sheet edges.
+The list also includes sixteen 30 × 30 mm cleats and three 900 × 42 × 42 mm
+pine backing planks. The existing
 bunk bed and bought-in runners are excluded from cutting. The two measured
 979 mm openings flank a 42 mm post aligned with the rear centre post.
 The floor rail is 42 mm high. The underside of the lower mattress rail
