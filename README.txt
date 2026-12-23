@@ -60,11 +60,13 @@ Confirm the layout with GTV before relying on the slides for any load.
 The 50 kg rating is unverified here. See the product card on page 72.
 https://gtv.com.pl/en/produkt/PK-PRO-H45-600/
 
-Each drawer is 959 × 615 × 216 mm overall. The measured 979 mm bay loses
+Each drawer is 975 × 615 × 232 mm overall. The measured 979 mm bay loses
 two 15 mm supports and two 12.7 mm runner gaps, leaving 923.6 mm across
-the body. Check 12.7 ± 0.2 mm per side. Allow 10 mm on all four sides of
-the front. The 600 mm body includes a 15 mm back and 585 mm sides. The
-15 mm applied front adds to its depth. Each 891.6 × 583 mm bottom clears
+the body. Check 12.7 ± 0.2 mm per runner. The 975 × 232 mm front leaves
+2 mm at each post and rail. Check both openings under load before cutting.
+The 216 mm high box clears each rail by 10 mm. Its 600 mm depth includes
+a 15 mm back and 585 mm sides. The 15 mm applied front adds to its depth.
+Each 891.6 × 583 mm bottom clears
 the walls by 1 mm on each edge. The list includes ten 15 mm plywood
 drawer panels, sixteen 30 × 30 mm cleats, four 966 × 236 × 15 mm plywood
 supports and three 900 × 42 × 42 mm pine backing planks. The existing
@@ -86,11 +88,12 @@ Drafts stay in the current browser. Measurements do not change the drawers
 or published cutting plans.
 
 Build both drawers with the Supported parts. Each bottom rests on four
-cleats flush with the lower edges of the walls. Fit face B up and screw
-down from inside. Each drawer has 171 mm of clear height above the bottom
-and clears the floor rail by 10 mm in the unloaded model.
+cleats flush with the lower edges of the sides and back. The front extends
+8 mm below the cleats. Fit face B up and screw down from inside. Each
+drawer has 171 mm of clear height above the bottom.
 
-No router is required. Cut the finger pulls with a drill and jigsaw.
+No router is required. Centre the 120 × 34 mm finger pull horizontally.
+Leave 28 mm above the opening. Use a drill and jigsaw.
 Use four 30 × 30 × 1800 mm whitewood planks. From each plank cut one
 833.6 mm end cleat, one 585 mm side cleat and two 165 mm uprights.
 Four 3 mm saw cuts leave 39.4 mm spare per plank. Mark one upright A
@@ -100,7 +103,8 @@ See each DXF for B and the separate edge diagram for L1.
 
 Run the 585 mm side cleats from back to front. Butt the 833.6 mm front
 and rear cleats between them to support all four corners. Drill the
-horizontal fixing row 15 mm above the lower edges of the walls.
+horizontal fixing row 15 mm above the lower edges of the sides and back.
+On the inset front this row is 23 mm above its lower edge.
 B faces the wall and L1 faces up towards the bottom panel.
 Measure the following centres in mm from either end.
   585 mm    B   127.5, 237.5, 347.5, 457.5
