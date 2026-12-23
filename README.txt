@@ -66,7 +66,7 @@ the body. Check 12.7 ± 0.2 mm per side. Allow 10 mm on all four sides of
 the front. The 600 mm body includes a 15 mm back and 585 mm sides. The
 15 mm applied front adds to its depth. Each 891.6 × 583 mm bottom clears
 the walls by 1 mm on each edge. The list includes ten 15 mm plywood
-drawer panels, sixteen 34 × 34 mm cleats, four 966 × 236 × 15 mm plywood
+drawer panels, sixteen 30 × 30 mm cleats, four 966 × 236 × 15 mm plywood
 supports and three 900 × 42 × 42 mm pine backing planks. The existing
 bunk bed and bought-in runners are excluded from cutting. The two measured
 979 mm openings flank a 42 mm post aligned with the rear centre post.
@@ -87,32 +87,33 @@ or published cutting plans.
 
 Build both drawers with the Supported parts. Each bottom rests on four
 cleats flush with the lower edges of the walls. Fit face B up and screw
-down from inside. Each drawer has 167 mm of clear height above the bottom
+down from inside. Each drawer has 171 mm of clear height above the bottom
 and clears the floor rail by 10 mm in the unloaded model.
 
 No router is required. Cut the finger pulls with a drill and jigsaw.
-From three 2400 mm lengths of 34 × 34 mm whitewood, cut eight uprights at
-161 mm and four of each horizontal length listed below.
-Mark four A and four B uprights before drilling.
-All cleat pilots are Ø2.5 mm, 25 mm deep, centred 17 mm from the edge.
+Use four 30 × 30 × 1800 mm whitewood planks. From each plank cut one
+833.6 mm end cleat, one 585 mm side cleat and two 165 mm uprights.
+Four 3 mm saw cuts leave 39.4 mm spare per plank. Mark one upright A
+and the other B before drilling. All cleat pilots are Ø2.5 mm, 25 mm
+deep, centred 15 mm from the edge. This leaves 5 mm beyond each screw tip.
 See each DXF for B and the separate edge diagram for L1.
 
-Run the 585 mm side cleats from back to front. Butt the 825.6 mm front
+Run the 585 mm side cleats from back to front. Butt the 833.6 mm front
 and rear cleats between them to support all four corners. Drill the
-horizontal fixing row 17 mm above the lower edges of the walls.
+horizontal fixing row 15 mm above the lower edges of the walls.
 B faces the wall and L1 faces up towards the bottom panel.
 Measure the following centres in mm from either end.
   585 mm    B   127.5, 237.5, 347.5, 457.5
             L1  72.5, 182.5, 292.5, 402.5, 512.5
-  825.6 mm  B   127.8, 317.8, 507.8, 697.8
-            L1  32.8, 222.8, 412.8, 602.8, 792.8
+  833.6 mm  B   131.8, 321.8, 511.8, 701.8
+            L1  36.8, 226.8, 416.8, 606.8, 796.8
 
 On each upright, B meets the side and L1 meets the front or back.
 Stand all four uprights in each drawer directly on its bottom panel.
 Put the A pieces at front right and rear left with W2 down. Put the B
 pieces at front left and rear right with W1 down. From the installed
 lower end, measure the following centres in mm.
-  Both drawers    161 mm    B   76, 136    L1   30, 106
+  Both drawers    165 mm    B   80, 140    L1   30, 110
 
 Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
 on A of the front and back and B of the sides and bottom. Leave runner
@@ -131,7 +132,7 @@ for the proposed hole positions. Check the slides before drilling.
 Measure from the front end of each part. On the drawer sides use 62, 260
 and 548 mm, 90 mm above the lower edge. On the supports use 98, 258 and
 482 mm, 100 mm above the lower edge. Use the same square pine section as
-the bed posts. Enter prices for the 42 mm timber and the slide pairs in
+the bed posts. Enter prices for both timber sizes and the slide pairs in
 Materials to complete the estimate in GBP. Cut two outer backing
 planks and one shared centre plank. Keep W2 at the front. Face A on each
 outer plank faces the plywood. Drill the shared plank from both A and B.
