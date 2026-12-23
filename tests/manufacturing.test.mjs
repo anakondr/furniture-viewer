@@ -58,3 +58,34 @@ test('Reject undersized gaps and non-guillotine layouts',()=>{
   assert.throws(()=>run([[0,0,50,100],[52,0,48,100]]));
   assert.throws(()=>run([[0,0,65,30],[70,0,30,65],[35,70,65,30],[0,35,30,65]]));
 });
+
+test('Two drawer sheets match the parts list, rotation permissions and stock order',()=>{
+  const manifest=read(drawers.path+'manifest.json');
+  const exported=read(drawers.path+'exports/sheets/sheet-layouts.json');
+  const plan=read(drawers.path+'exports/cutting-plans.json')['plywood 15'];
+  const stock=manifest.materials.items.find(i=>i.id.startsWith('sheet:plywood 15:'));
+  for(const count of [drawers.sheets,stock.required,stock.buy,manifest.plans.length,
+      sheetLayouts.length,plan.sheets_required]) assert.equal(count,2);
+  assert.deepEqual(exported.sheets,sheetLayouts);
+  const expected=manifest.parts.filter(p=>p.sheet==='plywood 15')
+    .flatMap(p=>Array(p.quantity).fill(p.downloads.dxf));
+  const actual=[];
+  for(const [i,sheet] of sheetLayouts.entries()){
+    checkMargins(sheet,exported.gap_width_mm);
+    const placements=plan.placements.filter(p=>p.sheet===i+1);
+    assert.equal(placements.length,sheet.placements.length);
+    for(const [j,p] of sheet.placements.entries()){
+      const path='exports/cnc/'+p.part;
+      actual.push(path);
+      const part=manifest.parts.find(item=>item.downloads.dxf===path);
+      const entry=placements[j];
+      assert.equal(entry.Name,part.name);
+      assert.equal(entry.rotated,p.rotated);
+      if(p.rotated) assert.ok(part.canRotate && entry.CanRotate);
+      const [w,h]=p.rotated?[entry.W,entry.L]:[entry.L,entry.W];
+      assert.deepEqual(p.envelope,[entry.x,entry.y,w,h]);
+      assert.ok(Math.min(entry.x,entry.y,sheet.width-entry.x-w,sheet.height-entry.y-h)>=exported.edge_margin_mm);
+    }
+  }
+  assert.deepEqual(actual.sort(),expected.sort());
+});
