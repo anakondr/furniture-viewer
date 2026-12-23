@@ -93,7 +93,9 @@ cleats flush with the lower edges of the sides and back. The front extends
 drawer has 171 mm of clear height above the bottom.
 
 No router is required. Centre the 120 × 34 mm finger pull horizontally.
-Leave 28 mm above the opening. Use a drill and jigsaw.
+Leave 60 mm above the opening, placing its centre 77 mm below the top
+of the front. This leaves 62 mm between the opening and the bed rail.
+Use a drill and jigsaw.
 Use four 30 × 30 × 1800 mm whitewood planks. From each plank cut one
 833.6 mm end cleat, one 585 mm side cleat and two 165 mm uprights.
 Four 3 mm saw cuts leave 39.4 mm spare per plank. Mark one upright A
