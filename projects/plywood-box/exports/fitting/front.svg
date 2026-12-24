@@ -34,7 +34,13 @@
 <path d="M976.41 408 L976.41 455" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
 <text x="976.41" y="480" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">22.7 right</text>
 <text x="555" y="347" fill="#526a69" font-size="17" font-weight="400" text-anchor="middle">Corner cleats behind the side fixings</text>
-<text x="555" y="480" fill="#183f39" font-size="20" font-weight="700" text-anchor="middle">5 above and 5 below the box</text>
+<g fill="#a33913" font-size="18" font-weight="700">
+  <path d="M280 220h62v4.45h-62z M280 416.69h62v4.45h-62z"/>
+  <path d="M311 222.225V169h20 M311 418.915V448h20" stroke="#a33913" stroke-width="1.8" fill="none"/>
+  <text x="338" y="175">Top margin 5 mm</text>
+  <text x="338" y="454">Bottom margin 5 mm</text>
+</g>
+<text x="555" y="480" fill="#183f39" font-size="20" font-weight="700" text-anchor="middle">Rail clearance: 5 mm above · 5 mm below</text>
 <text x="555" y="513" fill="#526a69" font-size="16" font-weight="400" text-anchor="middle">Hole centres measured from the front panel’s left and bottom edges</text>
 <rect x="36" y="537" width="1048" height="130" rx="10" fill="#f0f6f3" stroke="none" stroke-width="1.6"/>
 <text x="55" y="566" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Clamp square. Fit 30 × 30 cleats behind the front, type B at left and A at right. Use 4 × 40 screws.</text>
