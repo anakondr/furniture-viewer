@@ -271,3 +271,11 @@ nav button:hover{color:#153831}
 .saw-guide{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;background:#fff3e9;color:#843410;border-radius:0;font-size:13px}
 .saw-guide select{max-width:100%;font:inherit;background:white;color:inherit;border:1px solid #dfbba4;padding:7px;border-radius:4px}
 .plank-bar>.plank-kerf{padding:0;border:0;border-radius:0;background:#c34618;min-width:1px;z-index:1;pointer-events:none}
+
+.fitting{background:white;border:1px solid #ccd8d1;border-radius:8px;margin-bottom:18px;padding:16px}
+.fitting h2{font-size:18px;color:#183f39;margin:0 0 12px}
+.fitting-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fitting-controls button[aria-pressed=true]{background:#205648;color:white}
+.fitting-controls a{margin-left:auto;color:#205648;font-size:14px}
+.fitting-scroll{overflow-x:auto}
+#plans .fitting img{width:100%;max-width:1120px;min-width:860px;margin:5px auto}

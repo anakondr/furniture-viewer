@@ -67,9 +67,9 @@ the body. Check 12.7 ± 0.2 mm per runner. The 969 × 226 mm front leaves
 The 216 mm high box clears each rail by 10 mm. Its 600 mm depth includes
 a 15 mm back and 585 mm sides. The 15 mm applied front adds to its depth.
 Each 891.6 × 583 mm bottom clears
-the walls by 1 mm on each edge. Cut ten drawer panels and four 966 × 236 mm
-supports from three 1525 × 1525 × 15 mm plywood sheets. Keep the grain along
-each part's length and allow 10 mm between parts and at the sheet edges.
+the walls by 1 mm on each edge. Cut ten drawer panels and four 966 × 232 mm
+supports from two 1525 × 1525 × 15 mm plywood sheets. Keep the grain along
+each part’s length except for the two backs (grain along 216 mm). Allow at least 10 mm between parts and at the sheet edges.
 The list also includes sixteen 30 × 30 mm cleats and three 900 × 42 × 42 mm
 pine backing planks. The existing
 bunk bed and bought-in runners are excluded from cutting. The two measured
@@ -139,7 +139,8 @@ Countersink only the four post holes on each support. See runner-fitting.csv
 for the proposed hole positions. Check the slides before drilling.
 Measure from the front end of each part. On the drawer sides use 62, 260
 and 548 mm, 90 mm above the lower edge. On the supports use 98, 258 and
-482 mm, 100 mm above the lower edge. Use the same square pine section as
+482 mm, 98 mm above the installed lower edge. Centre the 232 mm supports
+with 2 mm above and below. See the four fitting diagrams under Cutting plans. Use the same square pine section as
 the bed posts. Enter prices for both timber sizes and the slide pairs in
 Materials to complete the estimate in GBP. Cut two outer backing
 planks and one shared centre plank. Keep W2 at the front. Face A on each

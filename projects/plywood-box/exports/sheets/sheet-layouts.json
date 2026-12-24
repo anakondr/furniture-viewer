@@ -1,7 +1,7 @@
 {
   "gap_width_mm": 10.0,
   "edge_margin_mm": 10.0,
-  "scope": "Equal sheet-edge margin and gap between full machining envelopes, including minimum blank sizes; annotations excluded. No tool-radius compensation applied.",
+  "scope": "Minimum margins between part envelopes and sheet edges. Dimensions in millimetres.",
   "sheets": [
     {
       "file": "sheets/plywood_15_sheet_01.dxf",
@@ -136,15 +136,15 @@
             1.0,
             0.0,
             10.0,
-            1196.0,
+            1198.0,
             0.0,
             1.0
           ],
           "envelope": [
             10.0,
-            1196.0,
+            1198.0,
             966.0,
-            236.0
+            232.0
           ],
           "handles": [
             "6B",
@@ -378,7 +378,7 @@
             10.0,
             10.0,
             966.0,
-            236.0
+            232.0
           ],
           "handles": [
             "33",
@@ -412,15 +412,15 @@
             1.0,
             0.0,
             10.0,
-            256.0,
+            258.0,
             0.0,
             1.0
           ],
           "envelope": [
             10.0,
-            256.0,
+            258.0,
             966.0,
-            236.0
+            232.0
           ],
           "handles": [
             "42",
@@ -454,15 +454,15 @@
             1.0,
             0.0,
             10.0,
-            502.0,
+            504.0,
             0.0,
             1.0
           ],
           "envelope": [
             10.0,
-            502.0,
+            504.0,
             966.0,
-            236.0
+            232.0
           ],
           "handles": [
             "51",

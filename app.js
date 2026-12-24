@@ -366,6 +366,36 @@ function openPlanPart(path,recordHistory=true,preserveFilter=false){
  const row=[...$('parts-table-wrap').querySelectorAll('tbody tr')].find(r=>r.dataset.part===url);
  if(row){row.classList.add('part-selected');requestAnimationFrame(()=>{if(tab==='parts'&&selectedPart===path){row.scrollIntoView({block:'center'});row.focus({preventScroll:true});}});}status(part.name);
 }
+function fittingDiagrams(){
+ const section=document.createElement('section');
+ section.className='fitting';
+ const title=document.createElement('h2');
+ title.textContent='Fitting diagrams';
+ const controls=document.createElement('div');
+ controls.className='fitting-controls';
+ const open=document.createElement('a');
+ open.target='_blank';open.rel='noopener';open.textContent='Open full size ↗';
+ const diagram=document.createElement('img');
+ const scroll=document.createElement('div');
+ scroll.className='fitting-scroll';
+ scroll.append(diagram);
+ const views=[['front','Drawer front'],['posts','Backing planks'],['support','Fixed runner'],['side','Moving runner']];
+ for(const [file,label] of views){
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>{
+   for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+   diagram.alt=label+' fitting dimensions in millimetres';
+   open.href=diagram.src=assetUrl('exports/fitting/'+file+'.svg');
+   scroll.scrollLeft=0;
+  };
+  controls.append(button);
+ }
+ controls.firstChild.click();
+ controls.append(open);
+ section.append(title,controls,scroll);
+ return section;
+}
 function plankPlan(plan){
  const card=document.createElement('article');card.className='plank-plan';
  const cuts=plan.boards.flatMap(board=>board.cuts);
@@ -674,6 +704,7 @@ export async function startViewer(selectedProject) {
    if(manifest.plans.some(url=>!manifest.sheetLayouts.some(s=>'exports/'+s.file.replace('.dxf','.svg')===url)))throw Error('Missing layout');
    notice.textContent=saw?'Orange lines show full-length saw cuts · '+params.sawWidth+' mm kerf · Use Next to follow the cutting order on each sheet.':
     'CNC · Minimum spacing of '+params.minPartMargin+' mm verified on all '+manifest.sheetLayouts.length+' sheets.';
+   if(project.id==='plywood-box')$('plans').prepend(fittingDiagrams());
    $('plans').prepend(notice);
   }
   for(const plan of manifest.plankPlans||[]){
