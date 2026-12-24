@@ -107,22 +107,22 @@
     {
       "file": "plywood_15/Runner_Support_Left.dxf",
       "name": "Runner Support Left",
-      "sha256": "c3651147dc82d63f6d81513d19a5486abc4ae9dfb5aabdebf506a6a8ebab5c2b",
+      "sha256": "da071271e7f481a662514ee7288beb5211bf2f5d95f681ff6bc8d87915dd73fc",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 3360010.047155075,
-      "dxf_volume_mm3": 3360010.047155075,
+      "python_volume_mm3": 3388990.047155075,
+      "dxf_volume_mm3": 3388990.047155075,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Runner_Support_Right.dxf",
       "name": "Runner Support Right",
-      "sha256": "0bf4ba1cdf424a21b01e3ecf947a9bf52047d647d2fe247cb9c7520829d8ca68",
+      "sha256": "22f0b07f4db3f08946117c2266f366e91e90717fa1917ba21e27b2c18b02ea1b",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 3360010.047155075,
-      "dxf_volume_mm3": 3360010.047155075,
+      "python_volume_mm3": 3388990.047155075,
+      "dxf_volume_mm3": 3388990.047155075,
       "omitted_edge_holes": 0,
       "matches": true
     },

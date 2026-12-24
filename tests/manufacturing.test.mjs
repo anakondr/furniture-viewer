@@ -101,7 +101,7 @@ test('Both drawer backs run across the grain with their 216 mm side along it',()
   }
 });
 
-test('Supports rest on the lower rail with 4 mm above and align on the 142 mm runner line',()=>{
+test('Supports rest on the lower rail with 2 mm above and align on the 142 mm runner line',()=>{
   const m=read(drawers.path+'manifest.json');
   const bed=m.reference.measurements;
   const fitting=read(drawers.path+'previews/54.json');
@@ -117,7 +117,7 @@ test('Supports rest on the lower rail with 4 mm above and align on the 142 mm ru
       const ys=read(drawers.path+part.mesh).positions.filter((_,i)=>i%3===1);
       const height=y=>part.matrix[13]+part.matrix[5]*y;
       const ends=[height(Math.min(...ys)),height(Math.max(...ys))].sort((a,b)=>a-b);
-      assert.deepEqual(ends,[bed.floor_rail_height,bed.underbed_clearance-4]);
+      assert.deepEqual(ends,[bed.floor_rail_height,bed.underbed_clearance-2]);
       const postHeights=m.joinery.assembly[part.id].filter(s=>s.length===40).map(s=>height(s.head[1]));
       assert.deepEqual(postHeights,part.matrix[5]>0?[82,218,82,218]:[238,102,238,102]);
       const screws=m.joinery.assembly[part.id].filter(s=>s.length===30);
