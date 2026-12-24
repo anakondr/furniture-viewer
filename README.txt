@@ -139,8 +139,8 @@ Countersink only the four post holes on each support. See runner-fitting.csv
 for the proposed hole positions. Check the slides before drilling.
 Measure from the front end of each part. On the drawer sides use 62, 260
 and 548 mm, 90 mm above the lower edge. On the supports use 98, 258 and
-482 mm, 98 mm above the installed lower edge. Centre the 232 mm supports
-with 2 mm above and below. See the four fitting diagrams under Cutting plans. Use the same square pine section as
+482 mm, 100 mm above the installed lower edge. Rest the 232 mm supports
+on the lower rail, leaving 4 mm clear above. See the four fitting diagrams under Cutting plans. Use the same square pine section as
 the bed posts. Enter prices for both timber sizes and the slide pairs in
 Materials to complete the estimate in GBP. Cut two outer backing
 planks and one shared centre plank. Keep W2 at the front. Face A on each

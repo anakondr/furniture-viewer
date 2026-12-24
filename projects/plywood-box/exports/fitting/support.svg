@@ -3,41 +3,47 @@
 <text x="38" y="42" fill="#526a69" font-size="16" font-weight="700" text-anchor="start">UNDER-BED DRAWERS     /     FITTING     03</text>
 <text x="1080" y="42" fill="#526a69" font-size="15" font-weight="700" text-anchor="end">DIMENSIONS IN MM</text>
 <text x="38" y="87" fill="#183f39" font-size="31" font-weight="700" text-anchor="start">Fixed runner on the plywood support</text>
-<text x="38" y="120" fill="#526a69" font-size="18" font-weight="400" text-anchor="start">Face A towards the drawer · Support starts 18 behind the bed front. Fit with 2 clear above and below.</text>
+<text x="38" y="120" fill="#526a69" font-size="18" font-weight="400" text-anchor="start">Face A towards the drawer · Support starts 18 behind the bed front. Rest on lower rail. Leave 4 clear at top.</text>
 <path d="M38 141 L1082 141" stroke="#cbdcd4" stroke-width="1.6" stroke-dasharray="none"/>
 <rect x="124" y="237.2" width="869.4" height="208.8" rx="0" fill="#d4ebe1" stroke="#183f39" stroke-width="1.6"/>
-<path d="M124 219.2 L993.4 219.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
-<path d="M120 224.2 L128 214.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
-<path d="M989.4 224.2 L997.4 214.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="558.7" y="210.2" fill="#183f39" font-size="17" font-weight="700" text-anchor="middle">966</text>
+<path d="M124 176.2 L993.4 176.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M120 181.2 L128 171.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M989.4 181.2 L997.4 171.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="558.7" y="167.2" fill="#183f39" font-size="17" font-weight="700" text-anchor="middle">966</text>
 <text x="109" y="259.2" fill="#526a69" font-size="16" font-weight="700" text-anchor="end">FRONT</text>
 <path d="M1018.4 237.2 L1018.4 446" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
 <path d="M1014.4 242.2 L1022.4 232.2" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
 <path d="M1014.4 451 L1022.4 441" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
 <text x="1028.4" y="347.6" fill="#183f39" font-size="17" font-weight="700" text-anchor="start">232</text>
-<circle cx="134.8" cy="411.8" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<circle cx="134.8" cy="289.4" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<circle cx="974.5" cy="411.8" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<circle cx="974.5" cy="289.4" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<rect x="124" y="446" width="869.4" height="19" rx="0" fill="#f6e1ba" stroke="#183f39" stroke-width="1.6"/>
+<text x="559" y="461" fill="#183f39" font-size="14" font-weight="700" text-anchor="middle">LOWER FRAME RAIL   •   0 GAP</text>
+<rect x="124" y="220.6" width="869.4" height="13" rx="0" fill="#f6e1ba" stroke="#183f39" stroke-width="1.6"/>
+<text x="555" y="211.2" fill="#a33913" font-size="16" font-weight="700" text-anchor="middle">4 mm top gap</text>
+<path d="M610 206.2 L658 206.2" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M658 206.2 L658 235.2" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="134.8" cy="410.0" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<circle cx="134.8" cy="287.6" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<circle cx="974.5" cy="410.0" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<circle cx="974.5" cy="287.6" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
 <text x="540" y="277.2" fill="#526a69" font-size="16" font-weight="400" text-anchor="middle">Left post holes shown · Right support flipped vertically</text>
-<rect x="123.1" y="340.8" width="540.0" height="34" rx="3" fill="#b1c8ce" stroke="#183f39" stroke-width="1.6"/>
-<path d="M124 357.8 L993.4 357.8" stroke="#183f39" stroke-width="1.6" stroke-dasharray="7 5"/>
-<path d="M212.2 349.8 L212.2 311.8" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="212.2" y="302.8" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">98</text>
-<circle cx="212.2" cy="357.8" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M356.20000000000005 349.8 L356.20000000000005 311.8" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="356.20000000000005" y="302.8" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">258</text>
-<circle cx="356.20000000000005" cy="357.8" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M557.8 349.8 L557.8 311.8" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="557.8" y="302.8" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">482</text>
-<circle cx="557.8" cy="357.8" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M99 357.8 L99 446" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
-<path d="M95 362.8 L103 352.8" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="123.1" y="339.0" width="540.0" height="34" rx="3" fill="#b1c8ce" stroke="#183f39" stroke-width="1.6"/>
+<path d="M124 356.0 L993.4 356.0" stroke="#183f39" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M212.2 348.0 L212.2 310.0" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="212.2" y="301.0" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">98</text>
+<circle cx="212.2" cy="356.0" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M356.20000000000005 348.0 L356.20000000000005 310.0" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="356.20000000000005" y="301.0" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">258</text>
+<circle cx="356.20000000000005" cy="356.0" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M557.8 348.0 L557.8 310.0" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="557.8" y="301.0" fill="#a33913" font-size="18" font-weight="700" text-anchor="middle">482</text>
+<circle cx="557.8" cy="356.0" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M99 356.0 L99 446" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M95 361.0 L103 351.0" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
 <path d="M95 451 L103 441" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="89" y="407.9" fill="#183f39" font-size="17" font-weight="700" text-anchor="end">98</text>
+<text x="89" y="407.0" fill="#183f39" font-size="17" font-weight="700" text-anchor="end">100</text>
 <text x="134" y="494" fill="#183f39" font-size="18" font-weight="700" text-anchor="start">All three centres measured from front end   •   Centreline 142 above floor</text>
 <rect x="36" y="537" width="1048" height="130" rx="10" fill="#f0f6f3" stroke="none" stroke-width="1.6"/>
-<text x="55" y="566" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Drill Ø4.5 through at 98, 258, 482 from front and 98 up. Leave runner holes plain. Use 4 × 30 pan heads.</text>
+<text x="55" y="566" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Drill Ø4.5 through at 98, 258, 482 from front and 100 up. Leave runner holes plain. Use 4 × 30 pan heads.</text>
 <text x="55" y="594" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Backing pilots: 74, 234, 458 from W2 and 21 up. Ø2.5 × 13.8 deep on outer face A or shared faces A and B.</text>
-<text x="55" y="622" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Post holes: 12 and 945 from front. Heights from bottom: left 38 / 174, right 58 / 194. Countersink A. Use 4 × 40.</text>
+<text x="55" y="622" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Post holes: 12 and 945 from front. Heights from bottom: left 40 / 176, right 60 / 196. Countersink A. Use 4 × 40.</text>
 <text x="55" y="650" fill="#a33913" font-size="17" font-weight="700" text-anchor="start">GTV PK-PRO-H45-600: 923.6 body exceeds 600 width limit. Confirm a suitable slide before drilling.</text></svg>

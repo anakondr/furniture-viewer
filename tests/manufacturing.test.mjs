@@ -101,13 +101,13 @@ test('Both drawer backs run across the grain with their 216 mm side along it',()
   }
 });
 
-test('Narrowed supports keep 2 mm clear at each rail and align on the 142 mm runner line',()=>{
+test('Supports rest on the lower rail with 4 mm above and align on the 142 mm runner line',()=>{
   const m=read(drawers.path+'manifest.json');
   const bed=m.reference.measurements;
   const fitting=read(drawers.path+'previews/54.json');
   const row=name=>fitting.find(r=>r[0]===name);
   const support=row('Plywood support'), plank=row('Backing plank'), side=row('Drawer side');
-  assert.equal(+support[3]+bed.floor_rail_height+2,142);
+  assert.equal(+support[3]+bed.floor_rail_height,142);
   assert.equal(+side[3]+bed.floor_rail_height+10,142);
   assert.deepEqual(support[2].split(',').map(x=>Number(x)+18),plank[2].split(',').map(x=>Number(x)+bed.post_depth));
   for(const name of ['python','dxf','stp']){
@@ -117,7 +117,9 @@ test('Narrowed supports keep 2 mm clear at each rail and align on the 142 mm run
       const ys=read(drawers.path+part.mesh).positions.filter((_,i)=>i%3===1);
       const height=y=>part.matrix[13]+part.matrix[5]*y;
       const ends=[height(Math.min(...ys)),height(Math.max(...ys))].sort((a,b)=>a-b);
-      assert.deepEqual(ends,[bed.floor_rail_height+2,bed.underbed_clearance-2]);
+      assert.deepEqual(ends,[bed.floor_rail_height,bed.underbed_clearance-4]);
+      const postHeights=m.joinery.assembly[part.id].filter(s=>s.length===40).map(s=>height(s.head[1]));
+      assert.deepEqual(postHeights,part.matrix[5]>0?[82,218,82,218]:[238,102,238,102]);
       const screws=m.joinery.assembly[part.id].filter(s=>s.length===30);
       assert.deepEqual(screws.map(s=>s.head[0]),support[2].split(',').map(Number));
       for(const screw of screws)assert.equal(height(screw.head[1]),142);
