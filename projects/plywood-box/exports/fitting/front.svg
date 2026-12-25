@@ -12,8 +12,8 @@
 <rect x="124" y="220" width="862.41" height="201.14000000000001" rx="0" fill="#fbf1de" stroke="#183f39" stroke-width="1.6"/>
 <rect x="144.203" y="224.45" width="13.35" height="192.24" rx="0" fill="#d4ebe1" stroke="#183f39" stroke-width="1.6"/>
 <rect x="952.857" y="224.45" width="13.35" height="192.24" rx="0" fill="#d4ebe1" stroke="#183f39" stroke-width="1.6"/>
-<rect x="157.553" y="229.79" width="26.7" height="146.85" rx="0" fill="#bfd6cb" stroke="#183f39" stroke-width="1.6"/>
-<rect x="926.157" y="229.79" width="26.7" height="146.85" rx="0" fill="#bfd6cb" stroke="#183f39" stroke-width="1.6"/>
+<rect x="157.553" y="229.79" width="35.6" height="146.85" rx="0" fill="#bfd6cb" stroke="#183f39" stroke-width="1.6"/>
+<rect x="917.257" y="229.79" width="35.6" height="146.85" rx="0" fill="#bfd6cb" stroke="#183f39" stroke-width="1.6"/>
 <path d="M144.203 224.45 L966.207 224.45" stroke="#526a69" stroke-width="1.6" stroke-dasharray="6 4"/>
 <path d="M144.203 416.69 L966.207 416.69" stroke="#526a69" stroke-width="1.6" stroke-dasharray="6 4"/>
 <rect x="506" y="273.4" width="98" height="24" rx="12" fill="white" stroke="#183f39" stroke-width="1.6"/>
@@ -43,7 +43,7 @@
 <text x="555" y="480" fill="#183f39" font-size="20" font-weight="700" text-anchor="middle">Rail clearance: 5 mm above · 5 mm below</text>
 <text x="555" y="513" fill="#526a69" font-size="16" font-weight="400" text-anchor="middle">Hole centres measured from the front panel’s left and bottom edges</text>
 <rect x="36" y="537" width="1048" height="130" rx="10" fill="#f0f6f3" stroke="none" stroke-width="1.6"/>
-<text x="55" y="566" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Clamp square. Fit 30 × 30 cleats behind the front, type B at left and A at right. Use 4 × 40 screws.</text>
+<text x="55" y="566" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Clamp square. Fit 30 × 40 cleats behind the front, type B at left and A at right. Use 4 × 40 screws.</text>
 <text x="55" y="594" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Front into uprights: x = 53 and 916, heights 80 and 160. Bottom cleat: x = 199.5, 389.5, 579.5, 769.5 at 20.</text>
 <text x="55" y="622" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Side into upright: 15 from front end, heights 125 and 185 from side bottom. Countersink Ø4.5 on front A and side B.</text>
 <text x="55" y="650" fill="#a33913" font-size="17" font-weight="700" text-anchor="start">Keep 5 clear of each post and rail. Dry-fit both drawers and check diagonals before fixing.</text></svg>

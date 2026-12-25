@@ -57,49 +57,49 @@
       "matches": true
     },
     {
-      "file": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_A.dxf",
+      "file": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_A.dxf",
       "name": "Drawer Supported Corner Cleat A",
-      "sha256": "41d0bb65e9414cba8bab171e242e854bf92ecaf62a2660318a3dcf570bf9daec",
+      "sha256": "4fb294d33bbb14ad37ff3fc744c2a804512e26a893bbb5f6968421219385ed31",
       "extra_mm3": 245.43692606170245,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 148009.12614787664,
-      "dxf_volume_mm3": 148254.5630739383,
+      "python_volume_mm3": 197509.1261478766,
+      "dxf_volume_mm3": 197754.5630739383,
       "omitted_edge_holes": 2,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     },
     {
-      "file": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_B.dxf",
+      "file": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_B.dxf",
       "name": "Drawer Supported Corner Cleat B",
-      "sha256": "456cec5586db61a99f174bb55ddb945ad9728513950b358145e264e264ee7002",
+      "sha256": "81279f18eedd5396ff7390da4a3786b0f71126ed158f98e9705fe59fc7adda52",
       "extra_mm3": 245.43692606170293,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 148009.12614787664,
-      "dxf_volume_mm3": 148254.5630739383,
+      "python_volume_mm3": 197509.12614787664,
+      "dxf_volume_mm3": 197754.56307393833,
       "omitted_edge_holes": 2,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     },
     {
-      "file": "Whitewood_plank_30x30/Drawer_Supported_Bottom_Cleat.dxf",
+      "file": "Whitewood_plank_30x40/Drawer_Supported_Bottom_Cleat.dxf",
       "name": "Drawer Supported Bottom Cleat",
-      "sha256": "15c904b06c5f948824e7f2be94a7b94d49aa5866ce48de2b39b51ba9b6361d65",
+      "sha256": "055792dda67f57b581a24dec3a3ed8333d82de5619c17f924dda403eb2ce88da",
       "extra_mm3": 613.5923151542553,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 525395.5338327225,
-      "dxf_volume_mm3": 526009.1261478765,
+      "python_volume_mm3": 700895.5338327222,
+      "dxf_volume_mm3": 701509.1261478765,
       "omitted_edge_holes": 5,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     },
     {
-      "file": "Whitewood_plank_30x30/Drawer_Supported_Bottom_End_Cleat.dxf",
+      "file": "Whitewood_plank_30x40/Drawer_Supported_Bottom_End_Cleat.dxf",
       "name": "Drawer Supported Bottom End Cleat",
-      "sha256": "b3623825cb05b66ecfee606c507f90f8e73a02aa952790958290b5c093318940",
+      "sha256": "0693e36ed6f487ea5373709ebb36f67cf44fe8fe250670e21c75185c729e16db",
       "extra_mm3": 613.5923151542568,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 748595.533832722,
-      "dxf_volume_mm3": 749209.1261478763,
+      "python_volume_mm3": 974495.5338327222,
+      "dxf_volume_mm3": 975109.1261478765,
       "omitted_edge_holes": 5,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
@@ -339,7 +339,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_A.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_A.dxf",
       "stockType": "plank"
     },
     {
@@ -371,7 +371,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_B.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_B.dxf",
       "stockType": "plank"
     },
     {
@@ -403,7 +403,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_B.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_B.dxf",
       "stockType": "plank"
     },
     {
@@ -435,7 +435,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_A.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_A.dxf",
       "stockType": "plank"
     },
     {
@@ -467,7 +467,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -499,7 +499,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -531,7 +531,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_End_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_End_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -563,7 +563,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_End_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_End_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -750,7 +750,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_A.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_A.dxf",
       "stockType": "plank"
     },
     {
@@ -782,7 +782,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_B.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_B.dxf",
       "stockType": "plank"
     },
     {
@@ -814,7 +814,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_B.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_B.dxf",
       "stockType": "plank"
     },
     {
@@ -846,7 +846,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Corner_Cleat_A.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Corner_Cleat_A.dxf",
       "stockType": "plank"
     },
     {
@@ -878,7 +878,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -910,7 +910,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -942,7 +942,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_End_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_End_Cleat.dxf",
       "stockType": "plank"
     },
     {
@@ -974,7 +974,7 @@
           1.0
         ]
       ],
-      "dxf": "Whitewood_plank_30x30/Drawer_Supported_Bottom_End_Cleat.dxf",
+      "dxf": "Whitewood_plank_30x40/Drawer_Supported_Bottom_End_Cleat.dxf",
       "stockType": "plank"
     },
     {

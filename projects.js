@@ -58,7 +58,7 @@ async function openProject(project) {
   $('build-info').hidden = false;
   document.querySelector('nav').hidden = false;
   // Only load Three.js and the selected model after a project is opened.
-  const {startViewer} = await import('./app.js?v=whole-mm-195');
+  const {startViewer} = await import('./app.js?v=cleats-196');
   await startViewer(project);
 }
 

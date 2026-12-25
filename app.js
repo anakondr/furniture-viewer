@@ -379,7 +379,7 @@ function fittingDiagrams(){
  const scroll=document.createElement('div');
  scroll.className='fitting-scroll';
  scroll.append(diagram);
- const views=[['front','Drawer front'],['posts','Backing planks'],['support','Fixed runner'],['side','Moving runner']];
+ const views=[['front','Drawer front'],['posts','Backing planks'],['support','Fixed runner'],['side','Moving runner'],['cleats','Cleats']];
  for(const [file,label] of views){
   const button=document.createElement('button');
   button.textContent=label;

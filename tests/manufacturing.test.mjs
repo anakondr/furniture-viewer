@@ -150,10 +150,38 @@ test('Drawer widths preserve bottom gaps, cleat fit and space for slides',()=>{
   const length=name=>m.parts.find(p=>p.name===name).finishedDimensions[0];
   const width=length('Drawer Supported Back');
   assert.equal(width-2*15-2,length('Drawer Bottom'));
-  assert.equal(width-2*(15+30),length('Drawer Supported Bottom End Cleat'));
+  assert.equal(width-2*(15+plankPlans[0].thickness),length('Drawer Supported Bottom End Cleat'));
   assert.equal((length('Drawer Supported Front')-width)/2,23);
   for(const opening of ['left_opening','right_opening']){
     const gap=(m.reference.measurements[opening]-2*15-width)/2;
     assert.equal(gap,12.7+0.3);
+  }
+});
+
+test('30 × 40 cleats align with every 4 × 40 plywood fixing',()=>{
+  const manifest=read(drawers.path+'manifest.json');
+  const plan=manifest.plankPlans.find(p=>p.material==='Whitewood plank 30x40');
+  assert.deepEqual([plan.width,plan.thickness,plan.boards.length],[30,40,4]);
+  for(const board of plan.boards){
+    assert.deepEqual(board.cuts.map(c=>c.length),[813,585,165,165]);
+    assert.equal(board.offcut,60);
+  }
+  const parts=read(drawers.path+'stp.json');
+  const transform=(p,v)=>[0,1,2].map(i=>Math.round((p.matrix[12+i]+v.reduce((n,x,j)=>n+x*p.matrix[i+4*j],0))*100)/100);
+  for(const drawer of [0,1]){
+    const expected=[],actual=[];
+    for(const p of parts.filter(p=>p.id.startsWith('/'+drawer+'/') && p.mesh)){
+      const i=Number(p.id.split('/')[2]);
+      if(i<5){
+        for(const s of manifest.joinery.assembly[p.id].filter(s=>s.length===40))
+          expected.push(transform(p,s.head).join(','));
+      }else{
+        const item=manifest.parts.find(item=>manifest.files.some(f=>f.url===item.downloads.stp && f.preview===p.mesh));
+        const key=item.downloads.dxf.slice('exports/cnc/'.length);
+        for(const s of manifest.joinery.parts[key])actual.push(transform(p,s.head).join(','));
+      }
+    }
+    assert.equal(expected.length,52);
+    assert.deepEqual(actual.sort(),expected.sort());
   }
 });
