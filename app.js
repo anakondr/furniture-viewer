@@ -1,4 +1,4 @@
-import {settings,checkMargins,sawCuts,drawCuts} from './manufacturing.mjs';
+import {settings,checkSawSizes,checkMargins,sawCuts,drawCuts} from './manufacturing.mjs?v=whole-mm';
 import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
@@ -695,6 +695,7 @@ export async function startViewer(selectedProject) {
  const notice=document.createElement('p');
  notice.className='plan-check';
  try{
+  if(saw)checkSawSizes(manifest);
   const sequences=new Map();
   if(saw || params?.manufacturingType==='CNC'){
    for(const sheet of manifest.sheetLayouts){

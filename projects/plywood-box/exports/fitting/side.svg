@@ -8,7 +8,7 @@
 <rect x="124" y="182.48000000000002" width="713.6999999999999" height="263.52" rx="0" fill="#d4ebe1" stroke="#183f39" stroke-width="1.6"/>
 <path d="M124 164.48000000000002 L837.6999999999999 164.48000000000002" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
 <path d="M120 169.48000000000002 L128 159.48000000000002" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
-<path d="M833.6999999999999 169.48000000000002 L841.6999999999999 159.48000000000002" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M833.7 169.48000000000002 L841.6999999999999 159.48000000000002" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
 <text x="480.84999999999997" y="155.48000000000002" fill="#183f39" font-size="17" font-weight="700" text-anchor="middle">585</text>
 <text x="109" y="204.48000000000002" fill="#526a69" font-size="16" font-weight="700" text-anchor="end">FRONT</text>
 <path d="M862.6999999999999 182.48000000000002 L862.6999999999999 446" stroke="#526a69" stroke-width="1.6" stroke-dasharray="none"/>
@@ -37,5 +37,5 @@
 <rect x="36" y="537" width="1048" height="130" rx="10" fill="#f0f6f3" stroke="none" stroke-width="1.6"/>
 <text x="55" y="566" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Use Ø2.5 pilots 10.5 deep at 62, 260, 548 from the front and 90 up. Leave plain. Use three 4 × 12 screws.</text>
 <text x="55" y="594" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Align the moving member with the front end of the side. The fixed channel begins 2 behind the front’s inner face.</text>
-<text x="55" y="622" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Check the actual slide pattern, head clearance and free travel on both sides before loading.</text>
-<text x="55" y="650" fill="#a33913" font-size="17" font-weight="700" text-anchor="start">GTV PK-PRO-H45-600: 923.6 body exceeds 600 width limit. The 50 kg rating is unverified.</text></svg>
+<text x="55" y="622" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Allow 0.3 mm packing behind each moving channel for a 12.7 mm slide. Check fit and travel before loading.</text>
+<text x="55" y="650" fill="#a33913" font-size="17" font-weight="700" text-anchor="start">GTV PK-PRO-H45-600: 923 body exceeds 600 width limit. The 50 kg rating is unverified.</text></svg>

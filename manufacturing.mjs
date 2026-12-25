@@ -20,6 +20,24 @@ export function checkMargins(sheet, margin) {
   }
 }
 
+// Validate physical blanks before showing saw plans. Drill coordinates,
+// stock thickness and kerf can legitimately be fractional.
+export function checkSawSizes(manifest) {
+  function check(name, sizes) {
+    if (!sizes.every(n=>Number.isInteger(n) && n>0))
+      throw Error(name+' requires whole-millimetre saw dimensions');
+  }
+  for (const part of manifest.parts) {
+    check(part.name,part.cuttingDimensions);
+    check(part.name,part.finishedDimensions);
+  }
+  for (const sheet of manifest.sheetLayouts)
+    for (const p of sheet.placements) check(p.part,p.envelope.slice(2));
+  for (const plan of manifest.plankPlans || [])
+    for (const board of plan.boards)
+      for (const cut of board.cuts) check(cut.name,[cut.length]);
+}
+
 // A cut removes a full kerf strip from one current rectangle. Both children
 // inherit the other dimension unchanged. Keep coordinates in sheet millimetres.
 export function sawCuts(sheet, kerf) {
@@ -75,7 +93,10 @@ export function settings(panel,project) {
   if (p?.manufacturingType==='CNC') {
     row('Minimum internal radius',p.minInternalRadius+' mm');
     row('Minimum margin between parts',p.minPartMargin+' mm');
-  } else if (p?.manufacturingType==='Saw cutting') row('Saw width',p.sawWidth+' mm');
+  } else if (p?.manufacturingType==='Saw cutting') {
+    row('Saw width',p.sawWidth+' mm');
+    row('Part dimensions','Whole millimetres');
+  }
   panel.replaceChildren(heading,values);
 }
 

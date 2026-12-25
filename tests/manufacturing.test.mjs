@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkMargins,sawCuts} from '../manufacturing.mjs';
+import {checkMargins,sawCuts,checkSawSizes} from '../manufacturing.mjs';
 
 const read = path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
 const projects=read('projects.json');
@@ -124,5 +124,36 @@ test('Supports rest on the lower rail with 2 mm above and align on the 142 mm ru
       assert.deepEqual(screws.map(s=>s.head[0]),support[2].split(',').map(Number));
       for(const screw of screws)assert.equal(height(screw.head[1]),142);
     }
+  }
+});
+
+for (const project of projects.filter(p=>p.parameters?.manufacturingType==='Saw cutting')) {
+  test(project.name+' uses whole millimetres in saw plans and cut lists',()=>{
+    const m=read(project.path+'manifest.json');
+    checkSawSizes(m);
+    for(const file of m.files.filter(f=>f.kind==='csv')){
+      const [header,...rows]=read(project.path+file.preview);
+      if(header[0]!=='L' || header[1]!=='W')continue;
+      for(const [l,w,q,name] of rows){
+        const part=m.parts.find(p=>p.name===name);
+        assert.deepEqual([+l,+w],part.cuttingDimensions);
+        assert.equal(+q,part.quantity);
+      }
+    }
+    m.parts[0].cuttingDimensions[0]+=0.1;
+    assert.throws(()=>checkSawSizes(m),/whole-millimetre/);
+  });
+}
+
+test('Drawer widths preserve bottom gaps, cleat fit and space for slides',()=>{
+  const m=read(drawers.path+'manifest.json');
+  const length=name=>m.parts.find(p=>p.name===name).finishedDimensions[0];
+  const width=length('Drawer Supported Back');
+  assert.equal(width-2*15-2,length('Drawer Bottom'));
+  assert.equal(width-2*(15+30),length('Drawer Supported Bottom End Cleat'));
+  assert.equal((length('Drawer Supported Front')-width)/2,23);
+  for(const opening of ['left_opening','right_opening']){
+    const gap=(m.reference.measurements[opening]-2*15-width)/2;
+    assert.equal(gap,12.7+0.3);
   }
 });

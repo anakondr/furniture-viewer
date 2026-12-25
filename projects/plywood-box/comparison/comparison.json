@@ -4,22 +4,22 @@
     {
       "file": "plywood_15/Drawer_Supported_Front.dxf",
       "name": "Drawer Supported Front",
-      "sha256": "8eee65d5381b131573fb10938c0a7bb2ef4c0a6dbe34677687c24ca98365567b",
+      "sha256": "168264b1d46a58c139a4380623178ed8ccec8e95b3e9833bc5546b21ff456c2f",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
       "python_volume_mm3": 3225097.766673158,
-      "dxf_volume_mm3": 3225097.7666731593,
+      "dxf_volume_mm3": 3225097.766673158,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Supported_Back.dxf",
       "name": "Drawer Supported Back",
-      "sha256": "976fca898bd8556850a262428ad5c02386cf70cd324cd6995edc1170fbaf4d55",
+      "sha256": "e9fa54428291cd124106e74e2c3e64976cff0664a07bfe0570a8f5f6c6012da9",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 2990555.4824629435,
-      "dxf_volume_mm3": 2990555.4824629435,
+      "python_volume_mm3": 2988611.4824629435,
+      "dxf_volume_mm3": 2988611.4824629435,
       "omitted_edge_holes": 0,
       "matches": true
     },
@@ -48,11 +48,11 @@
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "9f5557c10db455b99945494ad2a000321d9a475ae6dacb81c786248f18e4e0c5",
+      "sha256": "36610e30db1dab483ef7b4f2f09497064789bb14ebde86dae85245a57b4a2abc",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 7792270.7061573565,
-      "dxf_volume_mm3": 7792270.7061573565,
+      "python_volume_mm3": 7787023.7061573565,
+      "dxf_volume_mm3": 7787023.7061573565,
       "omitted_edge_holes": 0,
       "matches": true
     },
@@ -95,11 +95,11 @@
     {
       "file": "Whitewood_plank_30x30/Drawer_Supported_Bottom_End_Cleat.dxf",
       "name": "Drawer Supported Bottom End Cleat",
-      "sha256": "35ae761de9cbe3c1d7064c5004a3e288013fe7c73678d7c668991f297f105ba0",
+      "sha256": "b3623825cb05b66ecfee606c507f90f8e73a02aa952790958290b5c093318940",
       "extra_mm3": 613.5923151542568,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 749135.5338327225,
-      "dxf_volume_mm3": 749749.1261478765,
+      "python_volume_mm3": 748595.533832722,
+      "dxf_volume_mm3": 749209.1261478763,
       "omitted_edge_holes": 5,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
