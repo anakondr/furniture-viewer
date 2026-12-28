@@ -12,14 +12,12 @@ def save(path, value):
     file.write_text(json.dumps(value, separators=(',',':'), ensure_ascii=False)+'\n')
     return path
 
-width, slats, gap = 780, 24, 32
-sw, st, rail, foot = 40, 18, 44, 80
+width, slats, gap = 780, 18, 32
+sw, st, rail, foot = 69, 18, 44, 80
 channel = 120
 length = slats*sw+(slats-1)*gap
 height = 2*rail+st
 stock, kerf = 2400, 3
-board_width, strips = 169, 4
-assert strips*sw+(strips-1)*kerf == board_width
 parts, files, plans, items, finishes = [], [], [], [], {}
 rows = []
 def plank(name,l,w,h,count):
@@ -60,9 +58,6 @@ beam=plank('Rail',length,rail,rail,6)
 pad=plank('Foot',foot,rail,rail,18)
 for group in ([slat],[beam,pad]):
     selected=[p for p in parts if p['name'] in group]
-    ripped=group==[slat]
-    if ripped:
-        selected[0]['sheet']=f'Spruce {board_width}x{st}'
     material=selected[0]['sheet']
     w,h=map(int,material.split()[1].split('x'))
     boards=[]
@@ -78,17 +73,11 @@ for group in ([slat],[beam,pad]):
             board['cuts'].append(dict(name=p['name'],length=size,start=stock-board['offcut'],part=p['name']+'.dxf'))
             board['offcut']-=size+kerf
             assert board['offcut']>=0
-    plan=dict(type='plank',material=material,width=w,thickness=h,stockLength=stock,kerf=kerf)
-    if ripped:
-        # Each board yields four identical strips, all with the same crosscuts.
-        assert len(boards)%strips==0 and all(b==boards[0] for b in boards)
-        boards=boards[::strips]
-        plan.update(stripWidth=sw,strips=strips)
-    plans.append(dict(**plan,boards=boards))
-    items.append(dict(id=material,name=f'{material.split()[0]} · {w} × {h} mm',group='Timber',detail=f'{stock} mm • finished section',
+    plans.append(dict(type='plank',material=material,width=w,thickness=h,stockLength=stock,kerf=kerf,boards=boards))
+    items.append(dict(id=material,name=f'Pine · {w} × {h} mm',group='Timber',detail=f'{stock} mm • finished section',
                      pack=1,buy=len(boards),required=len(boards),unit='plank',price=None,supplier='Choose supplier'))
     table=[['L','W','Q','Name','Thickness (mm)']]+[[*p['cuttingDimensions'],p['quantity'],p['name'],h] for p in selected]
-    filename=f'{material.split()[0].lower()}-{w}x{h}'
+    filename=f'pine-{w}x{h}'
     with (root/'exports'/(filename+'.csv')).open('w') as f:
         csv.writer(f,lineterminator='\n').writerows(table)
     files.append(dict(name=filename+'.csv',url='exports/'+filename+'.csv',kind='csv',preview=save('previews/'+filename+'.json',table)))
@@ -122,14 +111,14 @@ note='100 kg distributed target, unverified. Check bed fit and hardwood heating 
 save('manifest.json',dict(built=now,modelSha256=revision,assemblies=[dict(name='Panels',roots=['/'+str(i) for i in range(2)],included=True)],
     sources=dict.fromkeys(['python','stp','dxf'],assembly),labels=['Separate layers'],values=[0],opacity=1,files=files,parts=parts,
     finishMeshes=finishes,plans=[],sheetLayouts=[],plankPlans=plans,materials=dict(checked=now[:10],items=items),
-    description='Concept · '+dims,designNote=note,fittingViews=[['assembly','Panel layout'],['rips','Slat cuts']],view=[.53,.95,1]))
+    description='Concept · '+dims,designNote=note,fittingViews=[['assembly','Panel layout']],view=[.53,.95,1]))
 (root/'comparison').mkdir(exist_ok=True)
 (root/'comparison/comparison.txt').write_text('All three DXF outlines and STEP dimensions match the rectangular blanks. The views share the same placement model. Fixings and pilot holes are excluded.\n')
 catalog=Path('projects.json')
 projects=[p for p in json.loads(catalog.read_text()) if p['id']!='underbed-storage']
 projects.append(dict(id='underbed-storage',name='Underbed Storage',path='projects/underbed-storage/',description='Super king · ventilated support concept',
     parameters=dict(manufacturingType='Saw cutting',sawWidth=kerf),dimensions={'Overall concept':dims,'Each of two panels':f'{width} × {length} mm',
-    'Clear centre channel':f'{channel} mm','Slats per panel':f'{slats} × {sw} mm wide','Slat gaps':f'{gap} mm','Rail section':f'{rail} × {rail} mm','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{2*rail} mm',
+    'Clear centre channel':f'{channel} mm','Slat gaps':f'{gap} mm','Rail section':f'{rail} × {rail} mm','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{2*rail} mm',
     'Distributed load target':'100 kg total · 50 kg per panel','Floor temperature cap':'30 °C (reported)',
     'Heating clearance':'Awaiting confirmation'},
     scenes=[dict(id='assembly',name='Platform',groups=['Panels'])],revision=revision[:12],pieces=sum(p['quantity'] for p in parts),
