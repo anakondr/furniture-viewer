@@ -1,4 +1,4 @@
-import {settings,checkSawSizes,checkMargins,sawCuts,drawCuts} from './manufacturing.mjs?v=whole-mm';
+import {settings,checkSawSizes,checkMargins,sawCuts,drawCuts} from './manufacturing.mjs?v=storage-197';
 import * as THREE from 'three';
 import {CameraPreferences} from './camera.js?v=layout-106';
 import {VisibilityPreferences,visibilityRows} from './visibility.js?v=layout-105';
@@ -311,6 +311,7 @@ function showTab(next){
  else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+
   (project.planks?' · '+project.planks+(project.planks===1?' plank':' planks'):'')+' · Millimetres');
  else if(tab==='measurements')status('Existing bed frame · Millimetres · Preview only. Cutting plans stay unchanged.');
+ else if(tab==='materials' && manifest.materials.items.every(item=>item.price==null))status(project.name+' · Enter your own prices');
  else if(tab==='materials')status(project.name+' · UK retail estimates · '+new Date(manifest.materials.checked+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
  else if(tab==='parts')status(project.name+' · '+project.pieces+' pieces · Millimetres');
  else status(project.name+' · DXF reconstruction compared with Python');
@@ -379,7 +380,7 @@ function fittingDiagrams(){
  const scroll=document.createElement('div');
  scroll.className='fitting-scroll';
  scroll.append(diagram);
- const views=[['front','Drawer front'],['posts','Backing planks'],['support','Fixed runner'],['side','Moving runner'],['cleats','Cleats']];
+ const views=manifest.fittingViews || [['front','Drawer front'],['posts','Backing planks'],['support','Fixed runner'],['side','Moving runner'],['cleats','Cleats']];
  for(const [file,label] of views){
   const button=document.createElement('button');
   button.textContent=label;
@@ -438,7 +439,7 @@ function plankPlan(plan){
    else{
     const caption=document.createElement('span');caption.textContent=name;node.append(caption);
    }
-   if(!compact || node.tagName==='BUTTON')node.append(length+' mm');
+   if(!compact || (node.tagName==='BUTTON' && length/plan.stockLength>=0.065))node.append(length+' mm');
    bar.append(node);
   }
   for(const cut of board.cuts){
@@ -703,9 +704,9 @@ export async function startViewer(selectedProject) {
     else checkMargins(sheet,params.minPartMargin);
    }
    if(manifest.plans.some(url=>!manifest.sheetLayouts.some(s=>'exports/'+s.file.replace('.dxf','.svg')===url)))throw Error('Missing layout');
-   notice.textContent=saw?'Orange lines show full-length saw cuts · '+params.sawWidth+' mm kerf · Use Next to follow the cutting order on each sheet.':
+   notice.textContent=saw?'Orange lines show full-length saw cuts · '+params.sawWidth+' mm kerf'+(manifest.sheetLayouts.length?' · Use Next to follow the cutting order on each sheet.':''):
     'CNC · Minimum spacing of '+params.minPartMargin+' mm verified on all '+manifest.sheetLayouts.length+' sheets.';
-   if(project.id==='plywood-box')$('plans').prepend(fittingDiagrams());
+   if(project.id==='plywood-box'||manifest.fittingViews)$('plans').prepend(fittingDiagrams());
    $('plans').prepend(notice);
   }
   for(const plan of manifest.plankPlans||[]){

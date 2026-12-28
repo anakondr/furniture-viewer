@@ -185,3 +185,50 @@ test('30 × 40 cleats align with every 4 × 40 plywood fixing',()=>{
     assert.deepEqual(actual.sort(),expected.sort());
   }
 });
+
+test('Underbed Storage blanks, stock and assembled panels agree',()=>{
+  const project=projects.find(p=>p.id==='underbed-storage');
+  const model=read(project.path+'manifest.json');
+  const pieces=read(project.path+model.sources.python).filter(row=>!row.group);
+  assert.equal(pieces.length,project.pieces);
+  const totals=new Map();
+  for(const plan of model.plankPlans){
+    assert.equal(plan.kerf,project.parameters.sawWidth);
+    assert.equal(plan.boards.length,model.materials.items.find(i=>i.id===plan.material).buy);
+    for(const board of plan.boards){
+      let start=0;
+      for(const cut of board.cuts){
+        assert.equal(cut.start,start);
+        const part=model.parts.find(p=>p.downloads.dxf==='exports/cnc/'+cut.part);
+        assert.deepEqual(part.cuttingDimensions,[cut.length,plan.width]);
+        assert.equal(part.sheet,plan.material);
+        totals.set(part.name,(totals.get(part.name)||0)+1);
+        start+=cut.length+plan.kerf;
+      }
+      assert.ok(board.offcut>=0);
+      assert.equal(start+board.offcut,plan.stockLength);
+    }
+  }
+  for(const part of model.parts){
+    assert.equal(totals.get(part.name),part.quantity);
+    assert.equal(pieces.filter(p=>p.name===part.name).length,part.quantity);
+  }
+  const boxes=pieces.map(({mesh,matrix:m,name})=>{
+    const {positions}=read(project.path+mesh);
+    const ranges=[0,1,2].map(k=>{
+      const coords=[];
+      for(let i=0;i<positions.length;i+=3)
+        coords.push(m[12+k]+m[k]*positions[i]+m[k+4]*positions[i+1]+m[k+8]*positions[i+2]);
+      return [Math.min(...coords),Math.max(...coords)];
+    });
+    return {name,ranges};
+  });
+  for(const [i,a] of boxes.entries()){
+    const overlaps=(b,k)=>a.ranges[k][1]>b.ranges[k][0] && b.ranges[k][1]>a.ranges[k][0];
+    for(const b of boxes.slice(i+1))assert.ok(![0,1,2].every(k=>overlaps(b,k)));
+    if(a.name==='Foot')assert.equal(a.ranges[1][0],0);
+    else assert.equal(boxes.filter(b=>b.ranges[1][1]===a.ranges[1][0]&&overlaps(b,0)&&overlaps(b,2)).length,3);
+    assert.ok(a.ranges[0][1]<=780 || a.ranges[0][0]>=900);
+  }
+  assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1796]);
+});

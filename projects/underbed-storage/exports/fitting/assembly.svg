@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770">
+<style>text{font:17px sans-serif;fill:#173d35}.k{font:bold 15px sans-serif;letter-spacing:1px;fill:#297361}.h{font:bold 30px sans-serif}.d{font:bold 17px sans-serif;fill:#a0451d}.b{font:bold 20px sans-serif}</style>
+<rect width="1120" height="770" fill="#fff"/>
+<text x="40" y="40" class="k">UNDERBED STORAGE   /   SUPER KING                                  CONCEPT    •    DIMENSIONS IN MM</text>
+<text x="40" y="86" class="h">Four lift-out panels</text>
+<text x="40" y="118">1680 × 1796 overall   ·   120 centre channel   ·   10 between head and foot panels</text>
+<defs>
+<g id="rail" fill="#49927f" stroke="#20584a" stroke-width="2"><rect width="44" height="893"/></g>
+<g id="slat">
+<rect width="780" height="69" rx="3" fill="#efd3a8" stroke="#906139" stroke-width="2"/>
+<g fill="#70422d"><circle cx="40" cy="34.5" r="6"/><circle cx="390" cy="34.5" r="6"/><circle cx="740" cy="34.5" r="6"/></g>
+</g>
+<g id="panel">
+<use href="#rail" x="18"/><use href="#rail" x="368"/><use href="#rail" x="718"/>
+<use href="#slat"/><use href="#slat" y="103"/><use href="#slat" y="206"/><use href="#slat" y="309"/><use href="#slat" y="412"/><use href="#slat" y="515"/><use href="#slat" y="618"/><use href="#slat" y="721"/><use href="#slat" y="824"/>
+</g>
+</defs>
+<text x="40" y="166" class="k">01   /   ONE PANEL FROM ABOVE</text>
+<g transform="translate(42 190) scale(.49)"><use href="#panel"/></g>
+<text x="43" y="656" class="b">780 wide × 893 long</text>
+<text x="43" y="686">Rail centres from the left edge</text>
+<text x="43" y="713" class="d">40   /   390   /   740</text>
+<text x="470" y="166" class="k">02   /   SIDE SECTION</text>
+<g transform="translate(470 198) scale(.67)">
+<g fill="#efd3a8" stroke="#906139" stroke-width="1.5">
+<rect width="69" height="18"/><rect x="103" width="69" height="18"/><rect x="206" width="69" height="18"/><rect x="309" width="69" height="18"/><rect x="412" width="69" height="18"/><rect x="515" width="69" height="18"/><rect x="618" width="69" height="18"/><rect x="721" width="69" height="18"/><rect x="824" width="69" height="18"/>
+</g>
+<rect y="18" width="893" height="44" fill="#49927f"/>
+<g fill="#214f44"><rect y="62" width="80" height="44"/><rect x="406" y="62" width="80" height="44"/><rect x="813" y="62" width="80" height="44"/></g>
+<path d="M0 107H893" stroke="#9b724b" stroke-width="4"/>
+</g>
+<text x="470" y="301" class="d">106 high   ·   44 under rails   ·   88 under slats</text>
+<text x="470" y="342" class="k">03   /   ASSEMBLY PER PANEL</text>
+<text x="470" y="373">Three 893 × 44 × 44 rails run head to foot.</text>
+<text x="470" y="400">Fit three 80 × 44 × 44 feet under each rail. Start them</text>
+<text x="470" y="425">at 0, 406 and 813 from the same end. Predrill from below.</text>
+<text x="470" y="450">Place 4 × 70 screws 20 from each foot’s starting edge,</text>
+<text x="470" y="475">centred across the foot. Recess heads clear of the floor.</text>
+<text x="470" y="511">Lay nine 780 × 69 × 18 slats across the rails with 34 gaps.</text>
+<text x="470" y="536">Start flush. Predrill and countersink one 4 × 45 screw</text>
+<text x="470" y="561">at each dot. Smooth all edges that touch the fabric.</text>
+<rect x="454" y="584" width="636" height="159" rx="10" fill="#f3f6ef"/>
+<text x="470" y="612" class="k">CHECK BEFORE BUILDING</text>
+<text x="470" y="639">Test the fit under the empty mesh and around all bed legs.</text>
+<text x="470" y="664">Keep clothing over the panels and air paths clear. Confirm</text>
+<text x="470" y="689">the hardwood surface limit and ventilation requirements.</text>
+<text x="470" y="718" class="d">25 kg spread per panel is a target only. Do not stand on it.</text>
+</svg>

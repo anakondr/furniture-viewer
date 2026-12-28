@@ -97,6 +97,7 @@ export function settings(panel,project) {
     row('Saw width',p.sawWidth+' mm');
     row('Part dimensions','Whole millimetres');
   }
+  for (const [key,value] of Object.entries(project.dimensions || {})) row(key,value);
   panel.replaceChildren(heading,values);
 }
 
