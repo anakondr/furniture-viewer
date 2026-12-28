@@ -404,10 +404,13 @@ function plankPlan(plan){
  const title=document.createElement('strong'),description=document.createElement('span');
  title.textContent=plan.material.replace(/(\d)x(\d)/,'$1 × $2')+' mm';
  description.textContent=`${plan.stockLength} mm stock · ${plan.kerf} mm saw kerf`;
+ if(plan.strips){
+  description.textContent+=' · Rip each plank into '+plan.strips+' strips of '+plan.stripWidth+' mm. Repeat the cuts shown on every strip.';
+ }
  toolbar.append(title,description);card.append(toolbar);
  for(const [i,board] of plan.boards.entries()){
   const row=document.createElement('div'),label=document.createElement('strong'),bar=document.createElement('div');
-  row.className='plank-row';label.textContent='Plank '+(i+1);bar.className='plank-bar';
+  row.className='plank-row';label.textContent='Plank '+(i+1)+(plan.strips?' · per strip':'');bar.className='plank-bar';
   const compact=board.cuts.length>2;
   if(compact){
    const summary=new Map();

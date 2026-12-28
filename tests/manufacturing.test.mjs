@@ -195,17 +195,22 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   for(const root of model.assemblies[0].roots){
     const panel=pieces.filter(p=>p.id.startsWith(root+'/'));
     const starts=panel.filter(p=>p.name==='Slat').map(p=>Math.abs(p.matrix[14])).sort((a,b)=>a-b);
-    assert.deepEqual(starts,Array.from({length:18},(_,i)=>i*(69+32)));
+    assert.deepEqual(starts,Array.from({length:24},(_,i)=>i*(40+32)));
     const feet=panel.filter(p=>p.name==='Foot').map(p=>Math.abs(p.matrix[14]));
-    assert.deepEqual([...new Set(feet)].sort((a,b)=>a-b),[0,853,1706]);
-    for(const [name,count] of Object.entries({Foot:9,Rail:3,Slat:18}))
+    assert.deepEqual([...new Set(feet)].sort((a,b)=>a-b),[0,808,1616]);
+    for(const [name,count] of Object.entries({Foot:9,Rail:3,Slat:24}))
       assert.equal(panel.filter(p=>p.name===name).length,count);
   }
+  const slats=model.plankPlans.find(p=>p.width===169);
+  assert.equal(slats.boards.length,4);
+  assert.equal(slats.strips,4);
+  assert.equal(slats.strips*slats.stripWidth+(slats.strips-1)*slats.kerf,slats.width);
+  assert.ok(slats.boards.every(b=>b.offcut===51 && b.cuts.length===3));
   const square=model.plankPlans.find(p=>p.width===44 && p.thickness===44);
   assert.equal(square.boards.length,6);
   for(const board of square.boards){
     assert.deepEqual(board.cuts.map(c=>c.name),['Rail','Foot','Foot','Foot']);
-    assert.equal(board.offcut,362);
+    assert.equal(board.offcut,452);
   }
   const totals=new Map();
   for(const plan of model.plankPlans){
@@ -216,9 +221,9 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
       for(const cut of board.cuts){
         assert.equal(cut.start,start);
         const part=model.parts.find(p=>p.downloads.dxf==='exports/cnc/'+cut.part);
-        assert.deepEqual(part.cuttingDimensions,[cut.length,plan.width]);
+        assert.deepEqual(part.cuttingDimensions,[cut.length,plan.stripWidth??plan.width]);
         assert.equal(part.sheet,plan.material);
-        totals.set(part.name,(totals.get(part.name)||0)+1);
+        totals.set(part.name,(totals.get(part.name)||0)+(plan.strips??1));
         start+=cut.length+plan.kerf;
       }
       assert.ok(board.offcut>=0);
@@ -242,10 +247,10 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   for(const [i,a] of boxes.entries()){
     const overlaps=(b,k)=>a.ranges[k][1]>b.ranges[k][0] && b.ranges[k][1]>a.ranges[k][0];
     for(const b of boxes.slice(i+1))assert.ok(![0,1,2].every(k=>overlaps(b,k)));
-    if(a.name==='Rail')assert.deepEqual(a.ranges.slice(1),[[44,88],[-1786,0]]);
+    if(a.name==='Rail')assert.deepEqual(a.ranges.slice(1),[[44,88],[-1696,0]]);
     if(a.name==='Foot')assert.deepEqual(a.ranges[1],[0,44]);
     else assert.equal(boxes.filter(b=>b.ranges[1][1]===a.ranges[1][0]&&overlaps(b,0)&&overlaps(b,2)).length,3);
     assert.ok(a.ranges[0][1]<=780 || a.ranges[0][0]>=900);
   }
-  assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1786]);
+  assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1696]);
 });
