@@ -12,11 +12,10 @@ def save(path, value):
     file.write_text(json.dumps(value, separators=(',',':'), ensure_ascii=False)+'\n')
     return path
 
-width, slats, gap = 780, 18, 34
+width, slats, gap = 780, 18, 32
 sw, st, rail, foot = 69, 18, 44, 80
-# Preserve both original banks of slats on a single continuous rail.
-channel, middle_gap = 120, 10
-length = slats*sw+(slats-2)*gap+middle_gap
+channel = 120
+length = slats*sw+(slats-1)*gap
 height = 2*rail+st
 stock, kerf = 2400, 3
 parts, files, plans, items, finishes = [], [], [], [], {}
@@ -102,7 +101,7 @@ for i,location in enumerate(('Left panel','Right panel')):
             add(pad,x,y,0,True)
         add(beam,x,0,rail,True)
     for j in range(slats):
-        y=j*(sw+gap)+(middle_gap-gap if j>=slats//2 else 0)
+        y=j*(sw+gap)
         add(slat,0,y,2*rail)
 assembly=save('assembly.json',rows)
 revision=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -119,7 +118,7 @@ catalog=Path('projects.json')
 projects=[p for p in json.loads(catalog.read_text()) if p['id']!='underbed-storage']
 projects.append(dict(id='underbed-storage',name='Underbed Storage',path='projects/underbed-storage/',description='Super king · ventilated support concept',
     parameters=dict(manufacturingType='Saw cutting',sawWidth=kerf),dimensions={'Overall concept':dims,'Each of two panels':f'{width} × {length} mm',
-    'Clear centre channel':f'{channel} mm','Slat gaps':f'{gap} mm · {middle_gap} mm at centre','Rail section':f'{rail} × {rail} mm','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{2*rail} mm',
+    'Clear centre channel':f'{channel} mm','Slat gaps':f'{gap} mm','Rail section':f'{rail} × {rail} mm','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{2*rail} mm',
     'Distributed load target':'100 kg total · 50 kg per panel','Floor temperature cap':'30 °C (reported)',
     'Heating clearance':'Awaiting confirmation'},
     scenes=[dict(id='assembly',name='Platform',groups=['Panels'])],revision=revision[:12],pieces=sum(p['quantity'] for p in parts),
