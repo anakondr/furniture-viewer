@@ -15,9 +15,9 @@ def save(path, value):
 width, slats, gap = 780, 18, 34
 sw, st, rail, foot = 69, 18, 44, 80
 # Preserve both original banks of slats on a single continuous rail.
-channel, middle_gap, rail_height = 120, 10, 69
+channel, middle_gap = 120, 10
 length = slats*sw+(slats-2)*gap+middle_gap
-height = rail+rail_height+st
+height = 2*rail+st
 stock, kerf = 2400, 3
 parts, files, plans, items, finishes = [], [], [], [], {}
 rows = []
@@ -55,9 +55,9 @@ def plank(name,l,w,h,count):
     return name
 
 slat=plank('Slat',width,sw,st,2*slats)
-beam=plank('Rail',length,rail,rail_height,6)
+beam=plank('Rail',length,rail,rail,6)
 pad=plank('Foot',foot,rail,rail,18)
-for group in ([slat],[beam],[pad]):
+for group in ([slat],[beam,pad]):
     selected=[p for p in parts if p['name'] in group]
     material=selected[0]['sheet']
     w,h=map(int,material.split()[1].split('x'))
@@ -65,7 +65,9 @@ for group in ([slat],[beam],[pad]):
     for p in selected:
         size=p['cuttingDimensions'][0]
         for _ in range(p['quantity']):
-            board=next((b for b in boards if b['offcut']>=size+kerf),None)
+            # Spread the feet evenly so each rail board has the same cut sequence.
+            board=max((b for b in boards if b['offcut']>=size+kerf),
+                      key=lambda b:b['offcut'],default=None)
             if board is None:
                 board=dict(cuts=[],offcut=stock)
                 boards.append(board)
@@ -101,7 +103,7 @@ for i,location in enumerate(('Left panel','Right panel')):
         add(beam,x,0,rail,True)
     for j in range(slats):
         y=j*(sw+gap)+(middle_gap-gap if j>=slats//2 else 0)
-        add(slat,0,y,rail+rail_height)
+        add(slat,0,y,2*rail)
 assembly=save('assembly.json',rows)
 revision=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 now=datetime.now(timezone.utc).isoformat()
@@ -117,7 +119,7 @@ catalog=Path('projects.json')
 projects=[p for p in json.loads(catalog.read_text()) if p['id']!='underbed-storage']
 projects.append(dict(id='underbed-storage',name='Underbed Storage',path='projects/underbed-storage/',description='Super king · ventilated support concept',
     parameters=dict(manufacturingType='Saw cutting',sawWidth=kerf),dimensions={'Overall concept':dims,'Each of two panels':f'{width} × {length} mm',
-    'Clear centre channel':f'{channel} mm','Slat gaps':f'{gap} mm · {middle_gap} mm at centre','Rail section':f'{rail} × {rail_height} mm on edge','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{rail+rail_height} mm',
+    'Clear centre channel':f'{channel} mm','Slat gaps':f'{gap} mm · {middle_gap} mm at centre','Rail section':f'{rail} × {rail} mm','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{2*rail} mm',
     'Distributed load target':'100 kg total · 50 kg per panel','Floor temperature cap':'30 °C (reported)',
     'Heating clearance':'Awaiting confirmation'},
     scenes=[dict(id='assembly',name='Platform',groups=['Panels'])],revision=revision[:12],pieces=sum(p['quantity'] for p in parts),

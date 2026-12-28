@@ -28,13 +28,13 @@
 <g fill="#efd3a8" stroke="#906139" stroke-width="2">
 <rect x="0" width="69" height="18"/><rect x="103" width="69" height="18"/><rect x="206" width="69" height="18"/><rect x="309" width="69" height="18"/><rect x="412" width="69" height="18"/><rect x="515" width="69" height="18"/><rect x="618" width="69" height="18"/><rect x="721" width="69" height="18"/><rect x="824" width="69" height="18"/><rect x="903" width="69" height="18"/><rect x="1006" width="69" height="18"/><rect x="1109" width="69" height="18"/><rect x="1212" width="69" height="18"/><rect x="1315" width="69" height="18"/><rect x="1418" width="69" height="18"/><rect x="1521" width="69" height="18"/><rect x="1624" width="69" height="18"/><rect x="1727" width="69" height="18"/>
 </g>
-<rect y="18" width="1796" height="69" fill="#49927f"/>
-<g fill="#214f44"><rect y="87" width="80" height="44"/><rect x="858" y="87" width="80" height="44"/><rect x="1716" y="87" width="80" height="44"/></g>
-<path d="M0 131H1796" stroke="#9b724b" stroke-width="4"/>
+<rect y="18" width="1796" height="44" fill="#49927f"/>
+<g fill="#214f44"><rect y="62" width="80" height="44"/><rect x="858" y="62" width="80" height="44"/><rect x="1716" y="62" width="80" height="44"/></g>
+<path d="M0 106H1796" stroke="#9b724b" stroke-width="4"/>
 </g>
-<text x="470" y="301" class="d">131 high   ·   44 under rails   ·   113 under slats</text>
+<text x="470" y="301" class="d">106 high   ·   44 under rails   ·   88 under slats</text>
 <text x="470" y="342" class="k">03   /   ASSEMBLY PER PANEL</text>
-<text x="470" y="373">Stand three 1796 × 44 × 69 rails on edge, 69 high.</text>
+<text x="470" y="373">Use three 1796 × 44 × 44 rails. Cut feet from the offcuts.</text>
 <text x="470" y="400">Fit three 80 × 44 × 44 feet under each rail. Start them</text>
 <text x="470" y="425">at 0, 858 and 1716 from the same end. Predrill from below.</text>
 <text x="470" y="450">Place 4 × 70 screws 20 from each foot’s starting edge,</text>
