@@ -12,11 +12,12 @@ def save(path, value):
     file.write_text(json.dumps(value, separators=(',',':'), ensure_ascii=False)+'\n')
     return path
 
-width, slats, gap = 780, 9, 34
+width, slats, gap = 780, 18, 34
 sw, st, rail, foot = 69, 18, 44, 80
-length = slats*sw+(slats-1)*gap
-channel, seam = 120, 10
-height = 2*rail+st
+# Preserve both original banks of slats on a single continuous rail.
+channel, middle_gap, rail_height = 120, 10, 69
+length = slats*sw+(slats-2)*gap+middle_gap
+height = rail+rail_height+st
 stock, kerf = 2400, 3
 parts, files, plans, items, finishes = [], [], [], [], {}
 rows = []
@@ -53,10 +54,10 @@ def plank(name,l,w,h,count):
                       finishedDimensions=[l,w],cuttingDimensions=[l,w],downloads=downloads))
     return name
 
-slat=plank('Slat',width,sw,st,4*slats)
-beam=plank('Rail',length,rail,rail,12)
-pad=plank('Foot',foot,rail,rail,36)
-for group in ([slat],[beam,pad]):
+slat=plank('Slat',width,sw,st,2*slats)
+beam=plank('Rail',length,rail,rail_height,6)
+pad=plank('Foot',foot,rail,rail,18)
+for group in ([slat],[beam],[pad]):
     selected=[p for p in parts if p['name'] in group]
     material=selected[0]['sheet']
     w,h=map(int,material.split()[1].split('x'))
@@ -79,15 +80,15 @@ for group in ([slat],[beam,pad]):
     with (root/'exports'/(filename+'.csv')).open('w') as f:
         csv.writer(f,lineterminator='\n').writerows(table)
     files.append(dict(name=filename+'.csv',url='exports/'+filename+'.csv',kind='csv',preview=save('previews/'+filename+'.json',table)))
-for size,count,detail in [(45,4*slats*3,'One per slat and rail crossing'),(70,36,'One through each foot into the rail')]:
+for size,count,detail in [(45,2*slats*3,'One per slat and rail crossing'),(70,18,'One through each foot into the rail')]:
     items.append(dict(id=str(size),name=f'4 × {size} mm countersunk wood screw',group='Provisional fixings',
         detail=detail,pack=1,buy=count,required=count,unit='screw',price=None,supplier='Choose supplier'))
-for i,location in enumerate(('Foot left','Foot right','Head left','Head right')):
+for i,location in enumerate(('Left panel','Right panel')):
     key=f'/{i}'
     rows.append(dict(id=key,name=location,group=True,depth=0,visible=True))
     def add(name,x,y,z,along=False):
         matrix=([0,1,0,0,-1,0,0,0] if along else [1,0,0,0,0,1,0,0])+[0,0,1,0,
-                x+(rail if along else 0)+(i%2)*(width+channel),y+(i//2)*(length+seam),z,1]
+                x+(rail if along else 0)+i*(width+channel),y,z,1]
         # Convert the shop drawing to the viewer's Y-up coordinates.
         for j in range(0,16,4):
             matrix[j+1],matrix[j+2]=matrix[j+2],-matrix[j+1]
@@ -99,13 +100,14 @@ for i,location in enumerate(('Foot left','Foot right','Head left','Head right'))
             add(pad,x,y,0,True)
         add(beam,x,0,rail,True)
     for j in range(slats):
-        add(slat,0,j*(sw+gap),2*rail)
+        y=j*(sw+gap)+(middle_gap-gap if j>=slats//2 else 0)
+        add(slat,0,y,rail+rail_height)
 assembly=save('assembly.json',rows)
 revision=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 now=datetime.now(timezone.utc).isoformat()
-dims=f'{width*2+channel} × {length*2+seam} × {height} mm'
+dims=f'{width*2+channel} × {length} × {height} mm'
 note='100 kg distributed target, unverified. Check bed fit and hardwood heating limits before cutting. Keep the centre channel clear.'
-save('manifest.json',dict(built=now,modelSha256=revision,assemblies=[dict(name='Panels',roots=['/'+str(i) for i in range(4)],included=True)],
+save('manifest.json',dict(built=now,modelSha256=revision,assemblies=[dict(name='Panels',roots=['/'+str(i) for i in range(2)],included=True)],
     sources=dict.fromkeys(['python','stp','dxf'],assembly),labels=['Separate layers'],values=[0],opacity=1,files=files,parts=parts,
     finishMeshes=finishes,plans=[],sheetLayouts=[],plankPlans=plans,materials=dict(checked=now[:10],items=items),
     description='Concept · '+dims,designNote=note,fittingViews=[['assembly','Panel layout']],view=[.53,.95,1]))
@@ -114,9 +116,9 @@ save('manifest.json',dict(built=now,modelSha256=revision,assemblies=[dict(name='
 catalog=Path('projects.json')
 projects=[p for p in json.loads(catalog.read_text()) if p['id']!='underbed-storage']
 projects.append(dict(id='underbed-storage',name='Underbed Storage',path='projects/underbed-storage/',description='Super king · ventilated support concept',
-    parameters=dict(manufacturingType='Saw cutting',sawWidth=kerf),dimensions={'Overall concept':dims,'Each of four panels':f'{width} × {length} mm',
-    'Clear centre channel':f'{channel} mm','Panel end gap':f'{seam} mm','Slat gap':f'{gap} mm','Below rails':f'{rail} mm','Below slats':f'{2*rail} mm',
-    'Distributed load target':'100 kg total · 25 kg per panel','Floor temperature cap':'30 °C (reported)',
+    parameters=dict(manufacturingType='Saw cutting',sawWidth=kerf),dimensions={'Overall concept':dims,'Each of two panels':f'{width} × {length} mm',
+    'Clear centre channel':f'{channel} mm','Slat gaps':f'{gap} mm · {middle_gap} mm at centre','Rail section':f'{rail} × {rail_height} mm on edge','Feet':'9 per panel · 18 total','Below rails':f'{rail} mm','Below slats':f'{rail+rail_height} mm',
+    'Distributed load target':'100 kg total · 50 kg per panel','Floor temperature cap':'30 °C (reported)',
     'Heating clearance':'Awaiting confirmation'},
     scenes=[dict(id='assembly',name='Platform',groups=['Panels'])],revision=revision[:12],pieces=sum(p['quantity'] for p in parts),
     sheetCuttingLists={},sheets=0,cover='previews/project.png',planks=sum(len(p['boards']) for p in plans)))

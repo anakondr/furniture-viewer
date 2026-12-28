@@ -191,6 +191,12 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   const model=read(project.path+'manifest.json');
   const pieces=read(project.path+model.sources.python).filter(row=>!row.group);
   assert.equal(pieces.length,project.pieces);
+  assert.deepEqual(model.assemblies[0].roots,['/0','/1']);
+  for(const root of model.assemblies[0].roots){
+    const panel=pieces.filter(p=>p.id.startsWith(root+'/'));
+    for(const [name,count] of Object.entries({Foot:9,Rail:3,Slat:18}))
+      assert.equal(panel.filter(p=>p.name===name).length,count);
+  }
   const totals=new Map();
   for(const plan of model.plankPlans){
     assert.equal(plan.kerf,project.parameters.sawWidth);
@@ -226,9 +232,10 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   for(const [i,a] of boxes.entries()){
     const overlaps=(b,k)=>a.ranges[k][1]>b.ranges[k][0] && b.ranges[k][1]>a.ranges[k][0];
     for(const b of boxes.slice(i+1))assert.ok(![0,1,2].every(k=>overlaps(b,k)));
-    if(a.name==='Foot')assert.equal(a.ranges[1][0],0);
+    if(a.name==='Rail')assert.deepEqual(a.ranges.slice(1),[[44,113],[-1796,0]]);
+    if(a.name==='Foot')assert.deepEqual(a.ranges[1],[0,44]);
     else assert.equal(boxes.filter(b=>b.ranges[1][1]===a.ranges[1][0]&&overlaps(b,0)&&overlaps(b,2)).length,3);
     assert.ok(a.ranges[0][1]<=780 || a.ranges[0][0]>=900);
   }
-  assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1796]);
+  assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,131,1796]);
 });
