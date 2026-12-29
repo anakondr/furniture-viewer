@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {steps,guides} from '../instructions.mjs';
 import {checkMargins,sawCuts,checkSawSizes} from '../manufacturing.mjs';
 
 const read = path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
@@ -376,4 +377,25 @@ test('500 mm left bay touches the wall and the bevelled filler joins both fronts
       }
     }
   }
+});
+
+test('Drawer assembly illustrations and screw totals agree with the exported kit',()=>{
+  const asset=path=>readFileSync(new URL('../'+drawers.path+'exports/'+path,import.meta.url),'utf8');
+  const kit={},used={};
+  for(const line of asset('screws.csv').trim().split(/\r?\n/).slice(1)){
+    const [,diameter,length,count]=line.split(',');
+    const size=diameter+' × '+length;
+    kit[size]=(kit[size]||0)+Number(count);
+  }
+  for(const step of steps){
+    assert.match(step.draw(),/<rect/,step.title);
+    for(const key of step.links)assert.ok(asset(guides[key][1]).length);
+    const match=step.tag.match(/^(\d+) × (\d+ × \d+) mm/);
+    if(match)used[match[2]]=(used[match[2]]||0)+Number(match[1]);
+  }
+  assert.deepEqual(used,kit);
+  const holes=asset('post-drilling.csv').trim().split(/\r?\n/).slice(1);
+  assert.equal(holes.length,kit['4 × 80']);
+  const drilling=steps.find(step=>step.links.includes('drill')).draw();
+  for(const hole of holes)assert.ok(drilling.includes(hole.split(',')[3]));
 });

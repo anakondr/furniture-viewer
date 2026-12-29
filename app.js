@@ -308,6 +308,7 @@ function showTab(next){
  $('appearance-control').hidden=!preview&&!(tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind));
  $('screw-control').hidden=true;
  $('measurements').hidden=tab!=='measurements';
+ $('instructions').hidden=tab!=='instructions';
  $('comparison').hidden=tab!=='comparison';$('settings').hidden=tab!=='settings';$('plans').hidden=tab!=='plans';$('materials').hidden=tab!=='materials';$('parts').hidden=tab!=='parts';
  assembly.visible=preview;fileGroup.visible=tab==='files'&&selectedFile&&['stp','step','stl'].includes(selectedFile.kind);
  $('file-toolbar').hidden=tab!=='files'||!selectedFile;$('document').hidden=tab!=='files'||selectedFile?.kind!=='csv';$('dxf-view').hidden=tab!=='files'||selectedFile?.kind!=='dxf';$('fit').hidden=tab==='files'&&!fileGroup.visible;
@@ -315,6 +316,7 @@ function showTab(next){
   style();tree();sceneStatus();
   if(!objects.size&&!sourceRequest)switchSource('python');
  }else if(tab==='files')status(selectedFile?.name||'Choose an exported file to preview.');
+ else if(tab==='instructions')status('Under-bed Drawers · Assembly guide · All dimensions in mm');
  else if(tab==='settings')status(project.name+' · Project settings · Read only');
  else if(tab==='plans')status(project.name+' · '+project.sheets+(project.sheets===1?' sheet':' sheets')+
   (project.planks?' · '+project.planks+(project.planks===1?' plank':' planks'):'')+' · Millimetres');
@@ -328,7 +330,7 @@ function showTab(next){
 }
 function table(rows){const t=document.createElement('table');rows.forEach((row,i)=>{const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell);}t.append(tr);});return t;}
 let selectedPart=null;
-const navigationScrollIds=['settings','plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison','measurements'];
+const navigationScrollIds=['instructions','settings','plans','materials','materials-scroll','parts-table-wrap','files-panel','comparison','measurements'];
 function navigationState(){return {tab,part:selectedPart,file:selectedFile?.url,partsFilter:$('parts-filter').value,fileFilter:$('filter').value,scroll:Object.fromEntries(navigationScrollIds.map(id=>[id,[$(id).scrollLeft,$(id).scrollTop]]))};}
 function navigationUrl(state){const hash=new URLSearchParams({tab:state.tab});if(state.part)hash.set('part',state.part);if(state.file&&state.tab==='files')hash.set('file',state.file);return location.pathname+location.search+'#'+hash;}
 function rememberNavigation(){const state=navigationState();history.replaceState(state,'',navigationUrl(state));}
@@ -345,6 +347,7 @@ function navigateTab(next){
 async function restoreNavigation(state){
  if(!manifest)return;++fileRequest;
  state=state||navigationFromUrl();const next=isAssemblyTab(state.tab)||['settings','plans','materials','parts','files','comparison'].includes(state.tab)
+   || (state.tab==='instructions' && project.id==='plywood-box')
    || (state.tab==='measurements'&&manifest.reference?.measurements) ? state.tab : project.scenes[0].id;
  if(next==='plans'&&tab==='parts'&&selectedPart){state={...state,part:selectedPart};history.replaceState(state,'',navigationUrl(state));}
  $('parts-filter').value=state.partsFilter||'';$('filter').value=state.fileFilter||'';selectedPart=manifest.parts.some(p=>p.downloads.dxf==='exports/cnc/'+state.part)?state.part:null;
@@ -670,6 +673,11 @@ export async function startViewer(selectedProject) {
    note.append(' ',plan);
   }
   note.hidden=false;
+ }
+ if(project.id==='plywood-box'){
+  const {mountInstructions}=await import('./instructions.mjs?v=200');
+  mountInstructions($('instructions'),assetUrl);
+  document.querySelector('[data-tab="instructions"]').hidden=false;
  }
  if(manifest.reference?.measurements){
   const button=document.createElement('button');

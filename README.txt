@@ -53,6 +53,11 @@ rail in the middle bay is at 925 mm. Check the room, installation clearance,
 wall restraints and rail fittings before cutting. Mark socket and wall
 fixings to match the selected hardware.
 
+Under-bed Drawers has an Instructions tab after Cutting plans. Follow the
+illustrated steps or select Print guide for one step per A4 landscape page.
+All dimensions are in millimetres. Check the linked drilling drawings
+and confirm bed and runner compatibility before starting.
+
 Under-bed Drawers uses two pairs of GTV PK-PRO-H45-600 full-extension
 runners with 600 mm travel. Review before cutting. GTV limits the drawer
 width to the nominal runner length. These bodies exceed it by 323 mm.

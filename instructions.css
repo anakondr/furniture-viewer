@@ -1,0 +1,51 @@
+#instructions{flex:1;min-width:0;overflow:auto;background:#f3f6f3;--forest:#1a5244;--rust:#aa4317}
+#instructions .manual{max-width:1310px;margin:auto;display:grid;grid-template-columns:238px minmax(0,1fr);gap:22px;padding:20px}
+#instructions .chapters{align-self:start;display:grid;gap:4px}
+#instructions h2{font-size:20px;margin:6px 0 12px}
+#instructions .chapters button{display:flex;align-items:center;text-align:left;border:1px solid transparent;background:transparent;gap:10px;font-weight:500;padding:8px}
+#instructions .chapters button:hover{background:#e1eee7}
+#instructions .chapters button[aria-current]{background:#d8eae0;color:#143d30;font-weight:700}
+#instructions .chapters b{font-size:12px;border:1px solid #baccc3;border-radius:50%;min-width:26px;line-height:26px;text-align:center}
+#instructions [aria-current] b{background:var(--forest);color:white}
+#instructions .chapters .print-guide{margin-top:12px;border-color:#b6c7c2;justify-content:center;background:white}
+#instructions .page{background:white;border:1px solid #d2dfd7;box-shadow:0 4px 14px #244a3708;border-radius:12px;padding:clamp(14px,2vw,30px)}
+#instructions .page:not(.current){display:none}
+#instructions .step-head,#instructions .step-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#instructions .step-head{color:var(--forest);font-weight:700;letter-spacing:1.2px;font-size:12px;text-transform:uppercase}
+#instructions h3{font-size:clamp(21px,2.15vw,31px);line-height:1.2;margin:10px 0 15px;letter-spacing:-.5px}
+#instructions .figure{overflow:auto;border:1px solid #dfe7e2;border-radius:8px;background:#fbfaf6}
+#instructions svg{width:100%;max-height:42vh;min-width:0;display:block}
+#instructions ol{padding:0;margin:16px 0;counter-reset:action;list-style:none}
+#instructions li{display:flex;gap:11px;line-height:1.48;margin:9px 0;font-size:15px}
+#instructions li:before{counter-increment:action;content:counter(action);flex:none;border-radius:50%;background:#e4f0e9;color:var(--forest);width:23px;height:23px;text-align:center;font-weight:bold;font-size:14px}
+#instructions .check{background:#fff3df;color:#733a10;border-left:3px solid #d96a22;padding:10px 14px;line-height:1.45}
+#instructions .step-controls{margin:16px 0}
+#instructions .next{background:var(--forest);color:white;padding:10px 20px}
+#instructions a{color:var(--forest);font-weight:600}
+#instructions .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px}
+#instructions select,#instructions .zoom{display:none}
+@media screen and (max-width:700px),screen and (min-width:851px) and (max-width:980px){
+ #instructions .zoom{display:block;margin:6px auto;font-size:13px}
+ #instructions .enlarged svg{min-width:820px;max-height:none}
+}
+@media(max-width:850px){
+ #instructions .manual{display:block;padding:10px}
+ #instructions .chapters{display:flex;align-items:center;margin-bottom:10px;gap:8px}
+ #instructions .chapters :is(h2,button:not(.print-guide)){display:none}
+ #instructions .chapters .print-guide{margin:0;white-space:nowrap}
+ #instructions select{display:block;min-width:0;flex:1;font:inherit;padding:9px;border:1px solid #a0b5ac;border-radius:5px;background:white;color:#203d36}
+ #instructions svg{max-height:none}
+}
+@media print{
+ @page drawerGuide{size:A4 landscape;margin:10mm}
+ body:has(#instructions:not([hidden])){page:drawerGuide}
+ body:has(#instructions:not([hidden])){height:auto;display:block;background:white}
+ body:has(#instructions:not([hidden])) :is(header,footer,#status,#design-note,.chapters,.step-controls,.links){display:none!important}
+ body:has(#instructions:not([hidden])) :is(#workspace,#instructions,.manual){display:block;overflow:visible;padding:0;background:white}
+ #instructions .page:not(.current),#instructions .page{display:block;break-after:page;break-inside:avoid;border:0;box-shadow:none;padding:0}
+ #instructions .page:last-child{break-after:auto}
+ #instructions svg{min-width:0;max-height:88mm}
+ #instructions .figure{overflow:visible}
+ #instructions h3{font-size:25px}
+ #instructions li{font-size:14px;margin:6px 0}
+}
