@@ -266,13 +266,14 @@ Wardrobe wall fit
 The default preview uses a circular wall with an 80 mm setback at
 1000 mm from the right corner, giving a radius of 6290 mm. The 400 mm
 linen unit touches at its right rear and has 51.1 mm behind its left rear.
-The 450 mm double hanging unit follows the tangent at its own rear-right
-corner. An 18 mm full-height face panel bridges the two fronts. Moving
-the 600 mm long hanging unit left 50.7 mm gives 2450.7 mm total width.
+The 450 mm double hanging and 500 mm long hanging units each meet
+the wall at their rear-right corner, with backs parallel to the local
+tangent. The angles relative to the linen unit are 7.31 and 14.61 degrees.
+Two 18 mm full-height panels bridge the fronts. Overall width is 2487.3 mm.
 Use the dimensioned plan linked above the viewer for the fit details.
 
 Original 600 mm retains the assembly for the parts, hardware and cutting
 files described above. The shortened trays and 350 mm slides illustrate
-fit and travel only. Check hanger clearance at 450 mm, verify the wall,
-and revise hardware and drawings for the two shallower bays before
-fabrication. Rebuild the preview with python projects/wardrobe/wall_fit.py
+fit and travel only. Check hanger clearance, verify the wall and revise
+hardware and drawings for all bays before fabrication.
+Rebuild the preview with python projects/wardrobe/wall_fit.py

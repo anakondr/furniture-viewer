@@ -304,12 +304,11 @@ test('Wardrobe wall fit has a 400 mm linen bay tangent at its right corner',()=>
 
 test('Angled wardrobe meets the wall tangent and filler closes both fronts',()=>{
   const path=projects.find(p=>p.id==='wardrobe').path;
-  const {radius,angle,leftGap,shift,face}=read(path+'manifest.json').wallFit;
+  const {radius,angle,leftGap,face}=read(path+'manifest.json').wallFit;
   const near=(a,b)=>assert.ok(Math.abs(a-b)<0.001,a+' vs '+b);
   const s=Math.sin(angle),c=Math.cos(angle);
   near(radius*s,800);
   near(radius*(1-c),leftGap);
-  near(shift+800,1600-800*c-450*s);
   const [a,b,e,d]=face;
   near(a[0],1600-450*s);near(a[1],450*c-leftGap);
   assert.deepEqual(b,[1600,400]);
@@ -335,5 +334,46 @@ test('Angled wardrobe meets the wall tangent and filler closes both fronts',()=>
     near(min,9);near(max,450);
     const fill=read(path+rows.find(r=>r.id==='/filler').mesh).positions;
     for(const [x,z] of face)assert.ok(fill.some((v,i)=>i%3===0&&v===x&&fill[i+2]===z));
+  }
+});
+
+test('500 mm left bay touches the wall and the bevelled filler joins both fronts',()=>{
+  const path=projects.find(p=>p.id==='wardrobe').path;
+  const manifest=read(path+'manifest.json');
+  const {angle,radius,leftFace}=manifest.wallFit;
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<0.001,a+' vs '+b);
+  const [a,b,e,d]=leftFace;
+  const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  near(length,63.80058);
+  for(const [x,z] of [d,e])
+    near(((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/length,18);
+  const wall=read(path+'meshes/curved-wall.json').positions;
+  const x0=2400-radius*Math.sin(2*angle),z0=radius*(Math.cos(2*angle)-1);
+  assert.ok(wall.some((x,i)=>i%3===0&&Math.abs(x-x0)<.001&&Math.abs(wall[i+2]-z0)<.001));
+  for(const file of Object.values(manifest.sources)){
+    const rows=read(path+file);
+    const mesh=read(path+rows.find(r=>r.id==='/left-filler').mesh).positions;
+    for(const [x,z] of leftFace)assert.ok(mesh.some((v,i)=>i%3===0&&v===x&&mesh[i+2]===z));
+    for(const [id,theta,corner,rear,depth] of [
+      ['/long/1',2*angle,a,d,500],['/middle/0',angle,b,e,450]]){
+      const side=rows.find(r=>r.id===id);
+      const m=side.matrix,pts=read(path+side.mesh).positions;
+      const co=Math.cos(theta),si=Math.sin(theta);
+      near((rear[0]-corner[0])*co+(rear[1]-corner[1])*si,0);
+      let found=false;
+      for(let i=0;i<pts.length;i+=3){
+        const world=k=>m[k+12]+m[k]*pts[i]+m[k+4]*pts[i+1]+m[k+8]*pts[i+2];
+        const x=world(0),z=world(2);
+        if(Math.hypot(x-corner[0],z-corner[1])<.001)found=true;
+        assert.ok((z-corner[1])*co-(x-corner[0])*si<=.001);
+      }
+      assert.ok(found);
+      if(id==='/long/1'){
+        near(corner[0]+depth*si,x0);
+        near(corner[1]-depth*co,z0);
+        const back=rows.find(r=>r.id==='/long/2').matrix;
+        near(back[12],x0);near(back[14],z0);
+      }
+    }
   }
 });
