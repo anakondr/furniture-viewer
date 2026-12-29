@@ -259,3 +259,81 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   }
   assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1786]);
 });
+
+test('Wardrobe wall fit has a 400 mm linen bay tangent at its right corner',()=>{
+  const project=projects.find(p=>p.id==='wardrobe');
+  const model=read(project.path+'manifest.json');
+  const wall=read(project.path+'meshes/curved-wall.json').positions;
+  const at=x=>{
+    let z=-Infinity;
+    for(let i=0;i<wall.length;i+=3)if(wall[i]===x)z=Math.max(z,wall[i+2]);
+    return z;
+  };
+  assert.equal(Math.abs(at(2400)),0);
+  assert.equal(at(1400),-80);
+  assert.ok(Math.abs(at(1600)+51.081825)<.00001);
+  assert.ok(Math.abs(at(1600)+model.wallFit.leftGap)<.00001);
+  for(let x=0;x<2400;x+=10)assert.ok(at(x)<at(x+10));
+  for(const file of Object.values(model.sources)){
+    const rows=read(project.path+file);
+    const cache=new Map();
+    function depth(row){
+      if(!cache.has(row.mesh))cache.set(row.mesh,read(project.path+row.mesh).positions);
+      const pts=cache.get(row.mesh), m=row.matrix;
+      let lo=Infinity,hi=-Infinity;
+      for(let i=0;i<pts.length;i+=3){
+        const z=m[14]+pts[i]*m[2]+pts[i+1]*m[6]+pts[i+2]*m[10];
+        lo=Math.min(lo,z);
+        hi=Math.max(hi,z);
+      }
+      return [lo,hi];
+    }
+    const linen=rows.filter(r=>r.id.startsWith('/linen/')&&!r.group);
+    assert.ok(linen.length>0);
+    for(const r of linen){
+      const [lo,hi]=depth(r);
+      assert.ok(lo>=-0.001 && hi<=400.001,r.id+' '+lo+' '+hi);
+      for(const track of Object.values(r.tracks))assert.ok(track.at(-1)[2]<=350);
+    }
+    for(const [id,size] of [['/linen/0',400],['/linen/1',400],['/2/1',600],['/0/1',600],['/1/1',600]]){
+      assert.ok(Math.abs(depth(rows.find(r=>r.id===id))[1]-size)<0.001);
+    }
+    assert.deepEqual(depth(rows.find(r=>r.id==='/linen/2')),[0,9]);
+  }
+});
+
+test('Angled wardrobe meets the wall tangent and filler closes both fronts',()=>{
+  const path=projects.find(p=>p.id==='wardrobe').path;
+  const {radius,angle,leftGap,shift,face}=read(path+'manifest.json').wallFit;
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<0.001,a+' vs '+b);
+  const s=Math.sin(angle),c=Math.cos(angle);
+  near(radius*s,800);
+  near(radius*(1-c),leftGap);
+  near(shift+800,1600-800*c-450*s);
+  const [a,b,e,d]=face;
+  near(a[0],1600-450*s);near(a[1],450*c-leftGap);
+  assert.deepEqual(b,[1600,400]);
+  near(e[0],1600);
+  near((d[0]-1600)*c+(d[1]+leftGap)*s,0);
+  const dist=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  near(dist,57.4294);
+  for(const [x,z] of [d,e])
+    near(((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/dist,18);
+  for(const file of Object.values(read(path+'manifest.json').sources)){
+    const rows=read(path+file);
+    const side=rows.find(r=>r.id==='/middle/1');
+    const m=side.matrix;
+    const vertices=read(path+side.mesh).positions;
+    let min=Infinity,max=-Infinity;
+    for(let i=0;i<vertices.length;i+=3){
+      const world=k=>m[k+12]+m[k]*vertices[i]+m[k+4]*vertices[i+1]+m[k+8]*vertices[i+2];
+      const x=world(0)-1600,z=world(2)+leftGap;
+      const along=z*c-x*s;
+      min=Math.min(min,along);max=Math.max(max,along);
+      assert.ok(x*c+z*s<0.001);
+    }
+    near(min,9);near(max,450);
+    const fill=read(path+rows.find(r=>r.id==='/filler').mesh).positions;
+    for(const [x,z] of face)assert.ok(fill.some((v,i)=>i%3===0&&v===x&&fill[i+2]===z));
+  }
+});

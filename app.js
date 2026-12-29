@@ -53,6 +53,7 @@ function inAssembly(id) {
  return sceneGroups(previewAssembly).some(group=>group.roots.some(root=>id===root||id.startsWith(root+'/')));
 }
 function isReference(id) {
+ if(manifest.wallFit && id==='/wall')return true;
  const root=manifest.reference?.root;
  return root && (id===root || id.startsWith(root+'/'));
 }
@@ -104,7 +105,7 @@ function ghostGeometries(gs,url,timber){
  ghostGeometryCache.set(url,result);return result;
 }
 async function mesh(url,ghost=false,fullColourGhost=false,reference=false){
- const timber=reference && manifest.reference.material==='pine';
+ const timber=reference && manifest.reference?.material==='pine';
  if(!geometryCache.has(url))geometryCache.set(url,data(url).then(payload=>geometries(payload,url,timber)));
  const base=await geometryCache.get(url),gs=ghost?ghostGeometries(base,url,timber):base;
  const group=new THREE.Group();
@@ -293,7 +294,14 @@ function showTab(next){
  revealActiveTab();
  $('assembly-panel').hidden=!preview;
  $('viewport').classList.toggle('show-scene',preview);
- $('positions').hidden=tab!=='assembly'||!manifest.labels.length;
+ const wallFit=manifest.wallFit && (tab==='assembly'||tab==='settings');
+ if(manifest.wallFit){
+  $('appearance-joinery').hidden=wallFit;
+  if(wallFit && joineryEnabled.value)setAppearance('preview');
+  $('design-note').querySelector('strong').textContent=wallFit?manifest.description:'Original 600 mm design';
+  $('design-note').querySelector('span').textContent=wallFit?manifest.designNote:'The angled layout is a preview. The two shallower bays and face panel need revised fabrication files.';
+ }
+ $('positions').hidden=!(tab==='assembly'||tab==='original')||!manifest.labels.length;
  $('storage-positions').hidden=tab!=='storage'||!manifest.storageChestPreview;
  $('files-panel').hidden=tab!=='files';
  $('viewport').hidden=!preview&&tab!=='files';$('source-control').hidden=!preview;$('projection-control').hidden=!preview;
@@ -651,7 +659,16 @@ export async function startViewer(selectedProject) {
   const note=$('design-note');
   const size=document.createElement('strong');
   size.textContent=manifest.description;
-  note.append(size,document.createTextNode(manifest.designNote));
+  const detail=document.createElement('span');
+  detail.textContent=manifest.designNote;
+  note.append(size,detail);
+  if(manifest.wallFit){
+   const plan=document.createElement('a');
+   plan.href=assetUrl(manifest.wallFit.plan);
+   plan.target='_blank';plan.rel='noopener';
+   plan.textContent='Dimensioned plan ↗';
+   note.append(' ',plan);
+  }
   note.hidden=false;
  }
  if(manifest.reference?.measurements){
@@ -664,7 +681,7 @@ export async function startViewer(selectedProject) {
   mountMeasurements($('measurements'),manifest.reference,project.id);
  }
  // A saved close-up of the upright box cannot frame the installed scene.
- cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.reference ? ':'+manifest.reference.name : ''));
+ cameraPreferences=new CameraPreferences('furniture-camera-v1:'+key+(manifest.wallFit?':wall-fit':manifest.reference ? ':'+manifest.reference.name : ''));
  previewCameras=cameraPreferences.load();
  for(const scene of project.scenes){
   groupsByScene.set(scene.id, manifest.assemblies.filter(group=>scene.groups.includes(group.name)));

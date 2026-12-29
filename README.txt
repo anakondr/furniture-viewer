@@ -261,3 +261,18 @@ Chest Bottom 3: 339 x 19 x 19 mm floor support beneath Side 2 and Bottom 1, meet
 Chest Side 1 Back 3 rebates: continuous 13 x 219 mm pockets with 15 x 4 mm reliefs at their lower open corners (2 mm cutter radius).
 
 Cable passages: 20 x 20 mm through-notches at bottom rear corners (Chest: solid foot beyond the step) of Chest Side 1 Left/Right and Side 2, plus Shelves Side 1 Left/Middle/Right and Side 2; controlled by Parameters.cable_notch_size.
+
+Wardrobe wall fit
+The default preview uses a circular wall with an 80 mm setback at
+1000 mm from the right corner, giving a radius of 6290 mm. The 400 mm
+linen unit touches at its right rear and has 51.1 mm behind its left rear.
+The 450 mm double hanging unit follows the tangent at its own rear-right
+corner. An 18 mm full-height face panel bridges the two fronts. Moving
+the 600 mm long hanging unit left 50.7 mm gives 2450.7 mm total width.
+Use the dimensioned plan linked above the viewer for the fit details.
+
+Original 600 mm retains the assembly for the parts, hardware and cutting
+files described above. The shortened trays and 350 mm slides illustrate
+fit and travel only. Check hanger clearance at 450 mm, verify the wall,
+and revise hardware and drawings for the two shallower bays before
+fabrication. Rebuild the preview with python projects/wardrobe/wall_fit.py

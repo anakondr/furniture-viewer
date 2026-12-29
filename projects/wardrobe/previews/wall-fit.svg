@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="945" viewBox="0 0 1200 945">
+<style>text{font:18px sans-serif;fill:#183b36}.key{font:bold 15px sans-serif;letter-spacing:1.2px;fill:#297066}.title{font:bold 32px sans-serif}.bay{font:bold 21px sans-serif;text-anchor:middle}.dim{fill:#ad4219;font:bold 19px sans-serif}.mark{stroke:#ad4219;stroke-width:2;fill:none}.note{font:16px sans-serif}</style>
+<rect width="1200" height="945" fill="#fff"/>
+<text x="65" y="46" class="key">WALK-IN WARDROBE   /   PLAN VIEW    ·    DIMENSIONS IN MM    ·    FIT PREVIEW</text>
+<text x="65" y="96" class="title">Curved wall   /   2450.7 overall width</text>
+<g transform="translate(100 380) scale(.43)">
+<path d="M-60 -501.0018137850484 A6290.0 6290.0 0 0 0 2400 0 v-55 A6290.0 6290.0 0 0 1 -60 -556.0018137850484 Z" fill="#9ec4c3" stroke="#376d6e" stroke-width="3"/>
+<g stroke="#58412f" stroke-width="3">
+<rect x="-50.736810868448515" width="800" height="600" fill="#eedbc0"/>
+<polygon points="806.4969,-152.8306 1600.0000,-51.0818 1542.7663,395.2637 749.2632,293.5149" fill="#f7e7cf"/>
+<rect x="1600" width="800" height="400" fill="#d3e8dd"/>
+<polygon points="1542.7663,395.2637 1600.0000,400.0000 1600.0000,381.9385 1545.0580,377.3918" fill="#d66328"/></g>
+<path d="M1548.4222980725651 -57.69549704284808 l-6.613672496025437 51.577701927434845 l51.577701927434845 6.613672496025437" stroke="#297066" fill="none" stroke-width="4"/>
+</g>
+<text x="450" y="157" class="key">CIRCULAR WALL   ·   R 6290</text>
+<text x="450" y="189">80 mm setback 1,000 mm left of the right corner</text>
+<text x="115" y="358" class="note">Remaining space behind long hanging</text>
+<path class="mark" d="M788 358V380 M782 358H795 M782 380H795 M788 358V272H806"/>
+<text x="818" y="277" class="dim">51.1 mm</text>
+<circle cx="1132" cy="380" r="5" fill="#ad4219"/>
+<path class="mark" d="M1132 380V272H1114"/>
+<text x="1105" y="277" text-anchor="end" class="dim">0 mm</text>
+<g text-anchor="middle">
+<text x="250" y="491" class="bay">Long hanging</text><text x="250" y="525">800 × 600</text>
+<text x="250" y="563" class="note">Moved left 50.7</text>
+<g transform="translate(605 428) rotate(7.307012657398143)">
+<text y="-9" class="bay">Double hanging</text><text y="24">800 × 450   ·   7.31°</text></g>
+<text x="960" y="458" class="bay">Bed linen</text><text x="960" y="490">800 × 400</text>
+</g>
+<path d="M776 548V605H799" class="mark"/>
+<text x="811" y="612" class="dim">57.4 mm face panel</text>
+<rect x="64" y="667" width="1072" height="245" rx="10" fill="#edf5f2"/>
+<text x="95" y="706" class="key">FACE PANEL   /   ENLARGED SECTION FROM ABOVE</text>
+<polygon points="100.0000,825.0000 386.1685,848.6816 386.1685,758.3740 111.4583,735.6406" fill="#f3bf93" stroke="#ad4219" stroke-width="2"/>
+<text x="250" y="792" class="bay">18 thick</text>
+<text x="250" y="879" text-anchor="middle">Front edge 57.4</text>
+<text x="452" y="751">Full height 2200   ·   Rear edge 55.1</text>
+<text x="452" y="788">The middle unit meets the wall at 90° to the local tangent.</text>
+<text x="452" y="824">The filler bridges the front corners with bevelled ends.</text>
+<text x="452" y="866" class="dim">Check the actual curve and scribe the panel on site.</text>
+</svg>
