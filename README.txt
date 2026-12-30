@@ -84,7 +84,7 @@ bunk bed and bought-in runners are excluded from cutting. The two measured
 979 mm openings flank a 42 mm post aligned with the rear centre post.
 The floor rail is 42 mm high. The underside of the lower mattress rail
 is 278 mm above the floor, leaving 236 mm clear. Inside depth is 900 mm.
-The Joinery view shows 156 screws in total.
+The Joinery view shows 148 screws in total.
 
 In Frame measurements, record the nine dimensions needed for drawer fit
 and runner mounting. Follow the drawings from the drawer side, in millimetres.
@@ -121,8 +121,8 @@ horizontal fixing row 15 mm above the lower edges of the sides and back.
 On the inset front this row is 20 mm above its lower edge.
 B faces the wall and L1 faces up towards the bottom panel.
 Measure the following centres in mm from either end.
-  585 mm    B   127.5, 237.5, 347.5, 457.5
-            L1  72.5, 182.5, 292.5, 402.5, 512.5
+  585 mm    B   142.5, 292.5, 442.5
+            L1  67.5, 217.5, 367.5, 517.5
   813 mm  B   121.5, 311.5, 501.5, 691.5
             L1  26.5, 216.5, 406.5, 596.5, 786.5
 
@@ -136,9 +136,10 @@ lower end, measure the following centres in mm.
 Dry-fit and check the diagonals. Countersink the Ø4.5 mm holes by hand
 on A of the front and back and B of the sides and bottom. Leave runner
 pilots plain. Use 4 × 40 mm screws and glue on bare mating faces. Fix the
-horizontal cleats with four screws through each wall. Centre the bottom
-with 1 mm around each edge. Drive five screws through the bottom into
-each cleat. Fit the uprights last, using two screws per adjoining wall.
+horizontal cleats with three screws through each side and four through
+each end. Centre the bottom with 1 mm around each edge. Drive four screws
+through the bottom into each side cleat and five into each end cleat
+(18 per bottom). Fit the uprights last, using two screws per adjoining wall.
 Keep heads flush, check for square, then fit the slides.
 
 Each fixed runner screws through its plywood support into a backing plank.

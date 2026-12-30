@@ -10,39 +10,33 @@
 <rect x="85" y="208" width="950" height="60" rx="0" fill="#d4ebe1" stroke="#183f39" stroke-width="1.6"/>
 <text x="72" y="240" fill="#183f39" font-size="16" font-weight="400" text-anchor="end">W2</text>
 <text x="1047" y="240" fill="#183f39" font-size="16" font-weight="400" text-anchor="start">W1</text>
-<circle cx="292.05128205128204" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M292.05128205128204 245 L292.05128205128204 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="292.05128205128204" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">127.5</text>
-<circle cx="470.6837606837607" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M470.6837606837607 245 L470.6837606837607 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="470.6837606837607" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">237.5</text>
-<circle cx="649.3162393162393" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M649.3162393162393 245 L649.3162393162393 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="649.3162393162393" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">347.5</text>
-<circle cx="827.9487179487179" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M827.9487179487179 245 L827.9487179487179 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="827.9487179487179" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">457.5</text>
+<circle cx="316.4102564102564" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M316.4102564102564 245 L316.4102564102564 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="316.4102564102564" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">142.5</text>
+<circle cx="560.0" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M560.0 245 L560.0 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="560.0" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">292.5</text>
+<circle cx="803.5897435897435" cy="238" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M803.5897435897435 245 L803.5897435897435 276" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="803.5897435897435" y="299" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">442.5</text>
 <text x="560" y="262" fill="#526a69" font-size="13" font-weight="400" text-anchor="middle">L1 reference edge</text>
 <text x="66" y="362" fill="#183f39" font-size="19" font-weight="700" text-anchor="start">L1   /   40 mm face</text>
 <text x="1050" y="362" fill="#a33913" font-size="17" font-weight="700" text-anchor="end">15 from face B</text>
 <rect x="85" y="388" width="950" height="80" rx="0" fill="#f6e1ba" stroke="#183f39" stroke-width="1.6"/>
 <text x="72" y="420" fill="#183f39" font-size="16" font-weight="400" text-anchor="end">W2</text>
 <text x="1047" y="420" fill="#183f39" font-size="16" font-weight="400" text-anchor="start">W1</text>
-<circle cx="202.73504273504273" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M202.73504273504273 425 L202.73504273504273 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="202.73504273504273" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">72.5</text>
-<circle cx="381.36752136752136" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M381.36752136752136 425 L381.36752136752136 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="381.36752136752136" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">182.5</text>
-<circle cx="560.0" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M560.0 425 L560.0 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="560.0" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">292.5</text>
-<circle cx="738.6324786324786" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M738.6324786324786 425 L738.6324786324786 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="738.6324786324786" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">402.5</text>
-<circle cx="917.2649572649573" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
-<path d="M917.2649572649573 425 L917.2649572649573 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
-<text x="917.2649572649573" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">512.5</text>
+<circle cx="194.6153846153846" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M194.6153846153846 425 L194.6153846153846 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="194.6153846153846" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">67.5</text>
+<circle cx="438.20512820512823" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M438.20512820512823 425 L438.20512820512823 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="438.20512820512823" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">217.5</text>
+<circle cx="681.7948717948718" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M681.7948717948718 425 L681.7948717948718 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="681.7948717948718" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">367.5</text>
+<circle cx="925.3846153846154" cy="418" r="5" fill="white" stroke="#a33913" stroke-width="3"/>
+<path d="M925.3846153846154 425 L925.3846153846154 476" stroke="#a33913" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="925.3846153846154" y="499" fill="#a33913" font-size="17" font-weight="700" text-anchor="middle">517.5</text>
 <text x="560" y="462" fill="#526a69" font-size="13" font-weight="400" text-anchor="middle">Opposite edge</text>
 <rect x="36" y="537" width="1048" height="130" rx="10" fill="#f0f6f3" stroke="none" stroke-width="1.6"/>
 <text x="55" y="565" fill="#183f39" font-size="17" font-weight="400" text-anchor="start">Fit the 30 mm face B to the wall. L1 faces up under the bottom.</text>

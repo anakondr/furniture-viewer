@@ -113,8 +113,11 @@ function cleats(){
  return label(295,33,'Inside a drawer  /  looking down')+
   rect(72,67,439,234,ply)+rect(86,81,411,206,green)+rect(115,110,353,148,'#fbfaf6')+
   line(115,81,115,287)+line(468,81,468,287)+label(291,102,'813')+label(291,280,'813')+
-  group(107,185,label(0,0,'585'),-90)+group(490,185,label(0,0,'585'),90)+
-  label(291,185,'Bottom opening')+label(291,333,'Front')+
+  group(107,185,label(0,0,'585'),-90)+group(489,185,label(0,0,'585'),-90)+
+  row([142.5,292.5,442.5],n=>dot(79,81+n*206/585,5)+dot(504,81+n*206/585,5))+
+  row([121.5,311.5,501.5,691.5],n=>dot(115+n*353/813,74,5))+
+  label(291,161,'3 through each side',orange)+label(291,191,'4 through the back',orange)+
+  label(291,224,'Front in step 7',ink,16)+label(291,333,'Front')+
   label(737,33,'Cross-section')+rect(611,75,70,202,ply)+
   rect(681,143,180,134,green)+screw(611,210,180)+
   hdim(681,861,129,'40 inward')+vdim(876,143,277,'30')+
@@ -133,7 +136,9 @@ function bottom(){
  return label(480,33,'Face B up  /  screw down from inside')+
   rect(168,62,520,258,ply)+rect(177,71,502,240,'#edf4ec')+
   rect(201,95,454,192,'none',ink,'stroke-dasharray="6 4"')+
-  row([0,1,2,3,4],i=>dot(216+106*i,83)+dot(216+106*i,299)+dot(189,107+42*i)+dot(667,107+42*i))+
+  row([65.5,255.5,445.5,635.5,825.5],n=>dot(177+n*502/891,83)+dot(177+n*502/891,299))+
+  row([66.5,216.5,366.5,516.5],n=>dot(189,71+n*240/583)+dot(667,71+n*240/583))+
+  label(428,147,'4 per side  ·  5 front  ·  5 back',orange)+
   label(428,185,'891 × 583 × 15')+label(428,216,'1 mm gap on all edges')+
   rect(745,176,146,108,green)+rect(745,122,146,54,ply)+screw(818,122,144,90)+
   label(818,92,'4 × 40',orange)+label(822,316,'Cleat');
@@ -188,20 +193,20 @@ export const steps=[
   'The model uses plain Ø4.5 through-holes at 98, 258 and 482 from the support front. Matching plank pilots are 74, 234 and 458 from W2, centred 21 up. Drill Ø2.5 to 13.8 deep.',
   'Use face A on each outer plank and both faces on the shared plank. Fit three 4 × 30 pan-head screws through each fixed channel and plywood support into the backing plank.'
  ],check:'The 923 mm drawer exceeds the illustrated GTV slide’s 600 mm width limit. Use the approved slide’s hole pattern and fixings if different.'},
- {title:'Fit the bottom cleats',tag:'24 × 4 × 40 mm · both drawers',draw:cleats,links:['cleats'],actions:[
-  'For each drawer dry-fit two 585 side cleats and two 813 end cleats. The long side cleats run full length. The end cleats butt between them. Face B meets the wall and L1 faces up.',
+ {title:'Fit the bottom cleats',tag:'20 × 4 × 40 mm · both drawers',draw:cleats,links:['cleats'],actions:[
+  'For each drawer dry-fit two 585 side cleats and two 813 end cleats. The side cleats run from front to back. The end cleats butt between them. Face B meets the wall and L1 faces up.',
   'Place the cleats 30 high and 40 inwards. Mark the side and back rows 15 above their lower edges. Use the cleat pilot chart for centres. Drill Ø2.5 pilots 25 deep. Keep the bottom panel off for now.',
-  'After checking fit, glue bare mating faces and drive four 4 × 40 screws through each wall into its cleat. Start with the sides and back. Fit the fourth cleat to the front in the next step.'
+  'Glue bare mating faces. Drive three 4 × 40 screws through each side at 142.5, 292.5 and 442.5 from either end. Drive four through the back. Fit the front in step 7.'
  ],check:'Countersink Ø4.5 clearance holes on side B and back A. Keep runner pilots plain.'},
  {title:'Centre the drawer fronts',tag:'8 × 4 × 40 mm · 4 per front',draw:front,links:['front','cleats'],actions:[
   'Centre the 120 × 34 pull horizontally, leaving 60 above the opening. Drill and jigsaw the opening, then smooth the edges. Face A faces out.',
   'Clamp the 969 × 226 front against the 923 × 216 body. Leave 23 overhang on each side and 5 above and below. The front cleat sits 5 above the front’s bottom edge.',
   'Countersink on face A. Drive the four front cleat screws 20 up at 199.5, 389.5, 579.5 and 769.5 from the left. Keep the assembly clamped square. Leave the corner holes for step 9.'
  ],check:'Measure both diagonals before fixing the bottom. Keep all four walls clamped until the bottom and corner uprights are secure.'},
- {title:'Secure the bottom panels',tag:'40 × 4 × 40 mm',draw:bottom,links:['cleats'],actions:[
+ {title:'Secure the bottom panels',tag:'36 × 4 × 40 mm · both drawers',draw:bottom,links:['cleats'],actions:[
   'Lower each 891 × 583 bottom onto its four cleats, face B up. Leave 1 mm between the bottom and each wall. Check both diagonals again.',
-  'Align the five holes per edge with the L1 pilot rows, 15 in from the wall face of each cleat. Countersink the Ø4.5 bottom clearance holes on face B.',
-  'Drive five 4 × 40 screws down into each cleat from inside the drawer. Seat the heads flush. Count 20 screws per bottom.'
+  'Mark each side row 14 from the panel edge at 66.5, 216.5, 366.5 and 516.5 from either end of the panel. These match the L1 cleat pilots at 67.5, 217.5, 367.5 and 517.5. Countersink Ø4.5 clearance holes on face B.',
+  'Drive four 4 × 40 screws down into each side cleat and five each into the front and back cleats. Seat all 18 heads flush.'
  ],check:'The bottom rests on the cleats. The corner uprights stand on top of the bottom, so fit them next.'},
  {title:'Fasten the corner uprights',tag:'32 × 4 × 40 mm',draw:corners,links:['cleats','front'],actions:[
   'Stand four 165 mm uprights on each bottom. As viewed from the front, place A at rear left and front right with W2 down. Place B at front left and rear right with W1 down.',

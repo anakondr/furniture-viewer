@@ -182,7 +182,7 @@ test('30 × 40 cleats align with every 4 × 40 plywood fixing',()=>{
         for(const s of manifest.joinery.parts[key])actual.push(transform(p,s.head).join(','));
       }
     }
-    assert.equal(expected.length,52);
+    assert.equal(expected.length,48);
     assert.deepEqual(actual.sort(),expected.sort());
   }
 });
@@ -398,4 +398,26 @@ test('Drawer assembly illustrations and screw totals agree with the exported kit
   assert.equal(holes.length,kit['4 × 80']);
   const drilling=steps.find(step=>step.links.includes('drill')).draw();
   for(const hole of holes)assert.ok(drilling.includes(hole.split(',')[3]));
+});
+
+test('Side cleats take three wall screws and four staggered bottom screws',()=>{
+  const {joinery,materials}=read(drawers.path+'manifest.json');
+  for(const drawer of [0,1]){
+    const heads=index=>joinery.assembly['/'+drawer+'/'+index].map(s=>s.head);
+    for(const side of [2,3]){
+      const wall=heads(side).filter(h=>h[1]===15).map(h=>h[0]).sort((a,b)=>a-b);
+      assert.deepEqual(wall,[142.5,292.5,442.5]);
+    }
+    const bottom=heads(4);
+    assert.equal(bottom.length,18);
+    for(const x of [14,877]){
+      const pilots=bottom.filter(h=>h[0]===x).map(h=>h[1]+1);
+      assert.deepEqual(pilots,[67.5,217.5,367.5,517.5]);
+    }
+    for(const y of [14,569])assert.equal(bottom.filter(h=>h[1]===y).length,5);
+  }
+  assert.equal(materials.items.find(item=>item.id==='screw:4x40').required,112);
+  assert.equal(Object.values(joinery.assembly).flat().length,148);
+  assert.equal(steps[5].draw().match(/<circle /g).length,10);
+  assert.equal(steps[7].draw().match(/<circle /g).length,18);
 });

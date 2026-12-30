@@ -675,7 +675,7 @@ export async function startViewer(selectedProject) {
   note.hidden=false;
  }
  if(project.id==='plywood-box'){
-  const {mountInstructions}=await import('./instructions.mjs?v=201');
+  const {mountInstructions}=await import('./instructions.mjs?v=202');
   mountInstructions($('instructions'),assetUrl,manifest.reference);
   document.querySelector('[data-tab="instructions"]').hidden=false;
  }

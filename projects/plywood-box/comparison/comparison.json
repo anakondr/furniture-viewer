@@ -26,33 +26,33 @@
     {
       "file": "plywood_15/Drawer_Supported_Side_Left.dxf",
       "name": "Drawer Supported Side Left",
-      "sha256": "dc6b7db13a9f8874a9a8cde0dad877a5b464121cb53001e0389e3b6632e00a1d",
+      "sha256": "9fc928e498fa8f5090a075539f4231cabcb203d52b01e1120bb888d50023bc33",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1893336.8571995264,
-      "dxf_volume_mm3": 1893336.8571995264,
+      "python_volume_mm3": 1893575.421891658,
+      "dxf_volume_mm3": 1893575.421891658,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Supported_Side_Right.dxf",
       "name": "Drawer Supported Side Right",
-      "sha256": "c38658e2e7adc2f8b3b5bf5485ad88d24aef2f676e75fd341a0d662c904cc800",
+      "sha256": "260413f768738198eb2186955f1ea25f2fb51cf6293dd905c8b508a3fb7b7088",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 1893336.8571995264,
-      "dxf_volume_mm3": 1893336.8571995264,
+      "python_volume_mm3": 1893575.4218916583,
+      "dxf_volume_mm3": 1893575.4218916583,
       "omitted_edge_holes": 0,
       "matches": true
     },
     {
       "file": "plywood_15/Drawer_Bottom.dxf",
       "name": "Drawer Bottom",
-      "sha256": "36610e30db1dab483ef7b4f2f09497064789bb14ebde86dae85245a57b4a2abc",
+      "sha256": "45fc6faa084809f8a39434109bb3058cb16d299529eb5d068657e0eb0ba9662c",
       "extra_mm3": 0.0,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 7787023.7061573565,
-      "dxf_volume_mm3": 7787023.7061573565,
+      "python_volume_mm3": 7787500.835541621,
+      "dxf_volume_mm3": 7787500.835541621,
       "omitted_edge_holes": 0,
       "matches": true
     },
@@ -83,12 +83,12 @@
     {
       "file": "Whitewood_plank_30x40/Drawer_Supported_Bottom_Cleat.dxf",
       "name": "Drawer Supported Bottom Cleat",
-      "sha256": "055792dda67f57b581a24dec3a3ed8333d82de5619c17f924dda403eb2ce88da",
-      "extra_mm3": 613.5923151542553,
+      "sha256": "5a6f01d92e53527369db80942330bf1994e7d6efdffa191a1df63f605753c558",
+      "extra_mm3": 490.8738521236228,
       "missing_mm3": 0.0,
-      "python_volume_mm3": 700895.5338327222,
-      "dxf_volume_mm3": 701509.1261478765,
-      "omitted_edge_holes": 5,
+      "python_volume_mm3": 701140.9707587839,
+      "dxf_volume_mm3": 701631.8446109075,
+      "omitted_edge_holes": 4,
       "matches": false,
       "matches_after_omitted_edge_drilling": true
     },
@@ -152,7 +152,7 @@
     }
   ],
   "unmapped_files": [],
-  "model_sha256": "784bbdaaa85e85216c5e91026dbcd3bf68ca140faa65e32330ba874b27e5aa38",
+  "model_sha256": "1517e8e4d6043f16044e7a09072aa5c19d1ce9fc954be6d728123da734626cd4",
   "scope": "DXF supplies part geometry and edge banding. Python supplies stock thickness, assembly transforms, separate veneers and hardware.",
   "instances": [
     {

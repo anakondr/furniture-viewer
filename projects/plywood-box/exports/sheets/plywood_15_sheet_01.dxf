@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461400.4399074074
+2461405.1300578704
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461400.4399074074
+2461405.1300578704
   9
 $TDUUPDATE
  40
@@ -933,7 +933,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{7BEB5763-0ADE-472A-8668-68A872F25112}
+{AF4E54EF-0CCB-4BB4-BC3E-23D577133199}
   9
 $EXTNAMES
 290
@@ -2217,7 +2217,7 @@ AcDbCircle
  10
 24.0
  20
-81.5
+76.5
  30
 0.0
  40
@@ -2237,7 +2237,7 @@ AcDbCircle
  10
 887.0
  20
-81.5
+76.5
  30
 0.0
  40
@@ -2257,7 +2257,7 @@ AcDbCircle
  10
 24.0
  20
-191.5
+226.5
  30
 0.0
  40
@@ -2277,7 +2277,7 @@ AcDbCircle
  10
 887.0
  20
-191.5
+226.5
  30
 0.0
  40
@@ -2297,7 +2297,7 @@ AcDbCircle
  10
 24.0
  20
-301.5
+376.5
  30
 0.0
  40
@@ -2317,7 +2317,7 @@ AcDbCircle
  10
 887.0
  20
-301.5
+376.5
  30
 0.0
  40
@@ -2337,7 +2337,7 @@ AcDbCircle
  10
 24.0
  20
-411.5
+526.5
  30
 0.0
  40
@@ -2357,47 +2357,7 @@ AcDbCircle
  10
 887.0
  20
-411.5
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
-3C
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-24.0
- 20
-521.5
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
-3D
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-887.0
- 20
-521.5
+526.5
  30
 0.0
  40
@@ -2721,7 +2681,7 @@ AcDbCircle
  10
 24.0
  20
-674.5
+669.5
  30
 0.0
  40
@@ -2741,7 +2701,7 @@ AcDbCircle
  10
 887.0
  20
-674.5
+669.5
  30
 0.0
  40
@@ -2761,7 +2721,7 @@ AcDbCircle
  10
 24.0
  20
-784.5
+819.5
  30
 0.0
  40
@@ -2781,7 +2741,7 @@ AcDbCircle
  10
 887.0
  20
-784.5
+819.5
  30
 0.0
  40
@@ -2801,7 +2761,7 @@ AcDbCircle
  10
 24.0
  20
-894.5
+969.5
  30
 0.0
  40
@@ -2821,7 +2781,7 @@ AcDbCircle
  10
 887.0
  20
-894.5
+969.5
  30
 0.0
  40
@@ -2841,7 +2801,7 @@ AcDbCircle
  10
 24.0
  20
-1004.5
+1119.5
  30
 0.0
  40
@@ -2861,47 +2821,7 @@ AcDbCircle
  10
 887.0
  20
-1004.5
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
-58
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-24.0
- 20
-1114.5
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
-59
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-887.0
- 20
-1114.5
+1119.5
  30
 0.0
  40
@@ -3547,7 +3467,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1038.5
+1053.5
  20
 25.0
  30
@@ -3567,7 +3487,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1148.5
+1203.5
  20
 25.0
  30
@@ -3587,27 +3507,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1258.5
- 20
-25.0
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
-83
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-1368.5
+1353.5
  20
 25.0
  30
@@ -3871,7 +3771,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1038.5
+1053.5
  20
 251.0
  30
@@ -3891,7 +3791,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1148.5
+1203.5
  20
 251.0
  30
@@ -3911,27 +3811,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1258.5
- 20
-251.0
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
-97
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-1368.5
+1353.5
  20
 251.0
  30
@@ -4185,26 +4065,6 @@ AcDbCircle
   0
 CIRCLE
   5
-A8
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-1368.5
- 20
-477.0
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
 A9
 330
 17
@@ -4215,7 +4075,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1258.5
+1353.5
  20
 477.0
  30
@@ -4235,7 +4095,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1148.5
+1203.5
  20
 477.0
  30
@@ -4255,7 +4115,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1038.5
+1053.5
  20
 477.0
  30
@@ -4509,26 +4369,6 @@ AcDbCircle
   0
 CIRCLE
   5
-BC
-330
-17
-100
-AcDbEntity
-  8
-INSIDE_THROUGH
-100
-AcDbCircle
- 10
-1368.5
- 20
-703.0
- 30
-0.0
- 40
-2.25
-  0
-CIRCLE
-  5
 BD
 330
 17
@@ -4539,7 +4379,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1258.5
+1353.5
  20
 703.0
  30
@@ -4559,7 +4399,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1148.5
+1203.5
  20
 703.0
  30
@@ -4579,7 +4419,7 @@ INSIDE_THROUGH
 100
 AcDbCircle
  10
-1038.5
+1053.5
  20
 703.0
  30
@@ -5933,7 +5773,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-25T10:33:28.170736+00:00
+1.4.5 @ 2026-12-30T03:07:17.931800+00:00
   0
 ENDSEC
   0
