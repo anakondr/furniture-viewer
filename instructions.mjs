@@ -1,3 +1,4 @@
+import {frameMembers,envelope} from './frame.js?v=measure-186';
 // Technical illustrations are schematic. All callouts use finished millimetres.
 const ink='#24493e', orange='#bc4917', pine='#ebc799', ply='#f5e3c7', green='#89c4a9', steel='#adc5cf';
 const rect=(x,y,w,h,fill=ply,stroke=ink,extra='')=>
@@ -23,33 +24,51 @@ function box(x,y,w,h,dx,dy,fill){
  return group(x,y,path(`0 0 l${dx} ${dy} h${w} l${-dx} ${-dy}`,'#fff1d9')+
   path(`${w} 0 l${dx} ${dy} v${h} l${-dx} ${-dy}`,'#c69e69')+rect(0,0,w,h,fill));
 }
-function frame(){
- return label(480,30,'Existing frame  /  lower section only')+
-  rect(190,147,680,18,pine)+rect(190,79,680,18,pine)+
-  row([190,520,850],x=>box(x,61,20,104,10,-7,pine))+
-  row([70,400,730],x=>box(x,217,20,18,120,-70,pine))+
-  rect(70,217,680,18,pine)+rect(70,149,680,18,pine)+
-  row([70,400,730],x=>box(x,131,20,104,10,-7,pine))+
-  label(246,199,'Left opening')+label(577,199,'Right opening')+
-  hdim(90,400,269,'979')+hdim(420,730,269,'979')+
-  line(410,239,410,307,orange)+label(410,332,'Existing centre post',orange)+
-  line(865,188,765,245)+label(842,249,'900 deep')+
-  label(810,309,'236 clear height',ink,17);
+function frame({measurements:m,railHeight}){
+ const {width,depth,clear}=envelope(m);
+ const scale=.35, dx=.123, dy=.074, left=51, floor=248;
+ // Looking down from the front right. Draw rear, end and front members
+ // in sequence, with the continuous rails meeting the centre posts.
+ const rightCorner=member=>member.start[0]===width-m.post;
+ const members=frameMembers(m,railHeight).sort((a,b)=>
+  a.start[2]-b.start[2] || rightCorner(a)-rightCorner(b) || a.start[1]-b.start[1] || a.start[0]-b.start[0]);
+ const centre=left+(m.post+m.left_opening)*scale;
+ const frontRight=left+width*scale;
+ const opening=left+m.post*scale;
+ const next=centre+m.centre_post_width*scale;
+ const end=frontRight-m.post*scale;
+ const mid=(centre+next)/2;
+ return label(480,29,'Existing frame  /  lower section only')+
+  row(members,({start:[x,y,z],size:[w,h,d]})=>{
+   const offset=depth-z-d;
+   return box(left+x*scale+offset*dx,floor-(y+h)*scale-offset*dy,
+    w*scale,h*scale,d*dx,-d*dy,w===m.centre_post_width&&h===clear?'#cb8751':pine);
+  })+
+  hdim(opening,centre,282,m.left_opening)+hdim(next,end,282,m.right_opening)+
+  line(mid,226,mid,310,orange)+label(mid,335,'Front centre post',orange)+
+  line(frontRight+12,254,frontRight+12+dx*m.inside_depth,254-dy*m.inside_depth)+
+  label(875,251,m.inside_depth+' deep')+
+  label(787,319,clear+' clear height',ink,17);
 }
 function postDrilling(){
- return label(190,35,'Outside face of post')+label(652,35,'Section through one hole')+
-  rect(123,59,134,247,pine)+line(83,306,295,306)+label(190,334,'Floor datum')+
-  rect(123,97,134,94,'none',orange,'stroke-dasharray="6 5"')+
-  line(190,59,190,306,ink,'5 6')+hdim(123,190,85,'21')+
-  dot(190,121,8)+dot(190,167,8)+
-  line(190,121,277,121,orange)+label(285,127,'152.5',orange,18,'start')+
-  line(103,167,190,167,orange)+label(94,173,'131.5',orange,18,'end')+
-  rect(476,81,190,200,pine)+rect(666,103,244,156,green)+
-  rect(476,171,190,20,'white')+rect(666,175,172,12,'white')+
-  line(395,181,865,181,orange,'7 4')+
-  label(570,150,'Ø4.5 through')+label(790,150,'Ø2.5 pilot')+
-  hdim(476,666,320,'42 post')+hdim(666,838,320,'38 deep')+
-  label(571,221,'Post')+label(791,221,'Plank end');
+ // Four drawing units per mm. Show the plank footprint on the post
+ // and a horizontal slice through the joint at either hole.
+ const side=42*4, pilot=38*4;
+ return label(194,32,'Outside face of post')+label(661,32,'Top section through either hole')+
+  rect(110,55,side,232,pine)+rect(110,87,side,side,'none',orange,'stroke-dasharray="6 5"')+
+  line(194,55,194,255,ink,'5 6')+hdim(110,194,84,'21')+
+  dot(194,129,9)+dot(194,213,9)+
+  line(203,129,300,129,orange)+label(307,135,'152.5',orange,18,'start')+
+  line(203,213,300,213,orange)+label(307,219,'131.5',orange,18,'start')+
+  hdim(110,278,290,'42')+label(194,333,'Hole heights above floor (mm)',orange,17)+
+  rect(441,87,side,side,pine)+rect(609,87,246,side,green)+
+  rect(441,162,side,18,'white')+rect(609,166,pilot,10,'white')+
+  line(414,171,783,171,orange,'7 4')+
+  label(525,133,'Ø4.5 through')+label(730,133,'Ø2.5 pilot')+
+  label(525,220,'Post 42 × 42')+label(692,220,'Plank 42 × 42',ink,16)+
+  hdim(441,609,79,'42')+vdim(877,87,255,'42')+
+  line(609,260,609,308)+line(609+pilot,181,609+pilot,308,orange,'5 5')+
+  hdim(609,609+pilot,302,'38')+label(685,333,'Pilot depth only',orange,17);
 }
 function postScrews(){
  return label(480,32,'Side view  /  drive from the outside at both ends')+
@@ -145,12 +164,12 @@ export const guides={
 };
 export const steps=[
  {title:'Check the bed frame',tag:'Before drilling',draw:frame,links:['screws','posts'],actions:[
-  'Identify the six existing 42 × 42 posts. At the front and rear there is a left post, a centre post and a right post. Keep the bed frame intact.',
+  'Identify the six existing 42 × 42 posts. The two centre posts fit between the rails. At the front and rear there is a left post, a centre post and a right post. Keep the bed frame intact.',
   'Measure both openings and check the rails are level. The plan assumes 979 wide, 236 high and 900 clear between front and rear posts. Locate all existing bolts and fittings.',
   'Confirm an approved slide for a 923 mm wide drawer before cutting. The illustrated GTV PK-PRO-H45-600 has a 600 mm drawer width limit. Its 50 kg rating does not apply here.'
  ],check:'Get the bed maker’s approval for drilling the posts and the proposed end-grain fixings. Stop if the frame differs, hardware is in the way or the fixing method is unapproved.'},
  {title:'Mark and drill the posts',tag:'6 posts · 12 holes',draw:postDrilling,links:['posts','drill'],actions:[
-  'After approval, clamp a 900 × 42 × 42 backing plank between each matching pair of posts. Mark W2 at the front. Set the lower edge 121 above the floor and check the plank is level.',
+  'Both posts and planks have a 42 × 42 mm section. After approval, clamp a 900 mm backing plank between each matching pair of posts. Mark W2 at the front. Set the lower edge 121 above the floor and check the plank is level.',
   'On the outside face of each post mark a centreline 21 from the side. Mark the lower hole 131.5 and the upper hole 152.5 above the floor, 21 apart.',
   'With the plank clamped, drill Ø4.5 through the 42 mm post only. Transfer each centre to the plank end. Use a depth stop to drill matching Ø2.5 pilots 38 deep into the plank.'
  ],check:'Use the floor as the height reference, including at the two centre posts. Check both sides for hidden hardware before drilling.'},
@@ -201,7 +220,7 @@ export const steps=[
  ],check:'The original model only checks unloaded travel. Use a load limit confirmed for the entire installed assembly.'}
 ];
 
-export function mountInstructions(root,assetUrl){
+export function mountInstructions(root,assetUrl,reference){
  const manual=document.createElement('div');
  manual.className='manual';
  const chapters=document.createElement('div'),content=document.createElement('div');
@@ -243,7 +262,7 @@ export function mountInstructions(root,assetUrl){
   const page=document.createElement('article');
   page.className='page';
   page.innerHTML=`<div class="step-head"><span>Step ${i+1} of ${steps.length} · mm</span><span>${step.tag}</span></div>
-   <h3>${step.title}</h3><div class="figure" tabindex="0"><svg viewBox="0 0 960 360" role="img" aria-label="${step.title}, schematic in millimetres" font-family="system-ui,sans-serif" stroke-width="1.8">${step.draw()}</svg></div>
+   <h3>${step.title}</h3><div class="figure" tabindex="0"><svg viewBox="0 0 960 360" role="img" aria-label="${step.title}, schematic in millimetres" font-family="system-ui,sans-serif" stroke-width="1.8">${step.draw(reference)}</svg></div>
    <ol>${step.actions.map(action=>'<li>'+action+'</li>').join('')}</ol>
    <div class="check">${step.check}</div><div class="links"></div>`;
   const figure=page.querySelector('.figure');

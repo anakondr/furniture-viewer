@@ -7,7 +7,7 @@ import {checkMargins,sawCuts,checkSawSizes} from '../manufacturing.mjs';
 const read = path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
 const projects=read('projects.json');
 const drawers=projects.find(p=>p.id==='plywood-box');
-const {sheetLayouts,plankPlans}=read(drawers.path+'manifest.json');
+const {sheetLayouts,plankPlans,reference}=read(drawers.path+'manifest.json');
 const kerf=drawers.parameters.sawWidth;
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 
@@ -388,7 +388,7 @@ test('Drawer assembly illustrations and screw totals agree with the exported kit
     kit[size]=(kit[size]||0)+Number(count);
   }
   for(const step of steps){
-    assert.match(step.draw(),/<rect/,step.title);
+    assert.match(step.draw(reference),/<rect/,step.title);
     for(const key of step.links)assert.ok(asset(guides[key][1]).length);
     const match=step.tag.match(/^(\d+) × (\d+ × \d+) mm/);
     if(match)used[match[2]]=(used[match[2]]||0)+Number(match[1]);
