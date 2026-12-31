@@ -271,12 +271,13 @@ Cable passages: 20 x 20 mm through-notches at bottom rear corners (Chest: solid 
 Wardrobe wall fit
 The default preview uses a circular wall with an 80 mm setback at
 1000 mm from the right corner, giving a radius of 6290 mm. The 400 mm
-linen unit touches at its right rear and has 51.1 mm behind its left rear.
-The 450 mm double hanging and 500 mm long hanging units each meet
-the wall at their rear-right corner, with backs parallel to the local
-tangent. The angles relative to the linen unit are 7.31 and 14.61 degrees.
-Two 18 mm full-height panels bridge the fronts. Overall width is 2487.3 mm.
-Use the dimensioned plan linked above the viewer for the fit details.
+linen unit, 500 mm double hanging unit and 600 mm long hanging unit
+share a straight 2400 mm front. The run turns 3.45 degrees from the wall
+tangent at the right corner. The middle and right units touch the wall
+at their rear-right corners. No face panels are needed. The long hanging
+unit has 435.6 mm clearance at the left rear and 107.9 mm at the right
+rear, measured normal to the front. Allow for the rear gaps when planning
+wall restraints. Use the dimensioned plan above the viewer for details.
 
 Original 600 mm retains the assembly for the parts, hardware and cutting
 files described above. The shortened trays and 350 mm slides illustrate

@@ -15,37 +15,32 @@ depth = 400
 def gap(x):
     return radius-math.sqrt(radius**2-(width-x)**2)
 
-middle_depth, thickness = 450, 18
-contact=width-bay
-left=gap(contact)
-angle=math.asin(bay/radius)
+long_depth,middle_depth=600,500
+depths=[long_depth,middle_depth,depth]
+# Anchor the linen bay's rear-right corner. The vector to the next
+# rear-right corner is a chord of the wall, with a 100 mm depth step.
+step=middle_depth-depth
+angle=math.atan2(step,bay)-math.asin(math.hypot(bay,step)/(2*radius))
 c,s=math.cos(angle),math.sin(angle)
-def rotate(x,z):
-    return contact+c*(x-contact)-s*z, -left+s*(x-contact)+c*z
+def world(x,z):
+    return width+c*(x-width)+s*z, -s*(x-width)+c*z
 
-# Repeat the same tangent construction in the middle bay's coordinate frame.
-long_depth = 500
-def long_point(x,z):
-    u,v=rotate(x+bay,z)
-    return rotate(u-bay,v)
+# Wall in cabinet coordinates, measured perpendicular to the fronts.
+def wall_z(x):
+    return math.sqrt(radius**2-(x-width-radius*s)**2)-radius*c
+gaps=[[round(depth-d-wall_z(x),6) for x in (i*bay,(i+1)*bay)]
+      for i,d in enumerate(depths)]
+assert min(min(pair) for pair in gaps)>=0
+overall=world(width,depth)[0]-world(0,depth-long_depth)[0]
 
-def bridge(deeper,adjacent):
-    # In the right neighbour's frame, offset the front edge by the true
-    # thickness, then intersect it with the two cabinet sides.
-    front=rotate(contact,deeper)
-    end=(contact,adjacent)
-    tilt=math.atan2(end[1]-front[1],end[0]-front[0])
-    back=rotate(contact,deeper-thickness/math.cos(angle-tilt))
-    back_end=(contact,adjacent-thickness/math.cos(tilt))
-    return [front,end,back_end,back]
-
-face=bridge(middle_depth,depth)
-left_face=[rotate(x-bay,z) for x,z in bridge(long_depth,middle_depth)]
-face_length=math.dist(*face[:2])
-left_length=math.dist(*left_face[:2])
-long_outline=[long_point(x,z) for x,z in [(0,0),(bay,0),(bay,long_depth),(0,long_depth)]]
-overall=width-min(x for x,z in long_outline)
-identity=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+def place(r,target):
+    m=r['matrix']
+    m[12],m[14]=world(m[12],m[14]+depth-target)
+    for i in [0,4,8]:
+        m[i],m[i+2]=c*m[i]+s*m[i+2],-s*m[i]+c*m[i+2]
+    r['tracks']={key:[[c*x+s*z,y,-s*x+c*z] for x,y,z in track]
+                 for key,track in r['tracks'].items()}
+    return r
 
 # A vertical circular wall, tangent to the back plane at the last corner.
 # Include all bay endpoints and the measured point in the tessellation.
@@ -58,7 +53,7 @@ def edge(a,b):
 def section(x):
     z = round(-gap(x),6)
     return [(x,0,z),(x,height,z),(x,height,z-55),(x,0,z-55)]
-samples=sorted({*range(-100,width+1,10),long_point(bay,0)[0]})
+samples=sorted({*range(-100,width+1,10),world(width-bay,-step)[0]})
 for x,next_x in zip(samples,samples[1:]):
     a,b=section(x),section(next_x)
     for i in range(4):
@@ -73,38 +68,16 @@ wall='meshes/curved-wall.json'
 write(wall,dict(positions=positions,colors=[154,187,188]*(len(positions)//3),
                 lines=lines,lineColors=[53,97,101]*(len(lines)//3)))
 
-def make_panel(face,filename):
-    global positions,lines
-    positions,lines=[],[]
-    bottom=[(x,0,z) for x,z in face]
-    top=[(x,height,z) for x,z in face]
-    quad(*bottom)
-    quad(*reversed(top))
-    for i in range(4):
-        quad(bottom[i-1],bottom[i],top[i],top[i-1])
-        edge(bottom[i-1],bottom[i])
-        edge(top[i-1],top[i])
-        edge(bottom[i],top[i])
-    write(filename,dict(positions=positions,colors=[196,148,95]*(len(positions)//3),
-                      lines=lines,lineColors=[112,69,38]*(len(lines)//3)))
-
-filler='meshes/face-panel.json'
-left_filler='meshes/left-face-panel.json'
-make_panel(face,filler)
-make_panel(left_face,left_filler)
-
 def hanging(row):
     middle=row['id'].split('/')[1]=='1'
     prefix='/middle' if middle else '/long'
     r=dict(row,id=prefix+row['id'][2:])
     if r['group']:
         if r['id']==prefix:
-            r['name']='Double hanging · 450 mm' if middle else 'Long hanging · 500 mm'
+            r['name']='Double hanging · 500 mm' if middle else 'Long hanging · 600 mm'
         return r
     m=r['matrix']=row['matrix'].copy()
     target=middle_depth if middle else long_depth
-    theta=angle if middle else 2*angle
-    co,si=math.cos(theta),math.sin(theta)
     delta=600-target
     if r['name']=='Plinth':
         m[14]-=delta
@@ -113,10 +86,7 @@ def hanging(row):
     elif r['name']!='Back':
         for k in [2,6,10]:
             m[k]*=(target-9)/591
-    for i in [0,4,8]:
-        m[i],m[i+2]=co*m[i]-si*m[i+2],si*m[i]+co*m[i+2]
-    m[12],m[14]=(rotate if middle else long_point)(m[12],m[14])
-    return r
+    return place(r,target)
 
 def fit(row):
     r=dict(row,id=row['id'].replace('/2','/linen',1))
@@ -149,7 +119,7 @@ def fit(row):
             shorten(back,run)
         r['tracks']={key:[[x,y,z*(550-delta)/550] for x,y,z in track]
                      for key,track in row['tracks'].items()}
-    return r
+    return place(r,depth)
 
 m=read('manifest.json')
 for file in m['sources'].values():
@@ -158,17 +128,16 @@ for file in m['sources'].values():
     reference=dict(id='/wall',name='Convex wall',group=False,visible=True,depth=0,
                    mesh=wall,matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],tracks={})
     hang=[hanging(r) for r in original if r['id'].split('/')[1]!='2']
-    panel=dict(reference,id='/filler',name='Middle–right filler · 18 mm',mesh=filler)
-    left_panel=dict(reference,id='/left-filler',name='Left–middle filler · 18 mm',mesh=left_filler)
-    write(file,original+hang+linen+[left_panel,panel,reference])
+    write(file,original+hang+linen+[reference])
 
 revision=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
 m.update(assemblies=[dict(name='Wardrobe',roots=['/0','/1','/2'],included=True),
-                     dict(name='Wall fit',roots=['/long','/middle','/linen','/left-filler','/filler','/wall'],included=True)],
+                     dict(name='Wall fit',roots=['/long','/middle','/linen','/wall'],included=True)],
          view=[.47,.68,1],values=[0,0,0],
-         description=f'Bay depths 500 / 450 / 400 mm · Face panels {left_length:.1f} / {face_length:.1f} mm',
-         designNote='Circular wall preview. Parts, cutting plans and hardware refer to the original 600 mm design.',
-         wallFit=dict(radius=radius,run=span,drop=rise,depth=depth,leftGap=left,middleDepth=middle_depth,angle=angle,longDepth=long_depth,leftFace=left_face,face=face,plan='previews/wall-fit.svg'),
+         description='600 / 500 / 400 mm deep · Flush fronts · 2400 mm run',
+         designNote=f'Wall fit preview · {math.degrees(angle):.2f}° to the right tangent. Cutting plans and hardware still show the original 600 mm design.',
+         wallFit=dict(radius=radius,run=span,drop=rise,depth=depth,middleDepth=middle_depth,
+                      longDepth=long_depth,angle=angle,rearGaps=gaps,plan='previews/wall-fit.svg'),
          built=datetime.datetime.now(datetime.timezone.utc).isoformat())
 write('manifest.json',m)
 projects=read('../../projects.json')
@@ -178,62 +147,53 @@ project.update(revision=revision,description='Walk-in wardrobe · Convex wall fi
                        dict(id='original',name='Original 600 mm',groups=['Wardrobe'])],
                dimensions={'Wall model':'Circular arc · tangent at right','Setback at 1 m':'80 mm',
                'Radius':f'{radius:g} mm','Linen bay':f'{bay} × {depth} × {height} mm',
-               'Rear left gap':f'{left:.1f} mm','Rear right gap':'0 mm',
-               'Double hanging':f'800 × {middle_depth} × {height} mm',
-               'Middle angle':f'{math.degrees(angle):.2f}°','Middle–right panel':f'{face_length:.1f} × {height} × {thickness} mm',
-               'Long hanging':f'800 × {long_depth} × {height} mm',
-               'Left angle':f'{math.degrees(2*angle):.2f}°',
-               'Left–middle panel':f'{left_length:.1f} × {height} × {thickness} mm',
-               'Overall width':f'{overall:.1f} mm',
+               'Double hanging':f'{bay} × {middle_depth} × {height} mm',
+               'Long hanging':f'{bay} × {long_depth} × {height} mm',
+               'Front alignment':'Flush · 2400 mm · no fillers',
+               'Angle to tangent at right':f'{math.degrees(angle):.2f}°',
+               'Width along tangent':f'{overall:.1f} mm',
+               **{name+' rear gaps (L / R)':f'{l:.1f} / {r:.1f} mm'
+                  for name,(l,r) in zip(['Long','Double','Linen'],gaps)},
                'Tray travel · preview':'350 mm'})
 write('../../projects.json',projects)
 
-def points(coords):
-    return ' '.join(f'{x:.4f},{z:.4f}' for x,z in coords)
-middle=[rotate(x,z) for x,z in [(bay,0),(contact,0),(contact,middle_depth),(bay,middle_depth)]]
-def detail(panel,x0):
-    x,z=panel[0]
-    return points([(x0+(u-x)*4,804+(v-z)*4) for u,v in panel])
-plan=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="945" viewBox="0 0 1200 945">
-<style>text{{font:18px sans-serif;fill:#183b36}}.key{{font:bold 15px sans-serif;letter-spacing:1.2px;fill:#297066}}.title{{font:bold 32px sans-serif}}.bay{{font:bold 21px sans-serif;text-anchor:middle}}.dim{{fill:#ad4219;font:bold 19px sans-serif}}.mark{{stroke:#ad4219;stroke-width:2;fill:none}}.note{{font:16px sans-serif}}</style>
-<rect width="1200" height="945" fill="#fff"/>
-<text x="65" y="46" class="key">WALK-IN WARDROBE   /   PLAN VIEW    ·    DIMENSIONS IN MM    ·    FIT PREVIEW</text>
-<text x="65" y="96" class="title">Curved wall   /   {overall:.1f} overall width</text>
-<g transform="translate(100 380) scale(.43)">
-<path d="M-100 {-gap(-100)} A{radius} {radius} 0 0 0 {width} 0 v-55 A{radius} {radius} 0 0 1 -100 {-gap(-100)-55} Z" fill="#9ec4c3" stroke="#376d6e" stroke-width="3"/>
-<g stroke="#58412f" stroke-width="3">
-<polygon points="{points(long_outline)}" fill="#eedbc0"/>
-<polygon points="{points(left_face)}" fill="#d66328"/>
-<polygon points="{points(middle)}" fill="#f7e7cf"/>
-<rect x="{contact}" width="800" height="{depth}" fill="#d3e8dd"/>
-<polygon points="{points(face)}" fill="#d66328"/></g>
-<path d="M{contact-52*c} {-left-52*s} l{-52*s} {52*c} l{52*c} {52*s}" stroke="#297066" fill="none" stroke-width="4"/>
-</g>
-<text x="450" y="157" class="key">CIRCULAR WALL   ·   R {radius:g}</text>
-<text x="450" y="189">80 mm setback 1,000 mm left of the right corner</text>
-
-<path class="mark" d="M788 358V380 M782 358H795 M782 380H795 M788 358V272H806"/>
-<text x="818" y="277" class="dim">{left:.1f} mm</text>
-<circle cx="1132" cy="380" r="5" fill="#ad4219"/>
-<path class="mark" d="M1132 380V272H1114"/>
-<text x="1105" y="277" text-anchor="end" class="dim">0 mm</text>
-<g text-anchor="middle">
-<g transform="translate(254 347) rotate({math.degrees(2*angle)})">
-<text y="-9" class="bay">Long hanging</text><text y="24">800 × {long_depth}   ·   {math.degrees(2*angle):.2f}°</text></g>
-<g transform="translate(605 428) rotate({math.degrees(angle)})">
-<text y="-9" class="bay">Double hanging</text><text y="24">800 × {middle_depth}   ·   {math.degrees(angle):.2f}°</text></g>
-<text x="960" y="458" class="bay">Bed linen</text><text x="960" y="490">800 × {depth}</text>
-</g>
-<path d="M776 548V605H799" class="mark"/>
-<text x="811" y="612" class="dim">{face_length:.1f} mm face panel</text>
-<path d="M410 502V560H386" class="mark"/>
-<text x="373" y="566" text-anchor="end" class="dim">{left_length:.1f} mm face panel</text>
-<rect x="64" y="654" width="1072" height="260" rx="10" fill="#edf5f2"/>
-<text x="95" y="692" class="key">FACE PANELS   /   PLAN SECTIONS   ·   18 THICK   ·   2200 HIGH</text>
-<polygon points="{detail(left_face,104)}" fill="#f3bf93" stroke="#ad4219" stroke-width="2"/>
-<polygon points="{detail(face,640)}" fill="#f3bf93" stroke="#ad4219" stroke-width="2"/>
-<text x="104" y="869">Left–middle · Front {left_length:.1f} / rear {math.dist(*left_face[2:]):.1f}</text>
-<text x="640" y="869">Middle–right · Front {face_length:.1f} / rear {math.dist(*face[2:]):.1f}</text>
-<text x="95" y="900" class="note">The right side of each bay is perpendicular to the wall tangent. Verify the curve and scribe both panels on site.</text>
+# Draw in the common front coordinate system, with the aisle below.
+scale=.425
+def X(x):return 90+scale*x
+def Y(z):return 465+scale*z
+def path(coords):return ' '.join(f'{X(x):.2f},{Y(z):.2f}' for x,z in coords)
+wall_line=[(x,wall_z(x)) for x in range(0,width+1,10)]
+plan=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="883" viewBox="0 0 1200 883">
+<style>text{{font:19px sans-serif;fill:#183b36}}.key{{font:bold 15px sans-serif;letter-spacing:1.3px;fill:#297066}}.title{{font:bold 33px sans-serif}}.bay{{font:bold 23px sans-serif}}.dim{{fill:#a13d17;font:bold 19px sans-serif}}.note{{font:17px sans-serif}}</style>
+<rect width="1200" height="883" fill="white"/>
+<rect x="60" y="714" width="1080" height="155" rx="12" fill="#edf5f2"/>
+<text x="75" y="47" class="key">WALK-IN WARDROBE   /   PLAN VIEW    ·    MILLIMETRES    ·    FIT PREVIEW</text>
+<text x="75" y="98" class="title">One straight front across three stepped backs</text>
+<text x="75" y="137">2400 wide × 2200 high   ·   {math.degrees(angle):.2f}° to the wall tangent at the right corner</text>
+<polyline points="{path(wall_line)}" stroke="#9ec4c3" stroke-width="21" fill="none" transform="translate(0 -10.5)"/>
+<polyline points="{path(wall_line)}" stroke="#376d6e" stroke-width="2" fill="none"/>
+<text x="695" y="232" class="key">CONVEX WALL   /   R {radius:g}</text>
+<text x="695" y="264">80 mm setback over the first metre</text>
+<path d="M850 284 L850 {Y(wall_z(1788))-15}" stroke="#376d6e" stroke-width="2"/>
+'''
+for i,(d,title,fill) in enumerate(zip(depths,['Long hanging','Double hanging','Bed linen'],['#eedbc0','#f7e7cf','#d3e8dd'])):
+    x=i*bay
+    mid=X(x+bay/2)
+    y=Y(depth-d)
+    l,r=gaps[i]
+    plan+=f'''<rect x="{X(x)}" y="{y}" width="{bay*scale}" height="{d*scale}" fill="{fill}" stroke="#58412f" stroke-width="2"/>
+<g text-anchor="middle"><text x="{mid}" y="{y+d*scale/2-5}" class="bay">{title}</text>
+<text x="{mid}" y="{y+d*scale/2+31}">800 × {d}</text>
+<text x="{mid}" y="811" class="key">{title.upper()}</text><text x="{mid}" y="844">{l:.1f} left   /   {r:.1f} right</text></g>'''
+    for end,v in enumerate((l,r)):
+        u=X(x+end*bay)
+        top=Y(wall_z(x+end*bay))
+        if not v:
+            plan+=f'<circle cx="{u}" cy="{y}" r="7" fill="#ac451d"/>'
+        elif not end:
+            plan+=f'<path d="M{u} {top} V{y} m-6 0 h12 M{u-6} {top} h12" stroke="#a13d17" stroke-width="2"/><text x="{u+13}" y="{(top+y)/2+10}" class="dim">{v:.1f}</text>'
+plan+=f'''<path d="M90 635 H1110" stroke="#20614f" stroke-width="6"/>
+<text x="600" y="677" text-anchor="middle" class="bay">2400 mm flush front   ·   no fillers</text>
+<text x="90" y="755" class="note">Rear gaps measured perpendicular to the fronts. Orange dots mark wall contacts. Check the curve on site.</text>
 </svg>'''
 (root/m['wallFit']['plan']).write_text(plan)

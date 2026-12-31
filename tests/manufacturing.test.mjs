@@ -261,120 +261,74 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1786]);
 });
 
-test('Wardrobe wall fit has a 400 mm linen bay tangent at its right corner',()=>{
-  const project=projects.find(p=>p.id==='wardrobe');
-  const model=read(project.path+'manifest.json');
-  const wall=read(project.path+'meshes/curved-wall.json').positions;
+test('Flush wardrobe clears the measured wall with two right rear contacts',()=>{
+  const path=projects.find(p=>p.id==='wardrobe').path;
+  const {wallFit:fit}=read(path+'manifest.json');
+  const {angle,radius,rearGaps}=fit;
+  const c=Math.cos(angle),s=Math.sin(angle);
+  const wall=read(path+'meshes/curved-wall.json').positions;
   const at=x=>{
     let z=-Infinity;
-    for(let i=0;i<wall.length;i+=3)if(wall[i]===x)z=Math.max(z,wall[i+2]);
+    for(let i=0;i<wall.length;i+=3)if(Math.abs(wall[i]-x)<1e-6)z=Math.max(z,wall[i+2]);
     return z;
   };
   assert.equal(Math.abs(at(2400)),0);
   assert.equal(at(1400),-80);
   assert.ok(Math.abs(at(1600)+51.081825)<.00001);
-  assert.ok(Math.abs(at(1600)+model.wallFit.leftGap)<.00001);
-  for(let x=0;x<2400;x+=10)assert.ok(at(x)<at(x+10));
-  for(const file of Object.values(model.sources)){
-    const rows=read(project.path+file);
-    const cache=new Map();
-    function depth(row){
-      if(!cache.has(row.mesh))cache.set(row.mesh,read(project.path+row.mesh).positions);
-      const pts=cache.get(row.mesh), m=row.matrix;
-      let lo=Infinity,hi=-Infinity;
-      for(let i=0;i<pts.length;i+=3){
-        const z=m[14]+pts[i]*m[2]+pts[i+1]*m[6]+pts[i+2]*m[10];
-        lo=Math.min(lo,z);
-        hi=Math.max(hi,z);
+  assert.deepEqual([fit.longDepth,fit.middleDepth,fit.depth],[600,500,400]);
+  assert.ok(angle>0);
+  for(const [i,d] of [600,500,400].entries()){
+    for(const end of [0,1]){
+      const gap=rearGaps[i][end],u=(i+end)*800-2400,v=400-d-gap;
+      const x=2400+c*u+s*v,z=-s*u+c*v;
+      assert.ok(gap>=0);
+      assert.ok(Math.abs(Math.hypot(x-2400,z+radius)-radius)<.001);
+      if(i>0 && end===1){
+        assert.equal(gap,0);
+        assert.ok(Math.abs(at(x)-z)<.001);
       }
-      return [lo,hi];
     }
-    const linen=rows.filter(r=>r.id.startsWith('/linen/')&&!r.group);
-    assert.ok(linen.length>0);
-    for(const r of linen){
-      const [lo,hi]=depth(r);
-      assert.ok(lo>=-0.001 && hi<=400.001,r.id+' '+lo+' '+hi);
-      for(const track of Object.values(r.tracks))assert.ok(track.at(-1)[2]<=350);
-    }
-    for(const [id,size] of [['/linen/0',400],['/linen/1',400],['/2/1',600],['/0/1',600],['/1/1',600]]){
-      assert.ok(Math.abs(depth(rows.find(r=>r.id===id))[1]-size)<0.001);
-    }
-    assert.deepEqual(depth(rows.find(r=>r.id==='/linen/2')),[0,9]);
   }
 });
 
-test('Angled wardrobe meets the wall tangent and filler closes both fronts',()=>{
-  const path=projects.find(p=>p.id==='wardrobe').path;
-  const {radius,angle,leftGap,face}=read(path+'manifest.json').wallFit;
-  const near=(a,b)=>assert.ok(Math.abs(a-b)<0.001,a+' vs '+b);
-  const s=Math.sin(angle),c=Math.cos(angle);
-  near(radius*s,800);
-  near(radius*(1-c),leftGap);
-  const [a,b,e,d]=face;
-  near(a[0],1600-450*s);near(a[1],450*c-leftGap);
-  assert.deepEqual(b,[1600,400]);
-  near(e[0],1600);
-  near((d[0]-1600)*c+(d[1]+leftGap)*s,0);
-  const dist=Math.hypot(b[0]-a[0],b[1]-a[1]);
-  near(dist,57.4294);
-  for(const [x,z] of [d,e])
-    near(((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/dist,18);
-  for(const file of Object.values(read(path+'manifest.json').sources)){
-    const rows=read(path+file);
-    const side=rows.find(r=>r.id==='/middle/1');
-    const m=side.matrix;
-    const vertices=read(path+side.mesh).positions;
-    let min=Infinity,max=-Infinity;
-    for(let i=0;i<vertices.length;i+=3){
-      const world=k=>m[k+12]+m[k]*vertices[i]+m[k+4]*vertices[i+1]+m[k+8]*vertices[i+2];
-      const x=world(0)-1600,z=world(2)+leftGap;
-      const along=z*c-x*s;
-      min=Math.min(min,along);max=Math.max(max,along);
-      assert.ok(x*c+z*s<0.001);
-    }
-    near(min,9);near(max,450);
-    const fill=read(path+rows.find(r=>r.id==='/filler').mesh).positions;
-    for(const [x,z] of face)assert.ok(fill.some((v,i)=>i%3===0&&v===x&&fill[i+2]===z));
-  }
-});
-
-test('500 mm left bay touches the wall and the bevelled filler joins both fronts',()=>{
+test('Wardrobe fronts share one plane and linen trays travel normal to it in every preview',()=>{
   const path=projects.find(p=>p.id==='wardrobe').path;
   const manifest=read(path+'manifest.json');
-  const {angle,radius,leftFace}=manifest.wallFit;
-  const near=(a,b)=>assert.ok(Math.abs(a-b)<0.001,a+' vs '+b);
-  const [a,b,e,d]=leftFace;
-  const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-  near(length,63.80058);
-  for(const [x,z] of [d,e])
-    near(((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/length,18);
-  const wall=read(path+'meshes/curved-wall.json').positions;
-  const x0=2400-radius*Math.sin(2*angle),z0=radius*(Math.cos(2*angle)-1);
-  assert.ok(wall.some((x,i)=>i%3===0&&Math.abs(x-x0)<.001&&Math.abs(wall[i+2]-z0)<.001));
+  const c=Math.cos(manifest.wallFit.angle),s=Math.sin(manifest.wallFit.angle);
+  const close=(a,b)=>assert.ok(Math.abs(a-b)<.001,a+' vs '+b);
   for(const file of Object.values(manifest.sources)){
     const rows=read(path+file);
-    const mesh=read(path+rows.find(r=>r.id==='/left-filler').mesh).positions;
-    for(const [x,z] of leftFace)assert.ok(mesh.some((v,i)=>i%3===0&&v===x&&mesh[i+2]===z));
-    for(const [id,theta,corner,rear,depth] of [
-      ['/long/1',2*angle,a,d,500],['/middle/0',angle,b,e,450]]){
-      const side=rows.find(r=>r.id===id);
-      const m=side.matrix,pts=read(path+side.mesh).positions;
-      const co=Math.cos(theta),si=Math.sin(theta);
-      near((rear[0]-corner[0])*co+(rear[1]-corner[1])*si,0);
-      let found=false;
-      for(let i=0;i<pts.length;i+=3){
-        const world=k=>m[k+12]+m[k]*pts[i]+m[k+4]*pts[i+1]+m[k+8]*pts[i+2];
-        const x=world(0),z=world(2);
-        if(Math.hypot(x-corner[0],z-corner[1])<.001)found=true;
-        assert.ok((z-corner[1])*co-(x-corner[0])*si<=.001);
+    assert.ok(!rows.some(r=>r.id.includes('filler')));
+    const cache=new Map();
+    for(const [index,root] of ['long','middle','linen','0','1','2'].entries()){
+      const original=index>=3,left=(index%3)*800;
+      const rear=original?0:100*index-200,front=original?600:400;
+      const panels=rows.filter(r=>!r.group && r.id.startsWith('/'+root+'/'));
+      let travel=0;
+      assert.ok(panels.length>0);
+      for(const row of panels){
+        if(!cache.has(row.mesh))cache.set(row.mesh,read(path+row.mesh).positions);
+        const pts=cache.get(row.mesh),m=row.matrix;
+        let min=Infinity,max=-Infinity;
+        for(let i=0;i<pts.length;i+=3){
+          const world=k=>m[k+12]+m[k]*pts[i]+m[k+4]*pts[i+1]+m[k+8]*pts[i+2];
+          const x=world(0),z=world(2);
+          const u=original?x:2400+c*(x-2400)-s*z;
+          const v=original?z:s*(x-2400)+c*z;
+          assert.ok(u>=left-.001 && u<=left+800.001,row.id+' width '+u);
+          min=Math.min(min,v);max=Math.max(max,v);
+        }
+        assert.ok(min>=rear-.001 && max<=front+.001,row.id+' depth '+min+' / '+max);
+        if(row.id==='/'+root+'/2'){close(min,rear);close(max,rear+9);}
+        if(['/0','/1'].some(id=>row.id==='/'+root+id)){close(min,rear+9);close(max,front);}
+        if(root==='linen')for(const track of Object.values(row.tracks)){
+          for(const [x,y,z] of track){
+            close(c*x-s*z,0);
+            travel=Math.max(travel,s*x+c*z);
+          }
+        }
       }
-      assert.ok(found);
-      if(id==='/long/1'){
-        near(corner[0]+depth*si,x0);
-        near(corner[1]-depth*co,z0);
-        const back=rows.find(r=>r.id==='/long/2').matrix;
-        near(back[12],x0);near(back[14],z0);
-      }
+      if(root==='linen')close(travel,350);
     }
   }
 });

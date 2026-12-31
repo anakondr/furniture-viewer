@@ -299,7 +299,7 @@ function showTab(next){
   $('appearance-joinery').hidden=wallFit;
   if(wallFit && joineryEnabled.value)setAppearance('preview');
   $('design-note').querySelector('strong').textContent=wallFit?manifest.description:'Original 600 mm design';
-  $('design-note').querySelector('span').textContent=wallFit?manifest.designNote:'The angled layout is a preview. All three bays and both face panels need revised fabrication files.';
+  $('design-note').querySelector('span').textContent=wallFit?manifest.designNote:'The flush layout is a preview. These files cover the original three 600 mm bays.';
  }
  $('positions').hidden=!(tab==='assembly'||tab==='original')||!manifest.labels.length;
  $('storage-positions').hidden=tab!=='storage'||!manifest.storageChestPreview;
