@@ -261,11 +261,10 @@ test('Underbed Storage blanks, stock and assembled panels agree',()=>{
   assert.deepEqual([0,1,2].map(k=>Math.max(...boxes.map(b=>b.ranges[k][1]))-Math.min(...boxes.map(b=>b.ranges[k][0]))),[1680,106,1786]);
 });
 
-test('Flush wardrobe clears the measured wall with two right rear contacts',()=>{
+test('Every wardrobe back touches the curved wall without penetrating it',()=>{
   const path=projects.find(p=>p.id==='wardrobe').path;
   const {wallFit:fit}=read(path+'manifest.json');
-  const {angle,radius,rearGaps}=fit;
-  const c=Math.cos(angle),s=Math.sin(angle);
+  const {angles,radius,contacts,rearGaps}=fit;
   const wall=read(path+'meshes/curved-wall.json').positions;
   const at=x=>{
     let z=-Infinity;
@@ -276,33 +275,49 @@ test('Flush wardrobe clears the measured wall with two right rear contacts',()=>
   assert.equal(at(1400),-80);
   assert.ok(Math.abs(at(1600)+51.081825)<.00001);
   assert.deepEqual([fit.longDepth,fit.middleDepth,fit.depth],[600,500,400]);
-  assert.ok(angle>0);
-  for(const [i,d] of [600,500,400].entries()){
-    for(const end of [0,1]){
-      const gap=rearGaps[i][end],u=(i+end)*800-2400,v=400-d-gap;
-      const x=2400+c*u+s*v,z=-s*u+c*v;
-      assert.ok(gap>=0);
-      assert.ok(Math.abs(Math.hypot(x-2400,z+radius)-radius)<.001);
-      if(i>0 && end===1){
-        assert.equal(gap,0);
-        assert.ok(Math.abs(at(x)-z)<.001);
-      }
+  for(const [i,[x,z]] of contacts.entries()){
+    const c=Math.cos(angles[i]),s=Math.sin(angles[i]);
+    assert.ok(Math.abs(at(x)-z)<.001);
+    assert.deepEqual(rearGaps[i],[100,0]);
+    for(let u=0;u<=800;u+=5)
+      assert.ok(Math.hypot(x-u*c-2400,z-u*s+radius)>=radius-.001);
+    assert.ok(Math.abs(Math.hypot(x-800*c+100*s-2400,z-800*s-100*c+radius)-radius)<.001);
+  }
+});
+
+test('Bevelled fillers halve each turn and meet both adjoining fronts',()=>{
+  const path=projects.find(p=>p.id==='wardrobe').path;
+  const {angles,contacts,faces,turn}=read(path+'manifest.json').wallFit;
+  for(const [i,[a,b,e,d]] of faces.entries()){
+    const tilt=Math.atan2(b[1]-a[1],b[0]-a[0]);
+    assert.ok(near(angles[i]-tilt,turn/2) && near(tilt-angles[i+1],turn/2));
+    for(const [x,z] of [d,e])
+      assert.ok(near((x-a[0])*Math.sin(tilt)-(z-a[1])*Math.cos(tilt),18));
+    for(const [j,[x,z],u] of [[i,a,0],[i+1,b,-800]]){
+      const [cx,cz]=contacts[j],c=Math.cos(angles[j]),s=Math.sin(angles[j]);
+      assert.ok(near((x-cx)*c+(z-cz)*s,u));
+      assert.ok(near((z-cz)*c-(x-cx)*s,600-100*j));
     }
   }
 });
 
-test('Wardrobe fronts share one plane and linen trays travel normal to it in every preview',()=>{
+test('All previews place each bay at its wall contact and trays travel normal to the linen front',()=>{
   const path=projects.find(p=>p.id==='wardrobe').path;
   const manifest=read(path+'manifest.json');
-  const c=Math.cos(manifest.wallFit.angle),s=Math.sin(manifest.wallFit.angle);
+  const {angles,contacts,faces}=manifest.wallFit;
   const close=(a,b)=>assert.ok(Math.abs(a-b)<.001,a+' vs '+b);
   for(const file of Object.values(manifest.sources)){
     const rows=read(path+file);
-    assert.ok(!rows.some(r=>r.id.includes('filler')));
+    for(const [i,id] of ['/left-filler','/filler'].entries()){
+      const mesh=read(path+rows.find(r=>r.id===id).mesh).positions;
+      for(const [x,z] of faces[i])assert.ok(mesh.some((v,k)=>k%3===0&&near(v,x)&&near(mesh[k+2],z)));
+    }
     const cache=new Map();
     for(const [index,root] of ['long','middle','linen','0','1','2'].entries()){
       const original=index>=3,left=(index%3)*800;
-      const rear=original?0:100*index-200,front=original?600:400;
+      const rear=0,front=original?600:600-100*index;
+      const [cx,cz]=original?[left+800,0]:contacts[index];
+      const c=original?1:Math.cos(angles[index]),s=original?0:Math.sin(angles[index]);
       const panels=rows.filter(r=>!r.group && r.id.startsWith('/'+root+'/'));
       let travel=0;
       assert.ok(panels.length>0);
@@ -313,8 +328,8 @@ test('Wardrobe fronts share one plane and linen trays travel normal to it in eve
         for(let i=0;i<pts.length;i+=3){
           const world=k=>m[k+12]+m[k]*pts[i]+m[k+4]*pts[i+1]+m[k+8]*pts[i+2];
           const x=world(0),z=world(2);
-          const u=original?x:2400+c*(x-2400)-s*z;
-          const v=original?z:s*(x-2400)+c*z;
+          const u=left+800+c*(x-cx)+s*(z-cz);
+          const v=-s*(x-cx)+c*(z-cz);
           assert.ok(u>=left-.001 && u<=left+800.001,row.id+' width '+u);
           min=Math.min(min,v);max=Math.max(max,v);
         }
@@ -323,8 +338,8 @@ test('Wardrobe fronts share one plane and linen trays travel normal to it in eve
         if(['/0','/1'].some(id=>row.id==='/'+root+id)){close(min,rear+9);close(max,front);}
         if(root==='linen')for(const track of Object.values(row.tracks)){
           for(const [x,y,z] of track){
-            close(c*x-s*z,0);
-            travel=Math.max(travel,s*x+c*z);
+            close(c*x+s*z,0);
+            travel=Math.max(travel,-s*x+c*z);
           }
         }
       }
